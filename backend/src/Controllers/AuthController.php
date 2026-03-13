@@ -1,17 +1,11 @@
 <?php
 namespace App\Controllers;
 
-use App\Config\Database;
+use App\Models\User;
 use App\Config\JWT;
 use PDO;
 
 class AuthController extends Controller {
-    private $conn;
-
-    public function __construct() {
-        $db = new Database();
-        $this->conn = $db->getConnection();
-    }
 
     public function register() {
         $data = $this->getPostData();
@@ -22,15 +16,14 @@ class AuthController extends Controller {
         $email = htmlspecialchars(strip_tags($data['email']));
         $password = password_hash($data['password'], PASSWORD_BCRYPT);
 
+        $userModel = new User();
+
         // Check if user exists
-        $checkStmt = $this->conn->prepare("SELECT id FROM users WHERE email = :email");
-        $checkStmt->execute(['email' => $email]);
-        if ($checkStmt->rowCount() > 0) {
+        if ($userModel->emailExists($email)) {
             $this->jsonResponse(['error' => 'Email already exists'], 409);
         }
 
-        $stmt = $this->conn->prepare("INSERT INTO users (email, password) VALUES (:email, :password)");
-        if ($stmt->execute(['email' => $email, 'password' => $password])) {
+        if ($userModel->create($email, $password)) {
             $this->jsonResponse(['message' => 'User registered successfully'], 201);
         } else {
             $this->jsonResponse(['error' => 'Failed to register user'], 500);
@@ -44,12 +37,11 @@ class AuthController extends Controller {
         }
 
         $email = htmlspecialchars(strip_tags($data['email']));
+        $userModel = new User();
         
-        $stmt = $this->conn->prepare("SELECT email, password, role FROM users WHERE email = :email");
-        $stmt->execute(['email' => $email]);
+        $user = $userModel->findByEmail($email);
         
-        if ($stmt->rowCount() > 0) {
-            $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($user) {
             if (password_verify($data['password'], $user['password'])) {
                 $jwt = new JWT();
                 $header = ['typ' => 'JWT', 'alg' => 'HS256'];
