@@ -1,23 +1,48 @@
 <?php
 
+// Allow CORS
 header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: OPTIONS, GET, POST, PUT, DELETE");
+header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
+// Handle preflight options request
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
+
 header("Content-Type: application/json; charset=UTF-8");
-header("Access-Control-Allow-Methods: OPTIONS,GET,POST,PUT,DELETE");
-header("Access-Control-Max-Age: 3600");
-header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$uri = explode('/', $uri);
-$method = $_SERVER["REQUEST_METHOD"];
-
-// Route basique pour tester l'API
-if ($uri[1] === 'api') {
-    if (isset($uri[2]) && $uri[2] === 'ping') {
-        echo json_encode(["message" => "pong", "status" => "success"]);
-        exit();
+// Check if JWT Secret is in env, if not loaded, fallback logic is used in classes
+$dotenvFile = __DIR__ . '/../.env';
+if (file_exists($dotenvFile)) {
+    $lines = file($dotenvFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) continue;
+        list($name, $value) = explode('=', $line, 2);
+        $_ENV[trim($name)] = trim($value, '"\'');
     }
 }
 
-echo json_encode(["message" => "Bienvenue sur l'API Alter", "status" => "success"]);
+use App\Router;
+
+$router = new Router();
+
+// Routes d'authentification
+$router->post('/api/register', 'App\Controllers\AuthController', 'register');
+$router->post('/api/login', 'App\Controllers\AuthController', 'login');
+
+// Routes de réservations (Sécurisées via JWT Middleware dans le contrôleur)
+$router->post('/api/reservations', 'App\Controllers\ReservationController', 'create');
+$router->get('/api/reservations', 'App\Controllers\ReservationController', 'index');
+$router->post('/api/reservations/cancel', 'App\Controllers\ReservationController', 'cancel');
+
+// Route par défaut / Test
+$router->get('/api/ping', 'App\Controllers\Controller', 'ping');
+
+$uri = $_SERVER['REQUEST_URI'];
+$method = $_SERVER['REQUEST_METHOD'];
+
+$router->dispatch($uri, $method);
