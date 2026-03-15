@@ -27,11 +27,14 @@ if (file_exists($dotenvFile)) {
 }
 
 use App\Router;
+use App\Controllers\PasswordController;
 
 $router = new Router();
 
 // Routes d'authentification
 $router->post('/api/register', 'App\Controllers\AuthController', 'register');
+$router->post('/api/forgot-password', 'App\Controllers\PasswordController', 'forgotPassword');
+$router->post('/api/reset-password', 'App\Controllers\PasswordController', 'resetPassword');
 $router->post('/api/login', 'App\Controllers\AuthController', 'login');
 
 // Routes de réservations (Sécurisées via JWT Middleware dans le contrôleur)

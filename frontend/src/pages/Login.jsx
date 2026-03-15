@@ -1,0 +1,54 @@
+import { useState } from "react";
+import './Auth.css';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+
+const API = "http://localhost/alter/backend/public";
+
+export default function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    try {
+      const res = await fetch(`${API}/api/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) { setError(data.error || "Identifiants incorrects"); return; }
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("role", data.role ?? "user");
+      localStorage.setItem("email", email);
+      if (data.role === "admin") {
+        window.location.href = "/admin";
+      } else {
+        window.history.back();
+      }
+    } catch {
+      setError("Impossible de contacter le serveur");
+    }
+  };
+
+  return (
+    <>
+      <Navbar />
+      <div className="auth-container">
+        <h2>Connexion</h2>
+        <div className="auth-box">
+          {error && <p className="error">{error}</p>}
+          <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input type="password" placeholder="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <a href="/mot-de-passe-oublie" className="forgot-password">Mot de passe oublié ?</a>
+          <button onClick={handleSubmit}>Se connecter</button>
+        </div>
+        <p>Pas de compte ? <a href="/register">S'inscrire</a></p>
+      </div>
+      <Footer />
+    </>
+  );
+}

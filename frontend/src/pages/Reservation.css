@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap');
+
+.resa-main {
+  min-height: calc(100vh - 60px - 180px);
+  padding: 60px 40px;
+  background: #F7F7F7;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.resa-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #131313;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 48px;
+}
+
+.resa-cards {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.resa-card {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  width: 200px;
+  overflow: hidden;
+}
+
+.resa-card-img {
+  width: 100%;
+  height: 160px;
+  background: #d0d0d0;
+}
+
+.resa-card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resa-card-name {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #131313;
+  text-transform: uppercase;
+}
+
+.resa-card-dates {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.resa-card-btn {
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: #131313;
+  color: #F7F7F7;
+  border: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.resa-card-btn:hover {
+  background: #960502;
+}
