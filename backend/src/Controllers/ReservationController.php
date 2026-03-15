@@ -4,6 +4,8 @@ namespace App\Controllers;
 use App\Config\Database;
 use App\Middleware\AuthMiddleware;
 use PDO;
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 
 class ReservationController extends Controller {
     private $conn;
@@ -14,7 +16,6 @@ class ReservationController extends Controller {
     }
 
     public function create() {
-        // middleware verifies token before moving forward
         $payload = AuthMiddleware::checkToken();
         $userEmail = $payload['email'];
 
@@ -49,7 +50,6 @@ class ReservationController extends Controller {
     }
 
     public function index() {
-        // Check if admin or user wants to see their reservations
         $payload = AuthMiddleware::checkToken();
 
         if ($payload['role'] === 'admin') {
@@ -74,8 +74,8 @@ class ReservationController extends Controller {
 
         $id = (int)$data['id'];
 
-        // Verify ownership
-        $checkStmt = $this->conn->prepare("SELECT user_email FROM reservations WHERE id = :id");
+        // Récupérer la réservation complète pour avoir toutes les infos pour le mail
+        $checkStmt = $this->conn->prepare("SELECT * FROM reservations WHERE id = :id");
         $checkStmt->execute(['id' => $id]);
         $reservation = $checkStmt->fetch(PDO::FETCH_ASSOC);
 
@@ -87,11 +87,73 @@ class ReservationController extends Controller {
             $this->jsonResponse(['error' => 'Unauthorized'], 403);
         }
 
+        // Annuler la réservation
         $stmt = $this->conn->prepare("UPDATE reservations SET annulation = TRUE WHERE id = :id");
-        if ($stmt->execute(['id' => $id])) {
-            $this->jsonResponse(['message' => 'Reservation cancelled successfully']);
-        } else {
+        if (!$stmt->execute(['id' => $id])) {
             $this->jsonResponse(['error' => 'Failed to cancel reservation'], 500);
+        }
+
+        // ✅ Envoyer un mail uniquement si c'est un admin qui annule
+        $annuleParlAdmin = $payload['role'] === 'admin' && $reservation['user_email'] !== $payload['email'];
+
+        if ($annuleParlAdmin) {
+            $this->sendCancellationEmail(
+                $reservation['user_email'],
+                $reservation['reservation_date'],
+                $reservation['reservation_time'],
+                $reservation['places']
+            );
+        }
+
+        $this->jsonResponse(['message' => 'Reservation cancelled successfully']);
+    }
+
+    // ✅ Fonction d'envoi du mail d'annulation
+    private function sendCancellationEmail($toEmail, $date, $time, $places) {
+        $mail = new PHPMailer(true);
+        try {
+            $mail->isSMTP();
+            $mail->Host       = 'smtp.gmail.com';
+            $mail->SMTPAuth   = true;
+            $mail->Username   = $_ENV['MAIL_USER'] ?? '';
+            $mail->Password   = $_ENV['MAIL_PASS'] ?? '';
+            $mail->SMTPSecure = 'tls';
+            $mail->Port       = 587;
+            $mail->CharSet    = 'UTF-8';
+
+            $mail->setFrom($_ENV['MAIL_USER'] ?? '', 'ALTER Exposition');
+            $mail->addAddress($toEmail);
+
+            $mail->isHTML(true);
+            $mail->Subject = 'Annulation de votre réservation — ALTER';
+            $mail->Body    = "
+                <div style='font-family: Space Grotesk, sans-serif; max-width: 500px; margin: 0 auto;'>
+                    <h2 style='font-family: Chakra Petch, sans-serif; color: #131313;'>ALTER — Annulation de réservation</h2>
+                    <p>Bonjour,</p>
+                    <p>Votre réservation a été annulée par notre équipe.</p>
+                    <table style='width: 100%; border-collapse: collapse; margin: 20px 0;'>
+                        <tr>
+                            <td style='padding: 8px; border: 1px solid #e0e0e0;'><strong>Date</strong></td>
+                            <td style='padding: 8px; border: 1px solid #e0e0e0;'>{$date}</td>
+                        </tr>
+                        <tr>
+                            <td style='padding: 8px; border: 1px solid #e0e0e0;'><strong>Heure</strong></td>
+                            <td style='padding: 8px; border: 1px solid #e0e0e0;'>{$time}</td>
+                        </tr>
+                        <tr>
+                            <td style='padding: 8px; border: 1px solid #e0e0e0;'><strong>Places</strong></td>
+                            <td style='padding: 8px; border: 1px solid #e0e0e0;'>{$places}</td>
+                        </tr>
+                    </table>
+                    <p>Vous pouvez effectuer une nouvelle réservation sur notre site.</p>
+                    <p style='color: #960502; font-weight: bold;'>L'équipe ALTER</p>
+                </div>
+            ";
+
+            $mail->send();
+        } catch (Exception $e) {
+            // On log l'erreur mais on ne bloque pas la réponse API
+            error_log("Erreur envoi mail annulation : " . $mail->ErrorInfo);
         }
     }
 }
