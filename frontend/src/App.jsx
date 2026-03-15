@@ -13,6 +13,7 @@ import Confirmation from './pages/Confirmation';
 import Profil from './pages/Profil';
 import Boutique from './pages/Boutique';
 import Admin from './pages/Admin';
+import Paiement from './pages/Paiement';
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
         <Route path="/profil" element={<Profil />} />
         <Route path="/boutique" element={<Boutique />} />
         <Route path="/admin" element={<Admin />} />
+        <Route path="/paiement" element={<Paiement />} />
       </Routes>
     </Router>
   );

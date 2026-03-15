@@ -10,13 +10,16 @@ export default function Admin() {
   const [reservations, setReservations] = useState([]);
   const [users, setUsers] = useState([]);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   const token = localStorage.getItem("token");
   const role = localStorage.getItem("role");
+  const currentEmail = localStorage.getItem("email");
 
   useEffect(() => {
     if (!token || role !== "admin") { window.location.href = "/"; return; }
     fetchReservations();
+    fetchUsers();
   }, []);
 
   const fetchReservations = async () => {
@@ -29,19 +32,57 @@ export default function Admin() {
     } catch { setError("Erreur chargement réservations"); }
   };
 
+  const fetchUsers = async () => {
+    try {
+      const res = await fetch(`${API}/api/users`, {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (res.ok) setUsers(data.users);
+    } catch { setError("Erreur chargement utilisateurs"); }
+  };
+
   const handleCancel = async (id) => {
     if (!window.confirm("Annuler cette réservation ?")) return;
     try {
       const res = await fetch(`${API}/api/reservations/cancel`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`
-        },
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
         body: JSON.stringify({ id })
       });
       if (res.ok) fetchReservations();
     } catch { setError("Erreur annulation"); }
+  };
+
+  const handleUpdateRole = async (id, newRole) => {
+    setError(""); setSuccess("");
+    try {
+      const res = await fetch(`${API}/api/users/role`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({ id, role: newRole })
+      });
+      const data = await res.json();
+      if (!res.ok) { setError(data.error || "Erreur"); return; }
+      setSuccess("Rôle mis à jour !");
+      fetchUsers();
+    } catch { setError("Erreur mise à jour rôle"); }
+  };
+
+  const handleDeleteUser = async (id) => {
+    if (!window.confirm("Supprimer cet utilisateur ? Cette action est irréversible.")) return;
+    setError(""); setSuccess("");
+    try {
+      const res = await fetch(`${API}/api/users/delete`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${token}` },
+        body: JSON.stringify({ id })
+      });
+      const data = await res.json();
+      if (!res.ok) { setError(data.error || "Erreur"); return; }
+      setSuccess("Utilisateur supprimé.");
+      fetchUsers();
+    } catch { setError("Erreur suppression"); }
   };
 
   const totalResas = reservations.length;
@@ -55,23 +96,21 @@ export default function Admin() {
       <main className="admin-main">
         <div className="admin-container">
 
-          {/* Sidebar */}
           <div className="admin-sidebar">
             <h3 className="admin-sidebar-title">Back Office</h3>
             <nav className="admin-nav">
-              <button className={activeTab === 'stats' ? 'active' : ''} onClick={() => setActiveTab('stats')}>
+              <button className={activeTab === 'stats' ? 'active' : ''} onClick={() => { setActiveTab('stats'); setError(""); setSuccess(""); }}>
                 <i className="bi bi-bar-chart"></i> Statistiques
               </button>
-              <button className={activeTab === 'reservations' ? 'active' : ''} onClick={() => setActiveTab('reservations')}>
+              <button className={activeTab === 'reservations' ? 'active' : ''} onClick={() => { setActiveTab('reservations'); setError(""); setSuccess(""); }}>
                 <i className="bi bi-calendar3"></i> Réservations
               </button>
-              <button className={activeTab === 'users' ? 'active' : ''} onClick={() => setActiveTab('users')}>
+              <button className={activeTab === 'users' ? 'active' : ''} onClick={() => { setActiveTab('users'); setError(""); setSuccess(""); }}>
                 <i className="bi bi-people"></i> Utilisateurs
               </button>
             </nav>
           </div>
 
-          {/* Contenu */}
           <div className="admin-content">
 
             {/* Stats */}
@@ -98,6 +137,18 @@ export default function Admin() {
                     <i className="bi bi-people"></i>
                     <p className="stat-value">{totalPlaces}</p>
                     <p className="stat-label">Places réservées</p>
+                  </div>
+                </div>
+                <div className="stats-extra">
+                  <div className="stat-card">
+                    <i className="bi bi-person-check"></i>
+                    <p className="stat-value">{users.length}</p>
+                    <p className="stat-label">Utilisateurs inscrits</p>
+                  </div>
+                  <div className="stat-card">
+                    <i className="bi bi-shield-check"></i>
+                    <p className="stat-value">{users.filter(u => u.role === 'admin').length}</p>
+                    <p className="stat-label">Administrateurs</p>
                   </div>
                 </div>
               </div>
@@ -155,8 +206,54 @@ export default function Admin() {
             {activeTab === 'users' && (
               <div className="admin-section">
                 <h2>Utilisateurs</h2>
-                <p className="empty">La gestion des utilisateurs nécessite une route backend dédiée.<br/>
-                À connecter avec <code>GET /api/users</code></p>
+                {error && <p className="error">{error}</p>}
+                {success && <p className="success">{success}</p>}
+                {users.length === 0 ? (
+                  <p className="empty">Aucun utilisateur.</p>
+                ) : (
+                  <table className="admin-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Rôle</th>
+                        <th>Inscription</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {users.map(u => (
+                        <tr key={u.id} className={u.email === currentEmail ? 'current-user' : ''}>
+                          <td>#{u.id}</td>
+                          <td>{u.prenom && u.nom ? `${u.prenom} ${u.nom}` : "—"}</td>
+                          <td>{u.email}</td>
+                          <td>
+                            <select
+                              className="role-select"
+                              value={u.role}
+                              onChange={(e) => handleUpdateRole(u.id, e.target.value)}
+                              disabled={u.email === currentEmail}
+                            >
+                              <option value="user">Utilisateur</option>
+                              <option value="admin">Admin</option>
+                            </select>
+                          </td>
+                          <td>{u.created_at ? new Date(u.created_at).toLocaleDateString('fr-FR') : "—"}</td>
+                          <td>
+                            {u.email !== currentEmail ? (
+                              <button className="btn-delete" onClick={() => handleDeleteUser(u.id)}>
+                                <i className="bi bi-trash"></i> Supprimer
+                              </button>
+                            ) : (
+                              <span className="current-label">Vous</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
               </div>
             )}
 

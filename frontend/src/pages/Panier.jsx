@@ -6,6 +6,7 @@ import './Panier.css';
 export default function Panier() {
     const [panier, setPanier] = useState([]);
     const [codePromo, setCodePromo] = useState("");
+    const [showCGV, setShowCGV] = useState(false);
 
     useEffect(() => {
         const stored = JSON.parse(localStorage.getItem("panier") || "[]");
@@ -36,8 +37,6 @@ export default function Panier() {
     };
 
     const total = panier.reduce((acc, item) => acc + item.prix * item.places, 0);
-
-    const [showCGV, setShowCGV] = useState(false);
 
     return (
         <>
@@ -117,7 +116,13 @@ export default function Panier() {
                         </div>
                         <div className="cgv-actions">
                             <button className="btn-dark" onClick={() => setShowCGV(false)}>Retour</button>
-                            <button className="btn-green" onClick={() => { setShowCGV(false); window.location.href = "/confirmation"; }}>Accepter les conditions</button>
+                            {/* ✅ Ferme le popup ET redirige vers /paiement */}
+                            <button className="btn-green" onClick={() => {
+                                setShowCGV(false);
+                                window.location.href = "/paiement";
+                            }}>
+                                Accepter les conditions
+                            </button>
                         </div>
                     </div>
                 </div>

@@ -24,6 +24,11 @@ export default function Login() {
       localStorage.setItem("token", data.token);
       localStorage.setItem("role", data.role ?? "user");
       localStorage.setItem("email", email);
+      // ✅ Sauvegarder nom/prenom/photo
+      if (data.nom) localStorage.setItem("nom", data.nom);
+      if (data.prenom) localStorage.setItem("prenom", data.prenom);
+      if (data.photo) localStorage.setItem("photo", data.photo);
+
       if (data.role === "admin") {
         window.location.href = "/admin";
       } else {

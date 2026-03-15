@@ -3,8 +3,6 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './ReservationBillets.css';
 
-const API = "http://localhost/alter/backend/public";
-
 const HORAIRES = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
 
 function getMonthDays(year, month) {
@@ -44,7 +42,7 @@ export default function ReservationBillets() {
     return `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   };
 
-  // Ajouter au panier sans vérifier le token
+  // ✅ Ajouter au panier — sauvegarde local + modal
   const handleAjouterPanier = () => {
     if (!selectedDate || !selectedTime) { setError("Veuillez choisir une date et un horaire"); return; }
     setError("");
@@ -63,36 +61,30 @@ export default function ReservationBillets() {
     setShowModal(true);
   };
 
-  // Continuer = vérifier token + envoyer au backend
+  // ✅ Continuer — juste rediriger vers /panier
   const handleContinuer = () => {
-    const token = localStorage.getItem("token");
-    if (!token) { window.location.href = "/login"; return; }
-    handleReserver();
-  };
-
-  const handleReserver = async () => {
-    setError("");
     if (!selectedDate || !selectedTime) { setError("Veuillez choisir une date et un horaire"); return; }
+    
+    // Si pas dans le panier encore, on l'ajoute
+    const panier = JSON.parse(localStorage.getItem("panier") || "[]");
+    const dejaAjoute = panier.some(
+      item => item.date === formatDate(selectedDate) && item.time === selectedTime
+    );
 
-    const token = localStorage.getItem("token");
-    try {
-      const res = await fetch(`${API}/api/reservations`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          places,
-          date: formatDate(selectedDate),
-          time: selectedTime
-        }),
+    if (!dejaAjoute) {
+      panier.push({
+        id: Date.now(),
+        nom: "ALTER",
+        date: formatDate(selectedDate),
+        time: selectedTime,
+        places,
+        prix: 0
       });
-      const data = await res.json();
-      if (!res.ok) { setError(data.error || "Erreur lors de la réservation"); return; }
-    } catch {
-      setError("Impossible de contacter le serveur");
+      localStorage.setItem("panier", JSON.stringify(panier));
+      window.dispatchEvent(new Event("panierUpdated"));
     }
+
+    window.location.href = "/panier";
   };
 
   return (

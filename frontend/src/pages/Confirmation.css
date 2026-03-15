@@ -124,3 +124,71 @@
 .btn-dark:hover {
   background: #333;
 }
+
+.confirmation-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-telecharger {
+    padding: 8px 16px;
+    background: #4A6B8E;
+    color: #fff;
+    border: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.btn-telecharger:hover {
+    background: #1F1F39;
+}
+
+.btn-annuler {
+    padding: 8px 16px;
+    background: none;
+    border: 1px solid #960502;
+    color: #960502;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btn-annuler:hover {
+    background: #960502;
+    color: #fff;
+}
+
+.empty {
+    color: #888;
+    font-size: 0.9rem;
+    padding: 20px 0;
+}
+
+.confirmation-date,
+.confirmation-time,
+.confirmation-places {
+    font-size: 0.85rem;
+    color: #131313;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.confirmation-date i,
+.confirmation-time i,
+.confirmation-places i {
+    color: #960502;
+    font-size: 1rem;
+}

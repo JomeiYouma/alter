@@ -13,14 +13,40 @@ export default function Profil() {
   const [confirm, setConfirm] = useState("");
   const [activeTab, setActiveTab] = useState("infos");
 
+  const [nom, setNom] = useState("");
+  const [prenom, setPrenom] = useState("");
+  const [photo, setPhoto] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState(null);
+  const [editMode, setEditMode] = useState(false);
+
   const email = localStorage.getItem("email") || "—";
   const role = localStorage.getItem("role") || "user";
   const token = localStorage.getItem("token");
 
   useEffect(() => {
     if (!token) { window.location.href = "/login"; return; }
+    fetchProfil();
     fetchReservations();
   }, []);
+
+  const fetchProfil = async () => {
+    try {
+      const res = await fetch(`${API}/api/profil`, {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setNom(data.user.nom || "");
+        setPrenom(data.user.prenom || "");
+        setPhotoPreview(data.user.photo ? `http://localhost${data.user.photo}` : null);
+        if (data.user.nom) localStorage.setItem("nom", data.user.nom);
+        if (data.user.prenom) localStorage.setItem("prenom", data.user.prenom);
+        if (data.user.photo) localStorage.setItem("photo", data.user.photo);
+      }
+    } catch {
+      setError("Impossible de charger le profil");
+    }
+  };
 
   const fetchReservations = async () => {
     try {
@@ -51,18 +77,75 @@ export default function Profil() {
     }
   };
 
+  const handlePhotoChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setPhoto(file);
+      setPhotoPreview(URL.createObjectURL(file));
+    }
+  };
+
+  const handleUpdateProfil = async (e) => {
+    e.preventDefault();
+    setError(""); setSuccess("");
+
+    const formData = new FormData();
+    if (nom) formData.append("nom", nom.toUpperCase());
+    if (prenom) formData.append("prenom", prenom);
+    if (photo) formData.append("photo", photo);
+    if (!photoPreview && !photo) formData.append("remove_photo", "1");
+
+    try {
+      const res = await fetch(`${API}/api/profil/update`, {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${token}` },
+        body: formData
+      });
+      const data = await res.json();
+      if (!res.ok) { setError(data.error || "Erreur"); return; }
+      setSuccess("Profil mis à jour !");
+      setEditMode(false);
+      localStorage.setItem("nom", data.user.nom || "");
+      localStorage.setItem("prenom", data.user.prenom || "");
+      if (data.user.photo) localStorage.setItem("photo", data.user.photo);
+      else localStorage.removeItem("photo");
+    } catch {
+      setError("Impossible de contacter le serveur");
+    }
+  };
+
   const handleChangePassword = async (e) => {
     e.preventDefault();
     setError(""); setSuccess("");
     if (password !== confirm) { setError("Les mots de passe ne correspondent pas"); return; }
     if (password.length < 6) { setError("Minimum 6 caractères"); return; }
-    setSuccess("Fonctionnalité à connecter au backend !");
+
+    try {
+      const res = await fetch(`${API}/api/change-password`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({ password })
+      });
+      const data = await res.json();
+      if (!res.ok) { setError(data.error || "Erreur"); return; }
+      setSuccess("Mot de passe mis à jour !");
+      setPassword("");
+      setConfirm("");
+    } catch {
+      setError("Impossible de contacter le serveur");
+    }
   };
 
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("role");
     localStorage.removeItem("email");
+    localStorage.removeItem("nom");
+    localStorage.removeItem("prenom");
+    localStorage.removeItem("photo");
     window.location.href = "/login";
   };
 
@@ -74,23 +157,30 @@ export default function Profil() {
 
           {/* Sidebar */}
           <div className="profil-sidebar">
-            <div className="profil-avatar">
-              <i className="bi bi-person-circle"></i>
+            <div className="profil-avatar-container">
+              {photoPreview ? (
+                <img src={photoPreview} alt="Photo de profil" className="profil-avatar-img" />
+              ) : (
+                <div className="profil-avatar">
+                  <i className="bi bi-person-circle"></i>
+                </div>
+              )}
             </div>
+            <p className="profil-nom">{nom && prenom ? `${prenom} ${nom}` : "—"}</p>
             <p className="profil-email">{email}</p>
             <span className={`profil-role ${role === 'admin' ? 'admin' : ''}`}>
               {role === 'admin' ? 'Administrateur' : 'Utilisateur'}
             </span>
             <nav className="profil-nav">
-              <button className={activeTab === 'infos' ? 'active' : ''} onClick={() => setActiveTab('infos')}>
+              <button className={activeTab === 'infos' ? 'active' : ''} onClick={() => { setActiveTab('infos'); setEditMode(false); setError(""); setSuccess(""); }}>
                 <i className="bi bi-person"></i> Mon compte
               </button>
               {role !== 'admin' && (
-                <button className={activeTab === 'reservations' ? 'active' : ''} onClick={() => setActiveTab('reservations')}>
+                <button className={activeTab === 'reservations' ? 'active' : ''} onClick={() => { setActiveTab('reservations'); setError(""); setSuccess(""); }}>
                   <i className="bi bi-calendar3"></i> Mes réservations
                 </button>
               )}
-              <button className={activeTab === 'password' ? 'active' : ''} onClick={() => setActiveTab('password')}>
+              <button className={activeTab === 'password' ? 'active' : ''} onClick={() => { setActiveTab('password'); setError(""); setSuccess(""); }}>
                 <i className="bi bi-lock"></i> Mot de passe
               </button>
             </nav>
@@ -110,15 +200,90 @@ export default function Profil() {
             {/* Infos */}
             {activeTab === 'infos' && (
               <div className="profil-section">
-                <h2>Mon compte</h2>
-                <div className="info-row">
-                  <span className="info-label">Email</span>
-                  <span className="info-value">{email}</span>
+                <div className="profil-section-header">
+                  <h2>Mon compte</h2>
+                  {!editMode && (
+                    <button className="btn-edit" onClick={() => setEditMode(true)}>
+                      <i className="bi bi-pencil"></i> Modifier
+                    </button>
+                  )}
                 </div>
-                <div className="info-row">
-                  <span className="info-label">Rôle</span>
-                  <span className="info-value">{role === 'admin' ? 'Administrateur' : 'Utilisateur'}</span>
-                </div>
+
+                {error && <p className="error">{error}</p>}
+                {success && <p className="success">{success}</p>}
+
+                {!editMode ? (
+                  <>
+                    <div className="info-row">
+                      <span className="info-label">Nom</span>
+                      <span className="info-value">{nom || "—"}</span>
+                    </div>
+                    <div className="info-row">
+                      <span className="info-label">Prénom</span>
+                      <span className="info-value">{prenom || "—"}</span>
+                    </div>
+                    <div className="info-row">
+                      <span className="info-label">Email</span>
+                      <span className="info-value">{email}</span>
+                    </div>
+                    <div className="info-row">
+                      <span className="info-label">Rôle</span>
+                      <span className="info-value">{role === 'admin' ? 'Administrateur' : 'Utilisateur'}</span>
+                    </div>
+                  </>
+                ) : (
+                  <div className="edit-form">
+                    <div className="form-group">
+                      <label>Nom</label>
+                      <input
+                        type="text"
+                        value={nom}
+                        onChange={(e) => setNom(e.target.value.toUpperCase())}
+                        placeholder="NOM"
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Prénom</label>
+                      <input
+                        type="text"
+                        value={prenom}
+                        onChange={(e) => setPrenom(e.target.value)}
+                        placeholder="Prénom"
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label>Photo de profil</label>
+                      <div className="photo-upload">
+                        {photoPreview && (
+                          <img src={photoPreview} alt="Aperçu" className="photo-preview" />
+                        )}
+                        <label className="btn-upload" htmlFor="photo-input">
+                          <i className="bi bi-camera"></i> Changer la photo
+                        </label>
+                        <input
+                          id="photo-input"
+                          type="file"
+                          accept="image/*"
+                          onChange={handlePhotoChange}
+                          style={{ display: 'none' }}
+                        />
+                        {photoPreview && (
+                          <button className="btn-remove-photo" onClick={() => { setPhoto(null); setPhotoPreview(null); }}>
+                            <i className="bi bi-trash"></i> Supprimer
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <div className="edit-actions">
+                      <button className="btn-dark" onClick={() => { setEditMode(false); setError(""); setSuccess(""); }}>
+                        Annuler
+                      </button>
+                      <button className="btn-save" onClick={handleUpdateProfil}>
+                        Enregistrer
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 
