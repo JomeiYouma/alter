@@ -1,5 +1,5 @@
 import { useState } from "react";
-import './Auth.css';
+import './css/Auth.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 

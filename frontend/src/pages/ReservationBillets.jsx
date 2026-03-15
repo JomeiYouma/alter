@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import './ReservationBillets.css';
+import './css/ReservationBillets.css';
 
 const HORAIRES = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
 

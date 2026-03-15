@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import './Profil.css';
+import './css/Profil.css';
 
 const API = "http://localhost/alter/backend/public";
 

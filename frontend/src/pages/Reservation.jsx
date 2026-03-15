@@ -1,6 +1,6 @@
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import './Reservation.css';
+import './css/Reservation.css';
 
 export default function Reservation() {
   return (

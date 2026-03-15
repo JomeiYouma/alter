@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import './Panier.css';
+import './css/Panier.css';
 
 export default function Panier() {
     const [panier, setPanier] = useState([]);

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import logo from '../assets/logo.png';
-import './Navbar.css';
+import './css/Navbar.css';
 
 export default function Navbar() {
   const [panierCount, setPanierCount] = useState(0);

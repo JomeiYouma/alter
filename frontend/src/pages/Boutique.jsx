@@ -1,6 +1,6 @@
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import './Boutique.css';
+import './css/Boutique.css';
 
 const produits = [
   { id: 1, nom: "Tote bag AKIRA", prix: 0 },
