@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Mar 15, 2026 at 03:14 PM
+-- Generation Time: Mar 15, 2026 at 05:52 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.3.28
 
@@ -34,14 +34,7 @@ CREATE TABLE IF NOT EXISTS `password_resets` (
   `token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)
-) ENGINE=MyISAM AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `password_resets`
---
-
-INSERT INTO `password_resets` (`id`, `email`, `token`, `created_at`) VALUES
-(1, 'suhita2501@gmail.com', '7425ab9197f47de2def8b966a7ed87217aed0fc33253f11c8d6fdef83d5d3b53', '2026-03-14 23:42:19');
+) ENGINE=MyISAM AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -62,6 +55,13 @@ CREATE TABLE IF NOT EXISTS `reservations` (
   KEY `user_email` (`user_email`)
 ) ;
 
+--
+-- Dumping data for table `reservations`
+--
+
+INSERT INTO `reservations` (`id`, `user_email`, `places`, `reservation_date`, `reservation_time`, `annulation`, `created_at`) VALUES
+(1, 'suhita.game@gmail.com', 1, '2026-03-15', '10:00:00', 0, '2026-03-15 16:50:35');
+
 -- --------------------------------------------------------
 
 --
@@ -74,6 +74,9 @@ CREATE TABLE IF NOT EXISTS `users` (
   `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
   `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `role` enum('user','admin') COLLATE utf8mb4_unicode_ci DEFAULT 'user',
+  `nom` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `prenom` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `photo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `email` (`email`)
@@ -83,9 +86,9 @@ CREATE TABLE IF NOT EXISTS `users` (
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `email`, `password`, `role`, `created_at`) VALUES
-(4, 'suhita2501@gmail.com', '$2y$10$R1h84w7kUNjeHc2dshmxAeS6aw8VgkZvf.JQ4xE2RoZIIxj0Wx8Qa', 'admin', '2026-03-15 13:03:20'),
-(2, 'suhita.game@gmail.com', '$2y$10$SUvaxbnb7snJAfiKtEZOP.jBIfyhcIAaBBBeII1d9fBTAmJtodMSq', 'user', '2026-03-14 23:45:52');
+INSERT INTO `users` (`id`, `email`, `password`, `role`, `nom`, `prenom`, `photo`, `created_at`) VALUES
+(4, 'suhita2501@gmail.com', '$2y$10$5ZNloy8PuoFfRSjQ9LNkAuKQOwK4wpdmHluAp8ZMXxqrHCTc3zZJW', 'admin', 'ALI', 'Suhita', '/alter/backend/public/uploads/photo_69b6ea404ce2f.png', '2026-03-15 13:03:20'),
+(2, 'suhita.game@gmail.com', '$2y$10$wgExU.FpT2pOkqBqcmEW8uT4mDZjAyMIuVeprSpRbMb8kb6NAk44u', 'user', 'TEST', 'User', NULL, '2026-03-14 23:45:52');
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
