@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Contacts</h4>
           <p>?? Rue de ???, 75000, Paris</p>
-          <a href="mailto:contact@leprojecteur">contact@leprojecteur</a>
+          <a href="mailto:contact.alter.exposition@gmail.com">contact.alter.exposition@gmail.com</a>
           <a href="tel:0123456789">01 23 45 67 89</a>
           <p className="footer-copy">2026© Tous droits réservés</p>
         </div>
