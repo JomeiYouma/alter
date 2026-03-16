@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Mar 15, 2026 at 05:52 PM
+-- Generation Time: Mar 16, 2026 at 07:57 AM
 -- Server version: 8.4.7
 -- PHP Version: 8.3.28
 
@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS `reservations` (
 --
 
 INSERT INTO `reservations` (`id`, `user_email`, `places`, `reservation_date`, `reservation_time`, `annulation`, `created_at`) VALUES
-(1, 'suhita.game@gmail.com', 1, '2026-03-15', '10:00:00', 0, '2026-03-15 16:50:35');
+(1, 'suhita.game@gmail.com', 1, '2026-03-15', '10:00:00', 1, '2026-03-15 16:50:35');
 
 -- --------------------------------------------------------
 
@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS `users` (
 --
 
 INSERT INTO `users` (`id`, `email`, `password`, `role`, `nom`, `prenom`, `photo`, `created_at`) VALUES
-(4, 'suhita2501@gmail.com', '$2y$10$5ZNloy8PuoFfRSjQ9LNkAuKQOwK4wpdmHluAp8ZMXxqrHCTc3zZJW', 'admin', 'ALI', 'Suhita', '/alter/backend/public/uploads/photo_69b6ea404ce2f.png', '2026-03-15 13:03:20'),
+(4, 'contact.alter.exposition@gmail.com', '$2y$10$5ZNloy8PuoFfRSjQ9LNkAuKQOwK4wpdmHluAp8ZMXxqrHCTc3zZJW', 'admin', 'ALTER', 'Exposition', '/alter/backend/public/uploads/photo_69b6ea404ce2f.png', '2026-03-15 13:03:20'),
 (2, 'suhita.game@gmail.com', '$2y$10$wgExU.FpT2pOkqBqcmEW8uT4mDZjAyMIuVeprSpRbMb8kb6NAk44u', 'user', 'TEST', 'User', NULL, '2026-03-14 23:45:52');
 COMMIT;
 
