@@ -4,7 +4,7 @@
 
 import * as THREE from 'three';
 import { CONFIG } from './config.js';
-import { cameraTravel, startCameraTravel } from './camera.js';
+import { cameraTravel, startCameraTravel, applyCameraPreset } from './camera.js';
 import { triggerMotoSurge } from './moto.js';
 import { updateRoadSegments } from './road.js';
 import { updateBuildings } from './buildings.js';
@@ -35,7 +35,9 @@ function updateStepAcceleration(deltaMs) {
   const step     = steps[scrollAnimation.currentStepIndex];
   scrollAnimation.stepElapsedMs += deltaMs;
   const progress = Math.min(scrollAnimation.stepElapsedMs / step.durationMs, 1);
-  scrollAnimation.speed = THREE.MathUtils.lerp(scrollAnimation.stepStartSpeed, step.targetSpeed, progress);
+  scrollAnimation.speed = THREE.MathUtils.lerp(
+    scrollAnimation.stepStartSpeed, step.targetSpeed, progress
+  );
   if (progress >= 1) {
     scrollAnimation.speed            = step.targetSpeed;
     scrollAnimation.currentStepIndex += 1;
@@ -68,10 +70,19 @@ export function requestStop() {
   startCameraTravel('c');
 }
 
-/**
- * Met à jour la vitesse et déplace la route + bâtiments.
- * @param {number} deltaMs
- */
+/** Remet la scène dans l'état initial : stop immédiat + caméra A */
+export function requestReset() {
+  // Annuler tout travel en cours
+  if (cameraTravel.active) {
+    cameraTravel.active     = false;
+    cameraTravel.onComplete = null;
+  }
+  resetAccelerationSteps(0);
+  scrollAnimation.state = 'idleA';
+  // Appliquer immédiatement le preset A sans interpolation
+  applyCameraPreset('a');
+}
+
 export function updateScroll(deltaMs) {
   const frameScale = deltaMs / (1000 / 60);
 
@@ -87,10 +98,21 @@ export function updateScroll(deltaMs) {
     }
   }
 
-const delta = scrollAnimation.speed * frameScale;
+  const delta = scrollAnimation.speed * frameScale;
 
-updateBuildings(delta); // toujours appelé → visibilité mise à jour même à l'arrêt
+  // Toujours appeler updateBuildings pour maintenir la visibilité à jour
+  updateBuildings(delta);
 
-if (delta <= 0) return;
-updateRoadSegments(delta);
+  if (delta <= 0) return;
+  updateRoadSegments(delta);
 }
+
+// ── Écoute des CustomEvents depuis React ──────────────────────────────────────
+
+window.addEventListener('scene:start', () => requestStart());
+window.addEventListener('scene:stop',  () => requestStop());
+window.addEventListener('scene:reset', () => requestReset());
+window.addEventListener('scene:goto',  (e) => {
+  const { preset } = e.detail;
+  startCameraTravel(preset);
+});

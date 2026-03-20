@@ -1,0 +1,316 @@
+/* ============================================================
+   CARTEL OVERLAY — style HUD cyberpunk + animation boot
+   ============================================================ */
+
+.co {
+  position:  absolute;
+  top:       50%;
+  right:     4vw;
+  transform: translateY(-50%);
+  width:     min(480px, 88vw);
+
+  display:        flex;
+  flex-direction: column;
+
+  background-color: rgba(8, 8, 10, 0.88);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 18px,
+    rgba(255, 255, 255, 0.018) 18px,
+    rgba(255, 255, 255, 0.018) 19px
+  );
+
+  border: 1px solid rgba(200, 20, 20, 0.55);
+
+  clip-path: polygon(
+    0 12px, 12px 0,
+    calc(100% - 12px) 0, 100% 12px,
+    100% calc(100% - 12px), calc(100% - 12px) 100%,
+    12px 100%, 0 calc(100% - 12px)
+  );
+
+  backdrop-filter: blur(8px);
+  pointer-events:  auto;
+  z-index:         20;
+
+  /* État de base : invisible */
+  opacity:    0;
+  transform:  translateY(-50%);
+  visibility: hidden;
+}
+
+/* ── Coins rouges décoratifs ── */
+.co::before,
+.co::after {
+  content:        '';
+  position:       absolute;
+  width:          18px;
+  height:         18px;
+  pointer-events: none;
+  z-index:        2;
+}
+.co::before {
+  top:         -1px;
+  left:        -1px;
+  border-top:  2px solid #c81e1e;
+  border-left: 2px solid #c81e1e;
+}
+.co::after {
+  bottom:        -1px;
+  right:         -1px;
+  border-bottom: 2px solid #c81e1e;
+  border-right:  2px solid #c81e1e;
+}
+
+/* ── Scan line (élément interne ajouté via JS) ── */
+.co__scanline {
+  position:   absolute;
+  top:        0;
+  left:       0;
+  right:      0;
+  height:     2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 20, 20, 0.9) 40%,
+    rgba(255, 80, 80, 1)   50%,
+    rgba(200, 20, 20, 0.9) 60%,
+    transparent 100%
+  );
+  z-index:    10;
+  opacity:    0;
+  pointer-events: none;
+}
+
+/* ── ÉTAT : caché ── */
+.co--hidden {
+  opacity:        0;
+  visibility:     hidden;
+  pointer-events: none;
+  transform:      translateY(-50%);
+  transition:     opacity 0.25s ease, visibility 0.25s ease;
+}
+
+/* ── ÉTAT : boot (phase 1 — scan + glitch) ── */
+.co--booting {
+  visibility: visible;
+  opacity:    1;
+  transform:  translateY(-50%);
+}
+
+/* Contenu invisible pendant le boot, révélé par bandes */
+.co--booting .co__header,
+.co--booting .co__image-wrap,
+.co--booting .co__text-wrap,
+.co--booting .co__footer {
+  opacity: 0;
+}
+
+/* Scan line animée pendant le boot */
+.co--booting .co__scanline {
+  opacity:   1;
+  animation: co-scan 0.55s ease-in forwards;
+}
+
+/* Glitch sur le border pendant le boot */
+.co--booting {
+  animation: co-border-glitch 0.6s ease forwards;
+}
+
+/* ── ÉTAT : visible (phase 2 — contenu apparaît par bandes) ── */
+.co--visible {
+  visibility: visible;
+  opacity:    1;
+  transform:  translateY(-50%);
+  pointer-events: auto;
+}
+
+.co--visible .co__scanline {
+  opacity: 0;
+}
+
+.co--visible .co__header {
+  animation: co-reveal 0.2s ease 0.05s both;
+}
+.co--visible .co__image-wrap {
+  animation: co-reveal 0.25s ease 0.15s both;
+}
+.co--visible .co__text-wrap {
+  animation: co-reveal 0.25s ease 0.28s both;
+}
+.co--visible .co__footer {
+  animation: co-reveal 0.2s ease 0.4s both;
+}
+
+/* Légère aberration chromatique sur le titre au boot */
+.co--visible .co__title {
+  animation: co-chromatic 0.6s ease 0.3s both;
+}
+
+/* ── Keyframes ── */
+
+/* Scan line qui descend */
+@keyframes co-scan {
+  0%   { top: 0%;   opacity: 0; }
+  5%   { top: 0%;   opacity: 1; }
+  95%  { top: 98%;  opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Border qui pulse pendant le boot */
+@keyframes co-border-glitch {
+  0%   { box-shadow: none; border-color: rgba(200,20,20,0.2); }
+  15%  { box-shadow: 0 0 12px rgba(200,20,20,0.8), inset 0 0 8px rgba(200,20,20,0.15); border-color: rgba(200,20,20,0.9); }
+  30%  { box-shadow: none; border-color: rgba(200,20,20,0.1); }
+  50%  { box-shadow: 0 0 20px rgba(200,20,20,0.6); border-color: rgba(200,20,20,0.8); }
+  70%  { box-shadow: none; border-color: rgba(200,20,20,0.3); }
+  100% { box-shadow: 0 0 8px rgba(200,20,20,0.2); border-color: rgba(200,20,20,0.55); }
+}
+
+/* Révélation par section (opacité + légère translation Y) */
+@keyframes co-reveal {
+  0%   { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Aberration chromatique sur le titre */
+@keyframes co-chromatic {
+  0%   {
+    text-shadow:
+      -2px 0 rgba(255,0,0,0.7),
+       2px 0 rgba(0,200,255,0.7);
+    filter: blur(0.5px);
+  }
+  40%  {
+    text-shadow:
+      -1px 0 rgba(255,0,0,0.4),
+       1px 0 rgba(0,200,255,0.4);
+    filter: blur(0px);
+  }
+  100% { text-shadow: none; filter: none; }
+}
+
+/* ── Header HUD ── */
+.co__header {
+  display:       flex;
+  align-items:   center;
+  padding:       8px 14px 6px;
+  border-bottom: 1px solid rgba(200, 20, 20, 0.3);
+  gap:           8px;
+}
+.co__play-icon {
+  width:  0;
+  height: 0;
+  border-top:    5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left:   8px solid #c81e1e;
+  flex-shrink:   0;
+}
+.co__label {
+  font-size:      0.58rem;
+  letter-spacing: 0.22em;
+  color:          #c81e1e;
+  text-transform: uppercase;
+  margin:         0;
+  font-weight:    600;
+}
+.co__index {
+  font-size:            0.58rem;
+  color:                rgba(255,255,255,0.28);
+  margin-left:          auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Image ── */
+.co__image-wrap {
+  position:    relative;
+  width:       100%;
+  height:      210px;
+  overflow:    hidden;
+  flex-shrink: 0;
+}
+.co__image {
+  width:      100%;
+  height:     100%;
+  object-fit: cover;
+  display:    block;
+  filter:     brightness(0.72) saturate(1.1);
+}
+.co__image-wrap::after {
+  content:  '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height:   55%;
+  background: linear-gradient(to bottom, transparent, rgba(8,8,10,0.92));
+}
+
+/* ── Texte ── */
+.co__text-wrap {
+  padding:        14px 16px 10px;
+  display:        flex;
+  flex-direction: column;
+  gap:            8px;
+}
+.co__title {
+  font-size:      1.15rem;
+  font-weight:    800;
+  color:          #ffffff;
+  margin:         0;
+  line-height:    1.15;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.co__title-underline {
+  width:       36px;
+  height:      2px;
+  background:  #c81e1e;
+  flex-shrink: 0;
+}
+.co__body {
+  font-size:   0.8rem;
+  color:       rgba(200,200,200,0.85);
+  margin:      0;
+  line-height: 1.6;
+}
+
+/* ── Footer ── */
+.co__footer {
+  display:     flex;
+  align-items: center;
+  padding:     8px 14px 10px;
+  border-top:  1px solid rgba(255,255,255,0.06);
+  gap:         8px;
+}
+.co__footer-line {
+  flex:       1;
+  height:     1px;
+  background: linear-gradient(90deg, transparent, rgba(200,20,20,0.4));
+}
+.co__footer-dot {
+  width:         5px;
+  height:        5px;
+  border-radius: 50%;
+  background:    #c81e1e;
+  box-shadow:    0 0 6px #c81e1e;
+  animation:     co-blink 1.8s ease-in-out infinite;
+}
+@keyframes co-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .co {
+    top: auto; right: 0; bottom: 0; left: 0;
+    width: 100vw;
+    clip-path: none;
+    border-left: none; border-right: none; border-bottom: none;
+    border-top: 2px solid #c81e1e;
+  }
+  .co--hidden  { transform: translateY(20px); }
+  .co--booting,
+  .co--visible { transform: translateY(0); }
+  .co__image-wrap { height: 140px; }
+}
