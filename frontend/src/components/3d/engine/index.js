@@ -1,10 +1,12 @@
+// ============================================================
+// POINT D'ENTRÉE — boucle principale
+// ============================================================
+
 import { scene, renderer } from './scene.js';
 import { camera, applyCameraPreset, updateCameraTravel } from './camera.js';
 import { CONFIG } from './config.js';
 import { updateMotoSurge, updateMotoHighSpeedMotion } from './moto.js';
 import { updateScroll } from './scroll.js';
-import { processKeyboardInput } from './inputs.js';
-import { updateCameraInfo } from './hud.js';
 import { initBuildings } from './buildings.js';
 
 import './road.js';
@@ -12,7 +14,6 @@ import './moto.js';
 import './skyline.js';
 
 export function initScene(container) {
-  // Brancher le renderer sur le container React
   renderer.setSize(container.clientWidth, container.clientHeight);
   container.appendChild(renderer.domElement);
 
@@ -38,8 +39,6 @@ export function initScene(container) {
     updateMotoSurge(deltaMs);
     updateMotoHighSpeedMotion(deltaMs);
     updateScroll(deltaMs);
-    processKeyboardInput();
-    updateCameraInfo();
 
     renderer.render(scene, camera);
     rafId = requestAnimationFrame(tick);
@@ -47,7 +46,6 @@ export function initScene(container) {
 
   tick();
 
-  // Cleanup appelé par React au démontage du composant
   return () => {
     cancelAnimationFrame(rafId);
     window.removeEventListener('resize', handleResize);

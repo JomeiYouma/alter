@@ -14,19 +14,14 @@ export const camera = new THREE.PerspectiveCamera(
 );
 camera.rotation.order = 'YXZ';
 
-export let cameraYaw   = 0;
-export let cameraPitch = 0;
-
 export function applyCameraPreset(key) {
   const preset = CONFIG.camera.presets[key];
   if (!preset) return;
   camera.position.set(preset.position.x, preset.position.y, preset.position.z);
   camera.rotation.set(preset.rotation.x, preset.rotation.y, preset.rotation.z);
-  cameraYaw   = camera.rotation.y;
-  cameraPitch = camera.rotation.x;
 }
 
-// ── Travel ───────────────────────────────────────────────────────────────────
+// ── Travel ────────────────────────────────────────────────────────────────────
 
 export const cameraTravel = {
   active:     false,
@@ -61,8 +56,6 @@ export function updateCameraTravel() {
 
   camera.position.lerpVectors(cameraTravel.startPos, cameraTravel.targetPos, t);
   camera.quaternion.slerpQuaternions(cameraTravel.startQuat, cameraTravel.targetQuat, t);
-  cameraYaw   = camera.rotation.y;
-  cameraPitch = camera.rotation.x;
 
   if (tRaw >= 1) {
     cameraTravel.active = false;
@@ -72,24 +65,7 @@ export function updateCameraTravel() {
   }
 }
 
-// ── Keyboard ZQSD ────────────────────────────────────────────────────────────
-
-export function updateCameraKeyboard(keyState) {
-  if (cameraTravel.active) return;
-  const speed   = CONFIG.camera.keyboardMoveSpeed;
-  const forward = new THREE.Vector3();
-  camera.getWorldDirection(forward);
-  forward.y = 0;
-  forward.normalize();
-  const right = new THREE.Vector3().crossVectors(forward, camera.up).normalize();
-
-  if (keyState['z']) camera.position.add(forward.clone().multiplyScalar( speed));
-  if (keyState['s']) camera.position.add(forward.clone().multiplyScalar(-speed));
-  if (keyState['q']) camera.position.add(right.clone().multiplyScalar(  -speed));
-  if (keyState['d']) camera.position.add(right.clone().multiplyScalar(   speed));
-}
-
-// ── Resize ───────────────────────────────────────────────────────────────────
+// ── Resize ────────────────────────────────────────────────────────────────────
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
