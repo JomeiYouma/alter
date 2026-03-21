@@ -45,7 +45,7 @@ export const CONFIG = {
         rotation: { x: 0.03, y: 3.31, z: 0.0 },
       },
       c: {
-        position: { x: -0.73, y: 0.09, z: 0.38 },
+        position: { x: -0.63, y: 0.12, z: 0.75 },
         rotation: { x: 0.14, y: -1.29, z: 0.0 },
       },
     },

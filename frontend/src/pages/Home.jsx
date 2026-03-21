@@ -205,7 +205,6 @@ export default function Home() {
       </div>
 
       <ProgressBar
-        current={cartelIndex}
         target={rideTarget}
         total={cartels.length}
         visible={showProgress}
