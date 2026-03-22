@@ -25,7 +25,10 @@ export default function ReservationBillets() {
 
   const { firstDay, daysInMonth } = getMonthDays(year, month);
 
+  // ========== NAVIGATION MOIS ==========
   const prevMonth = () => {
+    // Empêcher de revenir avant le mois actuel
+    if (year === today.getFullYear() && month === today.getMonth()) return;
     if (month === 0) { setMonth(11); setYear(y => y - 1); }
     else setMonth(m => m - 1);
     setSelectedDate(null); setSelectedTime(null);
@@ -42,7 +45,7 @@ export default function ReservationBillets() {
     return `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   };
 
-  // ✅ Ajouter au panier — sauvegarde local + modal
+  // ========== AJOUTER AU PANIER ==========
   const handleAjouterPanier = () => {
     if (!selectedDate || !selectedTime) { setError("Veuillez choisir une date et un horaire"); return; }
     setError("");
@@ -61,11 +64,10 @@ export default function ReservationBillets() {
     setShowModal(true);
   };
 
-  // ✅ Continuer — juste rediriger vers /panier
+  // ========== CONTINUER ==========
   const handleContinuer = () => {
     if (!selectedDate || !selectedTime) { setError("Veuillez choisir une date et un horaire"); return; }
     
-    // Si pas dans le panier encore, on l'ajoute
     const panier = JSON.parse(localStorage.getItem("panier") || "[]");
     const dejaAjoute = panier.some(
       item => item.date === formatDate(selectedDate) && item.time === selectedTime
@@ -87,6 +89,8 @@ export default function ReservationBillets() {
     window.location.href = "/panier";
   };
 
+  const isCurrentMonth = year === today.getFullYear() && month === today.getMonth();
+
   return (
     <>
       <Navbar />
@@ -94,6 +98,7 @@ export default function ReservationBillets() {
         <h1 className="billets-title">Réservation Exposition</h1>
         <p className="billets-subtitle">Sélectionnez votre date et horaire</p>
 
+        {/* ========== BANNIÈRE ========== */}
         <div className="billets-banner">
           <div className="billets-banner-text">
             <h2>ALTER</h2>
@@ -102,13 +107,20 @@ export default function ReservationBillets() {
         </div>
 
         <div className="billets-grid">
-          {/* Calendrier */}
+
+          {/* ========== CALENDRIER ========== */}
           <div className="billets-section">
             <h3><i className="bi bi-calendar3"></i> Choisissez une date</h3>
             <p className="billets-section-sub">Sélectionnez le jour de votre visite</p>
             <div className="calendar">
               <div className="calendar-header">
-                <button onClick={prevMonth}>&#8249;</button>
+                <button
+                  onClick={prevMonth}
+                  disabled={isCurrentMonth}
+                  style={{ opacity: isCurrentMonth ? 0.3 : 1 }}
+                >
+                  &#8249;
+                </button>
                 <span>{MOIS[month]} {year}</span>
                 <button onClick={nextMonth}>&#8250;</button>
               </div>
@@ -134,7 +146,7 @@ export default function ReservationBillets() {
             </div>
           </div>
 
-          {/* Créneaux */}
+          {/* ========== CRÉNEAUX HORAIRES ========== */}
           <div className="billets-section">
             <h3><i className="bi bi-clock"></i> Créneaux horaires</h3>
             <p className="billets-section-sub">
@@ -154,7 +166,7 @@ export default function ReservationBillets() {
             </div>
           </div>
 
-          {/* Tarif */}
+          {/* ========== TARIF ========== */}
           <div className="billets-section">
             <h3><i className="bi bi-tag"></i> Tarif</h3>
             <div className="tarif-table">
@@ -173,7 +185,7 @@ export default function ReservationBillets() {
             </button>
           </div>
 
-          {/* Finaliser */}
+          {/* ========== FINALISER ========== */}
           <div className="billets-section">
             <h3><i className="bi bi-person"></i> Finaliser la réservation</h3>
             <div className="finaliser-box">
@@ -194,9 +206,11 @@ export default function ReservationBillets() {
               </button>
             </div>
           </div>
+
         </div>
       </main>
 
+      {/* ========== MODAL ========== */}
       {showModal && (
         <div className="modal-overlay">
           <div className="modal">
@@ -206,7 +220,7 @@ export default function ReservationBillets() {
                 <h3>Achat ajouté</h3>
                 <p className="modal-expo">ALTER</p>
                 <div className="modal-actions">
-                  <button className="btn-dark" onClick={() => { setShowModal(false); }}>
+                  <button className="btn-dark" onClick={() => setShowModal(false)}>
                     Continuer mes achats
                   </button>
                   <button className="btn-green" onClick={() => window.location.href = '/panier'}>

@@ -1,29 +1,32 @@
+/* ========== MAIN ========== */
 .billets-main {
   min-height: calc(100vh - 60px - 180px);
   padding: 40px;
-  background: #F7F7F7;
-  font-family: 'Space Grotesk', sans-serif;
+  background: transparent;
+  font-family: var(--font-primary);
 }
 
+/* ========== TITRE ========== */
 .billets-title {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 1.8rem;
   font-weight: 700;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: #131313;
+  color: var(--text-light);
 }
 
 .billets-subtitle {
   text-align: center;
-  color: #555;
+  color: var(--text-primary);
   font-size: 0.9rem;
   margin-bottom: 32px;
 }
 
+/* ========== BANNIÈRE ========== */
 .billets-banner {
-  background: #d0d0d0;
+  background: #1a1a1a;
   height: 160px;
   border-radius: 4px;
   display: flex;
@@ -33,31 +36,34 @@
 }
 
 .billets-banner-text h2 {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 1.5rem;
   font-weight: 700;
-  color: #131313;
+  color: var(--text-light);
 }
 
 .billets-banner-text p {
   font-size: 0.85rem;
-  color: #333;
+  color: var(--text-primary);
 }
 
+/* ========== GRILLE ========== */
 .billets-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
 }
 
+/* ========== SECTIONS ========== */
 .billets-section {
-  background: #fff;
-  border: 1px solid #e0e0e0;
+  background: #f0f0f0;
+  border: 1px solid #ddd;
   padding: 24px;
+  border-radius: 4px;
 }
 
 .billets-section h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-primary);
   font-size: 0.95rem;
   font-weight: 700;
   color: #131313;
@@ -69,11 +75,11 @@
 
 .billets-section-sub {
   font-size: 0.8rem;
-  color: #888;
+  color: #555;
   margin-bottom: 16px;
 }
 
-/* Calendrier */
+/* ========== CALENDRIER ========== */
 .calendar-header {
   display: flex;
   align-items: center;
@@ -90,9 +96,10 @@
 }
 
 .calendar-header span {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 0.9rem;
   font-weight: 700;
+  color: #131313;
 }
 
 .calendar-grid {
@@ -102,11 +109,9 @@
   text-align: center;
 }
 
-/* Remplace dans ReservationBillets.css */
-
 .calendar-day-label {
   font-size: 0.75rem;
-  color: #131313;
+  color: #888;
   font-weight: 700;
   padding: 4px;
 }
@@ -131,52 +136,36 @@
 }
 
 .calendar-day.selected {
-  background: #960502;
-  color: #F7F7F7;
+  background: #131313;
+  color: #fff;
   border-radius: 50%;
 }
 
-.calendar-header span {
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #131313;
-}
-
-.horaire-time {
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #131313;
-}
-
-.horaire-places {
-  font-size: 0.75rem;
-  background: #960502;
-  color: #F7F7F7;
-  padding: 2px 8px;
-  display: inline-block;
-  width: fit-content;
-  border-radius: 2px;
+/* ========== HORAIRES ========== */
+.horaires-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 .horaire-slot {
-  border: 1px solid #d0d0d0;
+  border: 1px solid #ddd;
   padding: 12px;
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  background: #fff;
+  border-radius: 4px;
 }
 
 .horaire-slot:hover:not(.disabled) {
-  border-color: #960502;
-  background: #fff5f5;
+  border-color: var(--color-red);
 }
 
 .horaire-slot.selected {
-  border-color: #960502;
+  border-color: var(--color-red);
   background: #fff5f5;
 }
 
@@ -186,7 +175,7 @@
 }
 
 .horaire-time {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 1rem;
   font-weight: 700;
   color: #131313;
@@ -194,14 +183,15 @@
 
 .horaire-places {
   font-size: 0.75rem;
-  background: #131313;
-  color: #F7F7F7;
+  background: var(--color-red);
+  color: #fff;
   padding: 2px 8px;
   display: inline-block;
   width: fit-content;
+  border-radius: 2px;
 }
 
-/* Tarif */
+/* ========== TARIF ========== */
 .tarif-table {
   display: flex;
   flex-direction: column;
@@ -214,7 +204,7 @@
   display: flex;
   justify-content: space-between;
   padding-bottom: 6px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #e0e0e0;
   color: #333;
 }
 
@@ -224,13 +214,14 @@
   border-bottom: none;
 }
 
+/* ========== BOUTON CONTINUER ========== */
 .btn-continuer {
   width: 100%;
   padding: 12px;
   background: #888;
   color: #fff;
   border: none;
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 0.9rem;
   font-weight: 700;
   cursor: not-allowed;
@@ -240,15 +231,15 @@
 }
 
 .btn-continuer.active {
-  background: #960502;
+  background: var(--color-red);
   cursor: pointer;
 }
 
 .btn-continuer.active:hover {
-  background: #460B11;
+  background: var(--color-red-dark);
 }
 
-/* Finaliser */
+/* ========== FINALISER ========== */
 .finaliser-box {
   display: flex;
   flex-direction: column;
@@ -276,13 +267,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  color: #131313;
 }
 
 .places-counter span {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 1.1rem;
   font-weight: 700;
-    color: #131313;
+  color: #131313;
 }
 
 .finaliser-recap {
@@ -297,7 +289,7 @@
   justify-content: space-between;
   color: #333;
   padding-bottom: 6px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #e0e0e0;
 }
 
 .recap-row.total {
@@ -306,13 +298,14 @@
   border-bottom: none;
 }
 
+/* ========== BOUTON PANIER ========== */
 .btn-panier {
   width: 100%;
   padding: 12px;
-  background: #888;
+  background: var(--color-red);
   color: #fff;
   border: none;
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
@@ -322,14 +315,14 @@
 }
 
 .btn-panier:hover {
-  background: #960502;
+  background: var(--color-red-dark);
 }
 
-/* Modal */
+/* ========== MODAL ========== */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0,0,0,0.7);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -341,6 +334,7 @@
   padding: 32px;
   max-width: 480px;
   width: 90%;
+  border-radius: 4px;
 }
 
 .modal-content {
@@ -354,10 +348,11 @@
   height: 100px;
   background: #d0d0d0;
   flex-shrink: 0;
+  border-radius: 4px;
 }
 
 .modal-text h3 {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 1.2rem;
   font-weight: 700;
   color: #131313;
@@ -365,7 +360,7 @@
 }
 
 .modal-expo {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-weight: 700;
   font-size: 1rem;
   color: #131313;
@@ -377,14 +372,20 @@
   gap: 12px;
 }
 
+/* ========== BOUTONS MODAL ========== */
 .btn-dark {
   padding: 10px 16px;
   background: #131313;
   color: #fff;
   border: none;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-primary);
   font-size: 0.85rem;
   cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-dark:hover {
+  background: #2a2a2a;
 }
 
 .btn-green {
@@ -392,12 +393,18 @@
   background: #22c55e;
   color: #fff;
   border: none;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-primary);
   font-size: 0.85rem;
   cursor: pointer;
+  transition: background 0.2s;
 }
 
+.btn-green:hover {
+  background: #16a34a;
+}
+
+/* ========== ERREUR ========== */
 .error {
-  color: #960502;
+  color: var(--color-red);
   font-size: 0.85rem;
 }
