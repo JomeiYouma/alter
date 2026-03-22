@@ -31,7 +31,7 @@ export default function Navbar() {
       <div className="nav-center">
         <div className="nav-links">
           <a href="/">L'EXPOSITION</a>
-          <a href="/">INFORMATIONS</a>
+          <a href="/informations">INFORMATIONS</a>
           <a href="/boutique">BOUTIQUE</a>
           <span className="nav-lang">FR &gt;</span>
         </div>
