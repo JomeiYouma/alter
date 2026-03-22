@@ -1,6 +1,6 @@
 /* ========== HERO ========== */
 .info-hero {
-  background: var(--bg-primary);
+  background: #1a1a1a;
   text-align: center;
   padding: 80px 10% 60px;
   position: relative;
@@ -16,7 +16,7 @@
   transform: translate(-50%, -50%);
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(150, 5, 2, 0.30) 0%, transparent 60%);
+  background: radial-gradient(circle, var(--glow-color-soft) 0%, var(--glow-color-hero) 35%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -86,7 +86,7 @@
 
 /* ========== MAIN ========== */
 .info-main {
-  background: var(--bg-primary);
+  background: #1a1a1a;
   padding: 60px 10%;
   min-height: calc(100vh - 60px - 180px);
   position: relative;

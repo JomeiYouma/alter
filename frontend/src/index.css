@@ -63,6 +63,14 @@
   /* Letter Spacing */
   --letter-spacing-sm: 1px;
   --letter-spacing-md: 2px;
+
+  /* Glows */
+  --glow-color-strong: rgba(150, 5, 2, 0.5);
+  --glow-color-medium: rgba(150, 5, 2, 0.3);
+  --glow-color-soft: rgba(150, 5, 2, 0.25);
+  --glow-color-hero: rgba(150, 5, 2, 0.10);
+  --glow-size-lg: 700px;
+  --glow-size-xl: 900px;
   
   /* Legacy compatibility */
   --bg-color: #000000;
@@ -105,15 +113,15 @@ h1 {
 .glow-top-left {
   top: 150px;
   left: -200px;
-  width: 700px;
-  height: 700px;
-  background: radial-gradient(circle, rgba(150, 5, 2, 0.5) 0%, transparent 65%);
+  width: var(--glow-size-lg);
+  height: var(--glow-size-lg);
+  background: radial-gradient(circle, var(--glow-color-strong) 0%, transparent 65%);
 }
 
 .glow-bottom-right {
   bottom: -150px;
   right: -200px;
-  width: 700px;
-  height: 700px;
-  background: radial-gradient(circle, rgba(150, 5, 2, 0.3) 0%, transparent 65%);
+  width: var(--glow-size-lg);
+  height: var(--glow-size-lg);
+  background: radial-gradient(circle, var(--glow-color-medium) 0%, transparent 65%);
 }
