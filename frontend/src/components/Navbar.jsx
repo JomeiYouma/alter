@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
-import logo from '../assets/logo.png';
+import logo from '../assets/logo-trans-white.png';
 import './css/Navbar.css';
+
+// ⚠️  Ajoute dans ton index.html (dans <head>) :
+// <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet" />
 
 export default function Navbar() {
   const [panierCount, setPanierCount] = useState(0);
@@ -21,16 +24,21 @@ export default function Navbar() {
 
   return (
     <nav className="auth-navbar">
-      <a href="/"><img src={logo} alt="Logo" className="logo-img" /></a>
-      <div className="nav-links">
-        <a href="/">L'EXPOSITION</a>
-        <a href="/">GALERIE</a>
-        <a href="/">INFORMATIONS</a>
-        <a href="/boutique">BOUTIQUE</a>
-        <span className="nav-lang">FR &gt;</span>
+      <div className="nav-left">
+        <a href="/"><img src={logo} alt="Logo" className="logo-img" /></a>
       </div>
+
+      <div className="nav-center">
+        <div className="nav-links">
+          <a href="/">L'EXPOSITION</a>
+          <a href="/">INFORMATIONS</a>
+          <a href="/boutique">BOUTIQUE</a>
+          <span className="nav-lang">FR &gt;</span>
+        </div>
+      </div>
+
       <div className="nav-actions">
-        <a href="/reservation" className="btn-reserve">RÉSERVER BILLETS</a>
+        <a href="/reservation" className="btn-reserve">BILLETERIE</a>
         <a href="/profil" className="nav-icon"><i className="bi bi-person-circle"></i></a>
         <a href="/panier" className="nav-icon panier-icon">
           <i className="bi bi-bag"></i>

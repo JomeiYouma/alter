@@ -21,7 +21,7 @@ body {
   min-height: calc(100vh - 60px);
   gap: 16px;
   padding: 40px 20px;
-  background-color: #F7F7F7;
+  background-color: var(--bg-primary);
 }
 
 .auth-container h2 {
@@ -31,7 +31,7 @@ body {
   margin-bottom: 10px;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: #131313;
+  color: var(--color-gray-light);
 }
 
 .auth-box {
@@ -81,12 +81,12 @@ body {
 }
 
 .auth-container p {
-  color: #131313;
+  color: var(--color-gray-light);
   font-size: 0.9rem;
 }
 
 .auth-container a {
-  color: #960502;
+  color: var(--color-red);
   text-decoration: none;
   font-weight: 600;
 }
@@ -96,12 +96,12 @@ body {
 }
 
 .error {
-  color: #960502;
+  color: var(--color-error);
   font-size: 0.9rem;
 }
 
 .success {
-  color: #1F1F39;
+  color: var(--color-success);
   font-size: 0.9rem;
 }
 
