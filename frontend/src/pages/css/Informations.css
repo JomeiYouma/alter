@@ -1,9 +1,34 @@
 /* ========== HERO ========== */
 .info-hero {
-  background: #111111;
+  background: var(--bg-primary);
   text-align: center;
   padding: 80px 10% 60px;
   position: relative;
+  overflow: hidden;
+}
+
+/* Glow centré derrière le titre */
+.info-hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(150, 5, 2, 0.30) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Contenu au-dessus du glow */
+.info-hero-title,
+.info-hero-expo,
+.info-hero-desc,
+.info-hero-btn,
+.info-hero-chevron {
+  position: relative;
+  z-index: 1;
 }
 
 .info-hero-title {
@@ -56,14 +81,16 @@
 .info-hero-chevron {
   margin-top: 40px;
   font-size: 2rem;
-  color: #555555;
+  color: var(--color-red);
 }
 
 /* ========== MAIN ========== */
 .info-main {
-  background: #1a1a1a;
+  background: var(--bg-primary);
   padding: 60px 10%;
   min-height: calc(100vh - 60px - 180px);
+  position: relative;
+  overflow: hidden;
 }
 
 /* ========== TITRE SECTION ========== */
@@ -75,19 +102,19 @@
   letter-spacing: 0.04em;
   color: #ffffff;
   margin-bottom: 40px;
-  /* Removed border-bottom */
   padding-bottom: 12px;
   display: inline-block;
+  position: relative;
+  z-index: 1;
 }
 
 .info-section-title .red {
   color: var(--color-red);
 }
 
-/* New class for underlining only "INFORMATIONS" */
 .info-section-title .underline {
   text-decoration: underline;
-  text-decoration-color: var(--color-red); /* Optional: change the color of the underline */
+  text-decoration-color: var(--color-red);
 }
 
 /* ========== CARDS ========== */
@@ -97,6 +124,8 @@
   border-radius: var(--border-radius);
   padding: var(--spacing-xl);
   margin-bottom: var(--spacing-2xl);
+  position: relative;
+  z-index: 1;
 }
 
 .info-card-title {
@@ -128,6 +157,8 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--spacing-2xl);
   margin-bottom: var(--spacing-2xl);
+  position: relative;
+  z-index: 1;
 }
 
 .info-grid-2 .info-card {
@@ -305,6 +336,8 @@
 .info-cta {
   text-align: center;
   margin-top: var(--spacing-3xl);
+  position: relative;
+  z-index: 1;
 }
 
 .info-cta-btn {

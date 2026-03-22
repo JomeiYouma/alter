@@ -8,41 +8,6 @@
   overflow: hidden;
 }
 
-/* ===== GLOWS ===== */
-.glow {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Haut gauche — derrière le header */
-.glow-top-left {
-  top: 150px;
-  left: -200px;
-  width: 700px;
-  height: 700px;
-  background: radial-gradient(circle, rgba(150, 5, 2, 0.5) 0%, transparent 65%);
-}
-
-/* Bas gauche — derrière les infos boutique */
-/* .glow-bottom-left {
-  bottom: -150px;
-  left: -200px;
-  width: 700px;
-  height: 700px;
-  background: radial-gradient(circle, rgba(150, 5, 2, 0.45) 0%, transparent 65%);
-} */
-
-/* Bas droit — coin bas droit */
-.glow-bottom-right {
-  bottom: -150px;
-  right: -200px;
-  width: 700px;
-  height: 700px;
-  background: radial-gradient(circle, rgba(150, 5, 2, 0.3) 0%, transparent 65%);
-}
-
 /* Contenu au-dessus des glows */
 .boutique-header,
 .boutique-search,
@@ -239,7 +204,6 @@
   border-radius: 2px;
 }
 
-/* ✅ CORRIGÉ — tous les badges en rouge */
 .cat-affiches,
 .cat-vetements,
 .cat-livres,

@@ -15,11 +15,15 @@ export default function Informations() {
           Explorez l'univers cyberpunk à travers des expositions d'art contemporain.
         </p>
         <a href="/reservation" className="info-hero-btn">DÉCOUVRIR</a>
-        <div className="info-hero-chevron">&#8964;</div>
+            <div className="info-hero-chevron" style={{ color: 'var(--color-red)' }}>&#8964;</div>
       </section>
 
       {/* ── Contenu principal ── */}
       <main className="info-main">
+
+        {/* Glows décoratifs */}
+        <div className="glow glow-top-left"></div>
+        <div className="glow glow-bottom-right"></div>
 
         <h2 className="info-section-title">
           <span className="red underline">INFORMATIONS</span> PRATIQUES
