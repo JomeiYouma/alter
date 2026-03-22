@@ -15,6 +15,7 @@ import Profil from './pages/Profil';
 import Boutique from './pages/Boutique';
 import Admin from './pages/Admin';
 import Paiement from './pages/Paiement';
+import Informations from './pages/Informations';
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
         <Route path="/boutique" element={<Boutique />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/paiement" element={<Paiement />} />
+        <Route path="/informations" element={<Informations />} />
       </Routes>
     </Router>
   );

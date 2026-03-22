@@ -75,13 +75,19 @@
   letter-spacing: 0.04em;
   color: #ffffff;
   margin-bottom: 40px;
-  border-bottom: 3px solid var(--color-red);
+  /* Removed border-bottom */
   padding-bottom: 12px;
   display: inline-block;
 }
 
 .info-section-title .red {
   color: var(--color-red);
+}
+
+/* New class for underlining only "INFORMATIONS" */
+.info-section-title .underline {
+  text-decoration: underline;
+  text-decoration-color: var(--color-red); /* Optional: change the color of the underline */
 }
 
 /* ========== CARDS ========== */

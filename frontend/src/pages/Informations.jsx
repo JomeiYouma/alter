@@ -22,7 +22,7 @@ export default function Informations() {
       <main className="info-main">
 
         <h2 className="info-section-title">
-          <span className="red">INFORMATIONS</span>PRATIQUES
+          <span className="red underline">INFORMATIONS</span> PRATIQUES
         </h2>
 
         {/* À propos */}
