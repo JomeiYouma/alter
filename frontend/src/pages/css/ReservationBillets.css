@@ -1,82 +1,81 @@
 /* ========== MAIN ========== */
 .billets-main {
   min-height: calc(100vh - 60px - 180px);
-  padding: 40px;
-  background: transparent;
+  padding: 40px 10%;
+  background: var(--bg-primary);
   font-family: var(--font-primary);
 }
 
 /* ========== TITRE ========== */
 .billets-title {
   font-family: var(--font-secondary);
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
   text-align: center;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: var(--letter-spacing-md);
   color: var(--text-light);
 }
 
 .billets-subtitle {
   text-align: center;
   color: var(--text-primary);
-  font-size: 0.9rem;
-  margin-bottom: 32px;
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-2xl);
 }
 
 /* ========== BANNIÈRE ========== */
 .billets-banner {
-  background: #1a1a1a;
+  background: var(--bg-light);
   height: 160px;
-  border-radius: 4px;
+  border-radius: var(--border-radius);
   display: flex;
   align-items: flex-end;
-  padding: 20px;
-  margin-bottom: 40px;
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-3xl);
 }
 
 .billets-banner-text h2 {
   font-family: var(--font-secondary);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-light);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-secondary);
 }
 
 .billets-banner-text p {
-  font-size: 0.85rem;
-  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  color: var(--text-accent);
 }
 
 /* ========== GRILLE ========== */
 .billets-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  gap: var(--spacing-2xl);
 }
 
 /* ========== SECTIONS ========== */
 .billets-section {
-  background: #f0f0f0;
-  border: 1px solid #ddd;
-  padding: 24px;
-  border-radius: 4px;
+  background: var(--bg-light);
+  border: var(--border-width) solid var(--text-accent);
+  padding: var(--spacing-xl);
 }
 
 .billets-section h3 {
   font-family: var(--font-primary);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #131313;
-  margin-bottom: 4px;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .billets-section-sub {
   font-size: 0.8rem;
-  color: #555;
-  margin-bottom: 16px;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-md);
 }
 
 /* ========== CALENDRIER ========== */
@@ -84,89 +83,88 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: var(--spacing-sm);
 }
 
 .calendar-header button {
   background: none;
   border: none;
-  font-size: 1.4rem;
+  font-size: var(--font-size-lg);
   cursor: pointer;
-  color: #131313;
+  color: var(--text-light);
 }
 
 .calendar-header span {
   font-family: var(--font-secondary);
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #131313;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
 }
 
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  gap: var(--spacing-xs);
   text-align: center;
 }
 
 .calendar-day-label {
   font-size: 0.75rem;
-  color: #888;
-  font-weight: 700;
-  padding: 4px;
+  color: var(--text-primary);
+  font-weight: var(--font-weight-bold);
+  padding: var(--spacing-xs);
 }
 
 .calendar-day {
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
   padding: 6px;
   cursor: pointer;
   border-radius: 50%;
-  transition: background 0.2s;
-  color: #131313;
-  font-weight: 600;
+  transition: background var(--transition-fast);
+  color: var(--text-light);
+  font-weight: var(--font-weight-medium);
 }
 
 .calendar-day.past {
-  color: #bbb;
+  color: #444;
   cursor: not-allowed;
 }
 
 .calendar-day:hover:not(.past) {
-  background: #e0e0e0;
+  background: #2a2a2a;
 }
 
 .calendar-day.selected {
-  background: #131313;
-  color: #fff;
-  border-radius: 50%;
+  background: var(--color-red);
+  color: var(--text-light);
 }
 
 /* ========== HORAIRES ========== */
 .horaires-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--spacing-sm);
 }
 
 .horaire-slot {
-  border: 1px solid #ddd;
-  padding: 12px;
+  border: var(--border-width) solid #2a2a2a;
+  padding: var(--spacing-sm);
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  background: #fff;
-  border-radius: 4px;
+  gap: var(--spacing-xs);
+  background: var(--bg-color);
 }
 
 .horaire-slot:hover:not(.disabled) {
   border-color: var(--color-red);
+  background: var(--color-red-dark);
 }
 
 .horaire-slot.selected {
   border-color: var(--color-red);
-  background: #fff5f5;
+  background: var(--color-red-dark);
 }
 
 .horaire-slot.disabled {
@@ -176,62 +174,63 @@
 
 .horaire-time {
   font-family: var(--font-secondary);
-  font-size: 1rem;
-  font-weight: 700;
-  color: #131313;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
 }
 
 .horaire-places {
   font-size: 0.75rem;
   background: var(--color-red);
-  color: #fff;
-  padding: 2px 8px;
+  color: var(--text-light);
+  padding: 2px var(--spacing-sm);
   display: inline-block;
   width: fit-content;
-  border-radius: 2px;
+  border-radius: var(--border-radius);
 }
 
 /* ========== TARIF ========== */
 .tarif-table {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
-  font-size: 0.85rem;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-sm);
 }
 
 .tarif-row {
   display: flex;
   justify-content: space-between;
   padding-bottom: 6px;
-  border-bottom: 1px solid #e0e0e0;
-  color: #333;
+  border-bottom: var(--border-width) solid #2a2a2a;
+  color: var(--text-primary);
 }
 
 .tarif-row.total {
-  font-weight: 700;
-  color: #131313;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-secondary);
   border-bottom: none;
 }
 
 /* ========== BOUTON CONTINUER ========== */
 .btn-continuer {
   width: 100%;
-  padding: 12px;
-  background: #888;
-  color: #fff;
+  padding: var(--spacing-sm);
+  background: #2a2a2a;
+  color: var(--text-primary);
   border: none;
   font-family: var(--font-secondary);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
   cursor: not-allowed;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: background 0.2s;
+  letter-spacing: var(--letter-spacing-sm);
+  transition: background var(--transition-fast);
 }
 
 .btn-continuer.active {
   background: var(--color-red);
+  color: var(--color-white);
   cursor: pointer;
 }
 
@@ -243,75 +242,75 @@
 .finaliser-box {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--spacing-md);
 }
 
 .finaliser-label {
-  font-size: 0.9rem;
-  color: #131313;
+  font-size: var(--font-size-sm);
+  color: var(--text-light);
 }
 
 .places-counter {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--spacing-md);
 }
 
 .places-counter button {
   width: 32px;
   height: 32px;
-  border: 1px solid #131313;
+  border: var(--border-width) solid var(--text-primary);
   background: none;
-  font-size: 1.2rem;
+  font-size: var(--font-size-md);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #131313;
+  color: var(--text-accent);
 }
 
 .places-counter span {
   font-family: var(--font-secondary);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #131313;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-accent);
 }
 
 .finaliser-recap {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 0.85rem;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
 }
 
 .recap-row {
   display: flex;
   justify-content: space-between;
-  color: #333;
+  color: var(--text-secondary);
   padding-bottom: 6px;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: var(--border-width) solid #2a2a2a;
 }
 
 .recap-row.total {
-  font-weight: 700;
-  color: #131313;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
   border-bottom: none;
 }
 
 /* ========== BOUTON PANIER ========== */
 .btn-panier {
   width: 100%;
-  padding: 12px;
+  padding: var(--spacing-sm);
   background: var(--color-red);
-  color: #fff;
+  color: var(--color-white);
   border: none;
   font-family: var(--font-secondary);
-  font-size: 0.9rem;
-  font-weight: 700;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: background 0.2s;
+  letter-spacing: var(--letter-spacing-sm);
+  transition: background var(--transition-fast);
 }
 
 .btn-panier:hover {
@@ -322,7 +321,7 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.7);
+  background: rgba(0, 0, 0, 0.8);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -330,58 +329,67 @@
 }
 
 .modal {
-  background: #fff;
-  padding: 32px;
+  background: var(--bg-secondary);
+  padding: var(--spacing-2xl);
   max-width: 480px;
   width: 90%;
-  border-radius: 4px;
+  border-radius: var(--border-radius);
 }
 
 .modal-content {
   display: flex;
-  gap: 24px;
+  gap: var(--spacing-xl);
   align-items: center;
 }
 
 .modal-img {
   width: 100px;
   height: 100px;
-  background: #d0d0d0;
+  background: var(--color-gray-light);
   flex-shrink: 0;
-  border-radius: 4px;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.modal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .modal-text h3 {
   font-family: var(--font-secondary);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #131313;
-  margin-bottom: 8px;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
 }
 
 .modal-expo {
   font-family: var(--font-secondary);
-  font-weight: 700;
-  font-size: 1rem;
-  color: #131313;
-  margin-bottom: 16px;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-sm);
+  color: var(--color-gray);
+  margin-bottom: var(--spacing-md);
 }
 
 .modal-actions {
   display: flex;
-  gap: 12px;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
 }
 
 /* ========== BOUTONS MODAL ========== */
 .btn-dark {
-  padding: 10px 16px;
-  background: #131313;
-  color: #fff;
+  padding: 10px var(--spacing-md);
+  background: var(--color-black);
+  color: var(--color-white);
   border: none;
   font-family: var(--font-primary);
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
   cursor: pointer;
-  transition: background 0.2s;
+  border-radius: var(--border-radius);
+  transition: background var(--transition-fast);
 }
 
 .btn-dark:hover {
@@ -389,14 +397,15 @@
 }
 
 .btn-green {
-  padding: 10px 16px;
+  padding: 10px var(--spacing-md);
   background: #22c55e;
-  color: #fff;
+  color: var(--color-white);
   border: none;
   font-family: var(--font-primary);
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
   cursor: pointer;
-  transition: background 0.2s;
+  border-radius: var(--border-radius);
+  transition: background var(--transition-fast);
 }
 
 .btn-green:hover {
@@ -406,5 +415,5 @@
 /* ========== ERREUR ========== */
 .error {
   color: var(--color-red);
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
 }

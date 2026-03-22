@@ -10,12 +10,18 @@ export default function Boutique() {
   const [produits, setProduits] = useState([]);
   const [search, setSearch] = useState("");
   const [categorie, setCategorie] = useState("TOUS LES PRODUITS");
+  const [notification, setNotification] = useState(null);
+  const [panierCount, setPanierCount] = useState(0);
 
   useEffect(() => {
     fetch(`${API}/api/produits`)
       .then(res => res.json())
       .then(data => setProduits(data.produits || []))
       .catch(() => console.error("Erreur chargement produits"));
+
+    // Charger le count du panier
+    const panier = JSON.parse(localStorage.getItem("panier") || "[]");
+    setPanierCount(panier.length);
   }, []);
 
   const filtered = produits.filter(p => {
@@ -24,16 +30,60 @@ export default function Boutique() {
     return matchCat && matchSearch;
   });
 
+  // ========== AJOUTER AU PANIER ==========
+  const ajouterAuPanier = (produit) => {
+    const panier = JSON.parse(localStorage.getItem("panier") || "[]");
+    
+    // Vérifier si le produit est déjà dans le panier
+    const existant = panier.find(item => item.id === produit.id && item.type === 'produit');
+    
+    if (existant) {
+      existant.quantite += 1;
+    } else {
+      panier.push({
+        id: produit.id,
+        type: 'produit',
+        nom: produit.nom,
+        prix: parseFloat(produit.prix),
+        quantite: 1,
+        categorie: produit.categorie
+      });
+    }
+
+    localStorage.setItem("panier", JSON.stringify(panier));
+    window.dispatchEvent(new Event("panierUpdated"));
+    setPanierCount(panier.length);
+
+    // Notification
+    setNotification(`"${produit.nom}" ajouté au panier !`);
+    setTimeout(() => setNotification(null), 3000);
+  };
+
   return (
     <>
       <Navbar />
+
+      {/* ========== NOTIFICATION ========== */}
+      {notification && (
+        <div className="boutique-notif">
+          <i className="bi bi-check-circle"></i> {notification}
+        </div>
+      )}
+
       <main className="boutique-main">
+
+        {/* Glows décoratifs */}
+        <div className="glow glow-top-left"></div>
+        <div className="glow glow-bottom-right"></div>
+
+        {/* ========== HEADER ========== */}
         <div className="boutique-header">
-          <h1><span className="red">LA</span>BOUTIQUE</h1>
+          <h1><span className="red">LA </span>BOUTIQUE</h1>
           <div className="boutique-redline"></div>
           <p className="boutique-desc">Emportez un morceau de l'exposition ALTER avec vous. Découvrez notre sélection exclusive de produits dérivés inspirés par l'univers d'AKIRA.</p>
         </div>
 
+        {/* ========== RECHERCHE ========== */}
         <div className="boutique-search">
           <i className="bi bi-search"></i>
           <input
@@ -44,6 +94,7 @@ export default function Boutique() {
           />
         </div>
 
+        {/* ========== FILTRES ========== */}
         <div className="boutique-filters">
           <span className="filter-label"><i className="bi bi-funnel"></i> CATÉGORIES:</span>
           {categories.map(cat => (
@@ -57,13 +108,15 @@ export default function Boutique() {
           ))}
         </div>
 
+        {/* ========== META ========== */}
         <div className="boutique-meta">
-          <span>{filtered.length} produits trouvés</span>
-          <button className="btn-panier-boutique">
-            <i className="bi bi-bag"></i> PANIER (0)
+          <span style={{color: '#ffffff'}}><span className="red">{filtered.length}</span> produits trouvés</span>
+          <button className="btn-panier-boutique" onClick={() => window.location.href = '/panier'}>
+            <i className="bi bi-bag"></i> PANIER ({panierCount})
           </button>
         </div>
 
+        {/* ========== GRILLE PRODUITS ========== */}
         <div className="boutique-grid">
           {filtered.map(produit => (
             <div key={produit.id} className="boutique-card">
@@ -75,13 +128,16 @@ export default function Boutique() {
                 <p className="boutique-nom">{produit.nom}</p>
                 <div className="boutique-footer">
                   <p className="boutique-prix">{parseFloat(produit.prix).toFixed(2)}€</p>
-                  <button className="boutique-add"><i className="bi bi-cart"></i></button>
+                  <button className="boutique-add" onClick={() => ajouterAuPanier(produit)}>
+                    <i className="bi bi-cart"></i>
+                  </button>
                 </div>
               </div>
             </div>
           ))}
         </div>
 
+        {/* ========== INFOS BOUTIQUE ========== */}
         <div className="boutique-infos">
           <h4>INFORMATIONS BOUTIQUE</h4>
           <div className="boutique-infos-grid">
@@ -99,6 +155,7 @@ export default function Boutique() {
             </div>
           </div>
         </div>
+
       </main>
       <Footer />
     </>

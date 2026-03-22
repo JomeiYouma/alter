@@ -1,10 +1,57 @@
 .boutique-main {
   min-height: 100vh;
-  padding: 40px;
-  background: var(--bg-color);
+  padding: 60px 10%;
+  background: #000000;
   font-family: var(--font-primary);
-  max-width: 900px;
   margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== GLOWS ===== */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Haut gauche — derrière le header */
+.glow-top-left {
+  top: 150px;
+  left: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(150, 5, 2, 0.5) 0%, transparent 65%);
+}
+
+/* Bas gauche — derrière les infos boutique */
+/* .glow-bottom-left {
+  bottom: -150px;
+  left: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(150, 5, 2, 0.45) 0%, transparent 65%);
+} */
+
+/* Bas droit — coin bas droit */
+.glow-bottom-right {
+  bottom: -150px;
+  right: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(150, 5, 2, 0.3) 0%, transparent 65%);
+}
+
+/* Contenu au-dessus des glows */
+.boutique-header,
+.boutique-search,
+.boutique-filters,
+.boutique-meta,
+.boutique-grid,
+.boutique-infos {
+  position: relative;
+  z-index: 1;
 }
 
 .boutique-header {
@@ -120,7 +167,8 @@
 }
 
 .boutique-meta span {
-  font-size: 0.85rem;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
   color: var(--color-red);
   font-family: var(--font-primary);
 }
@@ -155,20 +203,22 @@
 }
 
 .boutique-card {
-  background: #1a1a1a;
+  background: #111111;
   border: 1px solid #2a2a2a;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
 }
 
 .boutique-card:hover {
   border-color: var(--color-red);
+  box-shadow: 0 0 8px var(--color-red);
 }
 
 .boutique-img {
   width: 100%;
   height: 200px;
-  background: #2a2a2a;
+  background: #1a1a1a;
 }
 
 .boutique-info {
@@ -189,10 +239,14 @@
   border-radius: 2px;
 }
 
-.cat-affiches { background: #2a1a1a; color: var(--color-red); }
-.cat-vetements { background: #1a2a1a; color: #4ade80; }
-.cat-livres { background: #1a2a2a; color: #60a5fa; }
-.cat-accessoires { background: #2a2a1a; color: #facc15; }
+/* ✅ CORRIGÉ — tous les badges en rouge */
+.cat-affiches,
+.cat-vetements,
+.cat-livres,
+.cat-accessoires {
+  background: var(--color-red);
+  color: #ffffff;
+}
 
 .boutique-nom {
   font-family: var(--font-secondary);
@@ -264,4 +318,31 @@
   font-size: 0.8rem;
   color: var(--text-primary);
   line-height: 1.5;
+}
+
+/* ========== NOTIFICATION ========== */
+.boutique-notif {
+  position: fixed;
+  top: 120px;
+  right: 24px;
+  background: #1a1a1a;
+  border: 1px solid var(--color-red);
+  color: var(--text-light);
+  padding: 12px 20px;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slideIn 0.3s ease;
+}
+
+.boutique-notif i {
+  color: var(--color-red);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
 }
