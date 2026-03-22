@@ -77,7 +77,6 @@
   color: var(--text-secondary);
   margin-bottom: var(--spacing-md);
 }
-
 /* ========== CALENDRIER ========== */
 .calendar-header {
   display: flex;
@@ -91,14 +90,14 @@
   border: none;
   font-size: var(--font-size-lg);
   cursor: pointer;
-  color: var(--text-light);
+  color: #131313;
 }
 
 .calendar-header span {
   font-family: var(--font-secondary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
-  color: var(--text-light);
+  color: #131313;
 }
 
 .calendar-grid {
@@ -110,7 +109,7 @@
 
 .calendar-day-label {
   font-size: 0.75rem;
-  color: var(--text-primary);
+  color: #888;
   font-weight: var(--font-weight-bold);
   padding: var(--spacing-xs);
 }
@@ -121,22 +120,22 @@
   cursor: pointer;
   border-radius: 50%;
   transition: background var(--transition-fast);
-  color: var(--text-light);
+  color: #131313;
   font-weight: var(--font-weight-medium);
 }
 
 .calendar-day.past {
-  color: #444;
+  color: #bbb;
   cursor: not-allowed;
 }
 
 .calendar-day:hover:not(.past) {
-  background: #2a2a2a;
+  background: #e0e0e0;
 }
 
 .calendar-day.selected {
-  background: var(--color-red);
-  color: var(--text-light);
+  background: #131313;
+  color: #fff;
 }
 
 /* ========== HORAIRES ========== */
