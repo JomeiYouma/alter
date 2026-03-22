@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import logo from '../assets/logo-trans-white.png';
+import logo from "../assets/img/logo-trans-white.png";
 import './css/Navbar.css';
 
 // ⚠️  Ajoute dans ton index.html (dans <head>) :

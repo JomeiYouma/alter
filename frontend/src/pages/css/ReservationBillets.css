@@ -28,7 +28,6 @@
 /* ========== BANNIÈRE ========== */
 .billets-banner {
   position: relative;
-  background: url('/img/banner.jpg') center center / cover no-repeat;
   height: 180px;
   border-radius: var(--border-radius);
   display: flex;
@@ -36,13 +35,16 @@
   padding: var(--spacing-lg);
   margin-bottom: var(--spacing-3xl);
   overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .billets-banner::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -51,13 +53,13 @@
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   color: #ffffff;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 .billets-banner-text p {
   font-size: var(--font-size-sm);
-  color: rgba(255,255,255,0.85);
-  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 /* Flèches bannière */
@@ -66,7 +68,7 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0,0,0,0.45);
+  background: rgba(0, 0, 0, 0.45);
   color: #fff;
   border: none;
   width: 32px;
@@ -80,10 +82,19 @@
   transition: background 0.2s;
   z-index: 2;
 }
-.billets-banner-prev { left: 12px; }
-.billets-banner-next { right: 12px; }
+
+.billets-banner-prev {
+  left: 12px;
+}
+
+.billets-banner-next {
+  right: 12px;
+}
+
 .billets-banner-prev:hover,
-.billets-banner-next:hover { background: rgba(0,0,0,0.7); }
+.billets-banner-next:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
 
 /* Dots bannière */
 .billets-banner-dots {
@@ -93,13 +104,15 @@
   display: flex;
   gap: 5px;
 }
+
 .billets-banner-dots span {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.4);
+  background: rgba(255, 255, 255, 0.4);
   display: block;
 }
+
 .billets-banner-dots span.active {
   background: #ffffff;
 }
@@ -117,7 +130,7 @@
   border: 1px solid #e0e0e0;
   padding: var(--spacing-xl);
   border-radius: var(--border-radius);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .billets-section h3 {
@@ -491,7 +504,7 @@
   max-width: 480px;
   width: 90%;
   border-radius: var(--border-radius);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
 
 .modal-content {
@@ -503,9 +516,15 @@
 .modal-img {
   width: 90px;
   height: 90px;
-  background: #e8e8e8;
   flex-shrink: 0;
   border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.modal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .modal-text h3 {
@@ -528,11 +547,13 @@
   display: flex;
   gap: var(--spacing-sm);
   margin-top: var(--spacing-md);
+  align-items: stretch;
 }
 
 /* ========== BOUTONS MODAL ========== */
 .btn-dark {
-  padding: 10px var(--spacing-md);
+  flex: 1;
+  padding: 0 var(--spacing-md);
   background: #1a1a1a;
   color: #ffffff;
   border: none;
@@ -548,7 +569,8 @@
 }
 
 .btn-green {
-  padding: 10px var(--spacing-md);
+  flex: 1;
+  padding: 0 var(--spacing-md);
   background: #22c55e;
   color: #ffffff;
   border: none;
@@ -574,9 +596,11 @@
   .billets-main {
     padding: 24px 5%;
   }
+
   .billets-grid {
     grid-template-columns: 1fr;
   }
+
   .horaires-grid {
     grid-template-columns: 1fr 1fr;
   }
