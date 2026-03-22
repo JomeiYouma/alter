@@ -18,12 +18,14 @@ import './css/Home.css';
 
 const RIDE_DURATION_MS = 2800;
 const CARTEL_DELAY_MS = 400;
+const BOOT_DURATION_MS = 620; // durée animation boot CartelOverlay
 
 const SEQ = {
   IDLE: 'idle',
   RIDING: 'riding',
-  CARTEL: 'cartel',
   TRANSITIONING: 'transitioning',
+  BOOTING: 'booting',  // cartel visible mais animation en cours — inputs bloqués
+  CARTEL: 'cartel',
   DONE: 'done',
 };
 
@@ -38,23 +40,27 @@ export default function Home() {
 
   const seqRef = useRef(SEQ.IDLE);
   const rideTimerRef = useRef(null);
+  const bootTimerRef = useRef(null);
 
   const setSeqBoth = useCallback((s) => { seqRef.current = s; setSeq(s); }, []);
-  const isLocked = () =>
-    seqRef.current === SEQ.TRANSITIONING ||
-    seqRef.current === SEQ.RIDING;
 
-  // ── Reset scène au montage du composant ───────────────────────────────────
-  // Garantit caméra A + route arrêtée, même si on revient d'une autre page
+  const isLocked = () => [
+    SEQ.TRANSITIONING,
+    SEQ.RIDING,
+    SEQ.BOOTING,
+  ].includes(seqRef.current);
+
+  // ── Reset scène au montage ────────────────────────────────────────────────
 
   useEffect(() => {
     SceneEvents.reset();
   }, []);
 
-  // ── Ride (goNext) ─────────────────────────────────────────────────────────
+  // ── startRide — déclenche le ride vers targetIndex ────────────────────────
 
   const startRide = useCallback((targetIndex) => {
     clearTimeout(rideTimerRef.current);
+    clearTimeout(bootTimerRef.current);
 
     setSeqBoth(SEQ.TRANSITIONING);
     setCartelVisible(false);
@@ -74,12 +80,38 @@ export default function Home() {
       setTimeout(() => {
         setCartelIndex(targetIndex);
         setCartelVisible(true);
-        setSeqBoth(SEQ.CARTEL);
+        setSeqBoth(SEQ.BOOTING);
+
+        // Débloquer les inputs après la durée du boot
+        bootTimerRef.current = setTimeout(() => {
+          setSeqBoth(SEQ.CARTEL);
+        }, BOOT_DURATION_MS);
+
       }, CARTEL_DELAY_MS);
     }, RIDE_DURATION_MS);
   }, [setSeqBoth]);
 
-  // ── goNext — toujours avec ride ───────────────────────────────────────────
+  // ── showCartel — affiche directement un cartel (swap sans ride) ───────────
+
+  const showCartel = useCallback((index) => {
+    clearTimeout(bootTimerRef.current);
+
+    setCartelVisible(false);
+    setRideTarget(index);
+    setSeqBoth(SEQ.TRANSITIONING);
+
+    setTimeout(() => {
+      setCartelIndex(index);
+      setCartelVisible(true);
+      setSeqBoth(SEQ.BOOTING);
+
+      bootTimerRef.current = setTimeout(() => {
+        setSeqBoth(SEQ.CARTEL);
+      }, BOOT_DURATION_MS);
+    }, 300);
+  }, [setSeqBoth]);
+
+  // ── goNext ────────────────────────────────────────────────────────────────
 
   const goNext = useCallback(() => {
     if (isLocked()) return;
@@ -100,16 +132,14 @@ export default function Home() {
     }
   }, [cartelIndex, startRide, setSeqBoth]);
 
-  // ── goPrev — swap direct, sans ride ──────────────────────────────────────
+  // ── goPrev — swap direct sans ride ────────────────────────────────────────
 
   const goPrev = useCallback(() => {
     if (isLocked()) return;
 
-    // Depuis DONE : revenir au dernier cartel directement
     if (seqRef.current === SEQ.DONE) {
-      setCartelIndex(cartels.length - 1);
-      setCartelVisible(true);
-      setSeqBoth(SEQ.CARTEL);
+      // Depuis DONE : afficher le dernier cartel directement
+      showCartel(cartels.length - 1);
       return;
     }
 
@@ -118,26 +148,23 @@ export default function Home() {
     const prev = cartelIndex - 1;
 
     if (prev < 0) {
-      // Retour IDLE — caméra A, pas de ride
+      // Retour IDLE
       setCartelVisible(false);
       setIsRiding(false);
+      clearTimeout(bootTimerRef.current);
       setTimeout(() => {
         SceneEvents.goTo('a');
         setSeqBoth(SEQ.IDLE);
         setShowScrollCTA(true);
         setShowProgress(false);
         setCartelIndex(0);
+        setRideTarget(0);
       }, 300);
       return;
     }
 
-    // Swap direct : fade-out → swap → boot du nouveau cartel
-    setCartelVisible(false);
-    setTimeout(() => {
-      setCartelIndex(prev);
-      setCartelVisible(true);
-    }, 300);
-  }, [cartelIndex, setSeqBoth]);
+    showCartel(prev);
+  }, [cartelIndex, setSeqBoth, showCartel]);
 
   // ── Inputs ────────────────────────────────────────────────────────────────
 
@@ -183,14 +210,14 @@ export default function Home() {
 
   useEffect(() => () => {
     clearTimeout(rideTimerRef.current);
-    // Stopper la scène si on quitte la page en plein ride
+    clearTimeout(bootTimerRef.current);
     SceneEvents.reset();
   }, []);
 
   // ── Rendu ─────────────────────────────────────────────────────────────────
 
   const isIdle = seq === SEQ.IDLE;
-  const isCartel = seq === SEQ.CARTEL;
+  const isCartel = seq === SEQ.CARTEL || seq === SEQ.BOOTING;
   const isDone = seq === SEQ.DONE;
   const isLastCartel = cartelIndex === cartels.length - 1;
   const showCTABlock = isIdle || isDone;
@@ -199,6 +226,8 @@ export default function Home() {
     <div className="home">
 
       <MotorcycleScene />
+
+
 
       <div className="home__navbar">
         <Navbar />
@@ -236,19 +265,24 @@ export default function Home() {
         />
       )}
 
-      {showCTABlock && (
-        <div className="home__cta-wrap">
-          {isIdle && (
-            <p className="home__tagline">
-              Comment décrire une société en observant sa technologie
-            </p>
-          )}
+      {isIdle && (
+        <div className="home__hero">
+          <h1 className="home__title" aria-label="ALTER">ALTER</h1>
+          <p className="home__tagline">
+            Comment décrire une société en observant sa technologie
+          </p>
           <div className="home__cta-buttons">
             <Link to="/reservation" className="home__btn home__btn--primary">
               Réserver un Billet
             </Link>
-            <Link to="/legal" className="home__btn home__btn--secondary">
-              Mentions Légales
+          </div>
+        </div>
+      )}
+      {isDone && (
+        <div className="home__hero">
+          <div className="home__cta-buttons">
+            <Link to="/reservation" className="home__btn home__btn--primary">
+              Réserver un Billet
             </Link>
           </div>
         </div>
