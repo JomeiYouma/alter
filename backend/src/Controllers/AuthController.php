@@ -82,9 +82,9 @@ class AuthController extends Controller {
         }
 
         $password = password_hash($data['password'], PASSWORD_BCRYPT);
-        $stmt = $this->conn->prepare("UPDATE users SET password = :password WHERE email = :email");
-
-        if ($stmt->execute(['password' => $password, 'email' => $payload['email']])) {
+        
+        $userModel = new User();
+        if ($userModel->updatePassword($payload['email'], $password)) {
             $this->jsonResponse(['message' => 'Mot de passe mis à jour avec succès']);
         } else {
             $this->jsonResponse(['error' => 'Erreur lors de la mise à jour'], 500);
@@ -133,13 +133,12 @@ class AuthController extends Controller {
             return;
         }
 
-        $sql = "UPDATE users SET " . implode(', ', $fields) . " WHERE email = :email";
-        $stmt = $this->conn->prepare($sql);
-
-        if ($stmt->execute($params)) {
-            $stmt2 = $this->conn->prepare("SELECT nom, prenom, photo FROM users WHERE email = :email");
-            $stmt2->execute(['email' => $payload['email']]);
-            $user = $stmt2->fetch(PDO::FETCH_ASSOC);
+        $userModel = new User();
+        if ($userModel->updateProfile($payload['email'], $fields, $params)) {
+            $user = $userModel->findByEmail($payload['email']);
+            if ($user && isset($user['password'])) {
+                unset($user['password']);
+            }
             $this->jsonResponse(['message' => 'Profil mis à jour', 'user' => $user]);
         } else {
             $this->jsonResponse(['error' => 'Erreur lors de la mise à jour'], 500);
@@ -149,11 +148,11 @@ class AuthController extends Controller {
     public function getProfil() {
         $payload = AuthMiddleware::checkToken();
 
-        $stmt = $this->conn->prepare("SELECT email, role, nom, prenom, photo FROM users WHERE email = :email");
-        $stmt->execute(['email' => $payload['email']]);
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        $userModel = new User();
+        $user = $userModel->findByEmail($payload['email']);
 
         if ($user) {
+            unset($user['password']);
             $this->jsonResponse(['user' => $user]);
         } else {
             $this->jsonResponse(['error' => 'Utilisateur non trouvé'], 404);

@@ -28,6 +28,17 @@ class User {
         ]);
     }
 
+    public function updatePassword($email, $password) {
+        $stmt = $this->conn->prepare("UPDATE users SET password = :password WHERE email = :email");
+        return $stmt->execute(['password' => $password, 'email' => $email]);
+    }
+
+    public function updateProfile($email, $fields, $params) {
+        $sql = "UPDATE users SET " . implode(', ', $fields) . " WHERE email = :email";
+        $stmt = $this->conn->prepare($sql);
+        return $stmt->execute($params);
+    }
+
     public function emailExists($email) {
         $stmt = $this->conn->prepare("SELECT id FROM users WHERE email = :email");
         $stmt->execute(['email' => $email]);
