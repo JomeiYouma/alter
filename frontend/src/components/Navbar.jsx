@@ -38,7 +38,7 @@ export default function Navbar() {
 
       {/* ── Actions desktop ── */}
       <div className="nav-actions">
-        <a href="/reservation" className="btn-reserve">BILLETERIE</a>
+        <a href="/reservation/billets" className="btn-reserve">BILLETERIE</a>
         <a href="/profil" className="nav-icon"><i className="bi bi-person-circle"></i></a>
         <a href="/panier" className="nav-icon panier-icon">
           <i className="bi bi-bag"></i>
@@ -63,7 +63,7 @@ export default function Navbar() {
         <a href="/informations" onClick={() => setMenuOpen(false)}>INFORMATIONS</a>
         <a href="/boutique" onClick={() => setMenuOpen(false)}>BOUTIQUE</a>
         <span className="nav-lang">FR &gt;</span>
-        <a href="/reservation" className="btn-reserve" onClick={() => setMenuOpen(false)}>BILLETERIE</a>
+        <a href="/reservation/billets" className="btn-reserve" onClick={() => setMenuOpen(false)}>BILLETERIE</a>
         <div className="nav-mobile-icons">
           <a href="/profil" className="nav-icon" onClick={() => setMenuOpen(false)}>
             <i className="bi bi-person-circle"></i>

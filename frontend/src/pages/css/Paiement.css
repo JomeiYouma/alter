@@ -88,7 +88,7 @@
 }
 
 /* Formulaire */
-.paiement-form {
+/* .paiement-form {
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -137,7 +137,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-}
+} */
 
 /* Actions */
 .paiement-actions {
@@ -146,9 +146,8 @@
     gap: 16px;
 }
 
-.btn-dark {
+.btn-dark, .btn-green {
     padding: 14px 24px;
-    background: #131313;
     color: #fff;
     border: none;
     font-family: 'Chakra Petch', sans-serif;
@@ -164,18 +163,12 @@
     background: #333;
 }
 
+.btn-dark {
+        background: #131313;
+}
+
 .btn-green {
-    padding: 14px 24px;
-    background: #22c55e;
-    color: #fff;
-    border: none;
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: background 0.2s;
+        background: #22c55e;
 }
 
 .btn-green:hover {

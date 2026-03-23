@@ -101,6 +101,7 @@ export default function Paiement() {
                         </div>
                     </div>
 
+                    {/*
                     <div className="paiement-form">
                         <h3>Informations de paiement</h3>
                         <div className="form-group">
@@ -127,6 +128,8 @@ export default function Paiement() {
                     </div>
 
                     {erreur && <p className="error">{erreur}</p>}
+
+                    */} 
 
                     <div className="paiement-actions">
                         <button className="btn-dark" onClick={() => window.location.href = "/panier"}>
