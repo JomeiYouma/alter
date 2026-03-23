@@ -11,7 +11,7 @@ import './css/ProgressBar.css';
  *   i < target   → --done (rouge fixe)
  *   i > target   → --empty
  */
-export default function ProgressBar({ target, total, visible, riding, rideDurationMs }) {
+export default function ProgressBar({ target, total, visible, riding, rideDurationMs, onStepClick }) {
   const [fillPct, setFillPct] = useState(0);
   const rafRef = useRef(null);
   const startRef = useRef(null);
@@ -44,14 +44,14 @@ export default function ProgressBar({ target, total, visible, riding, rideDurati
         {Array.from({ length: total }).map((_, i) => {
           if (i < target) {
             return (
-              <div key={i} className="pb__step-wrap">
+              <div key={i} className="pb__step-wrap" onClick={() => onStepClick?.(i)}>
                 <div className="pb__step pb__step--done" />
               </div>
             );
           }
           if (i === target) {
             return (
-              <div key={i} className="pb__step-wrap">
+              <div key={i} className="pb__step-wrap" onClick={() => onStepClick?.(i)}>
                 <div className="pb__step pb__step--active">
                   <div className="pb__step-fill" style={{ width: `${fillPct}%` }} />
                 </div>
@@ -59,7 +59,7 @@ export default function ProgressBar({ target, total, visible, riding, rideDurati
             );
           }
           return (
-            <div key={i} className="pb__step-wrap">
+            <div key={i} className="pb__step-wrap" onClick={() => onStepClick?.(i)}>
               <div className="pb__step pb__step--empty" />
             </div>
           );

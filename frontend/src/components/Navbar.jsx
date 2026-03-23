@@ -1,9 +1,17 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import logo from '../assets/logo.png';
 import './css/Navbar.css';
 
 export default function Navbar() {
   const [panierCount, setPanierCount] = useState(0);
+  const location = useLocation();
+
+  const handleHomeClick = (e) => {
+    if (location.pathname === '/') {
+      e.preventDefault();
+    }
+  };
 
   useEffect(() => {
     const updateCount = () => {
@@ -21,21 +29,23 @@ export default function Navbar() {
 
   return (
     <nav className="auth-navbar">
-      <a href="/"><img src={logo} alt="Logo" className="logo-img" /></a>
+      <Link to="/" onClick={handleHomeClick}>
+        <img src={logo} alt="Logo" className="logo-img" />
+      </Link>
       <div className="nav-links">
-        <a href="/">L'EXPOSITION</a>
-        <a href="/jeu">JEU</a>
-        <a href="/">INFORMATIONS</a>
-        <a href="/boutique">BOUTIQUE</a>
+        <Link to="/" onClick={handleHomeClick}>L'EXPOSITION</Link>
+        <Link to="/jeu">JEU</Link>
+        <Link to="/" onClick={handleHomeClick}>INFORMATIONS</Link>
+        <Link to="/boutique">BOUTIQUE</Link>
         <span className="nav-lang">FR &gt;</span>
       </div>
       <div className="nav-actions">
-        <a href="/reservation" className="btn-reserve">RÉSERVER BILLETS</a>
-        <a href="/profil" className="nav-icon"><i className="bi bi-person-circle"></i></a>
-        <a href="/panier" className="nav-icon panier-icon">
+        <Link to="/reservation" className="btn-reserve">RÉSERVER BILLETS</Link>
+        <Link to="/profil" className="nav-icon"><i className="bi bi-person-circle"></i></Link>
+        <Link to="/panier" className="nav-icon panier-icon">
           <i className="bi bi-bag"></i>
           {panierCount > 0 && <span className="panier-badge">{panierCount}</span>}
-        </a>
+        </Link>
       </div>
     </nav>
   );

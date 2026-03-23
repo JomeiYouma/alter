@@ -240,6 +240,17 @@ export default function Home() {
         visible={showProgress}
         riding={isRiding}
         rideDurationMs={RIDE_DURATION_MS}
+        onStepClick={(index) => {
+          if (!isRiding && index === cartelIndex) return;
+
+          if (isRiding) {
+            clearTimeout(rideTimerRef.current);
+            SceneEvents.stop();
+            setIsRiding(false);
+          }
+
+          showCartel(index);
+        }}
       />
 
       <CartelOverlay
