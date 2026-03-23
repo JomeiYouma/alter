@@ -5,13 +5,28 @@ use App\Config\JWT;
 
 class AuthMiddleware {
     public static function checkToken() {
-        if(!isset($_SERVER['HTTP_AUTHORIZATION'])) {
+        
+        // Lire le token depuis plusieurs sources (Apache bloque parfois HTTP_AUTHORIZATION)
+        $authHeader = null;
+
+        if (isset($_SERVER['HTTP_AUTHORIZATION'])) {
+            $authHeader = $_SERVER['HTTP_AUTHORIZATION'];
+        } elseif (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
+            $authHeader = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+        } elseif (function_exists('apache_request_headers')) {
+            $headers = apache_request_headers();
+            if (isset($headers['Authorization'])) {
+                $authHeader = $headers['Authorization'];
+            }
+        }
+
+        if (!$authHeader) {
             http_response_code(401);
             echo json_encode(['error' => 'No token provided.']);
             exit;
         }
 
-        $tokenStr = trim($_SERVER['HTTP_AUTHORIZATION']);
+        $tokenStr = trim($authHeader);
         if (!preg_match('/Bearer\s(\S+)/', $tokenStr, $matches)) {
             http_response_code(400);
             echo json_encode(['error' => 'Invalid token format.']);
@@ -41,6 +56,6 @@ class AuthMiddleware {
         }
 
         $payload = $jwt->getPayload($token);
-        return $payload; // Return payload array (e.g. ['email' => '...', 'role' => '...'])
+        return $payload;
     }
 }

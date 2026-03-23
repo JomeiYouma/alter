@@ -1,0 +1,254 @@
+.admin-main {
+  min-height: calc(100vh - 60px - 180px);
+  padding: 60px 40px;
+  background: #F7F7F7;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.admin-container {
+  display: flex;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #131313;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-sidebar-title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #F7F7F7;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.admin-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-nav button {
+  width: 100%;
+  padding: 10px 16px;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.9rem;
+  color: #C7C7C7;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s;
+}
+
+.admin-nav button:hover {
+  color: #F7F7F7;
+  background: rgba(255,255,255,0.1);
+}
+
+.admin-nav button.active {
+  background: #960502;
+  color: #F7F7F7;
+}
+
+/* Contenu */
+.admin-content {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  padding: 32px;
+}
+
+.admin-section h2 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #131313;
+  margin-bottom: 32px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: #F7F7F7;
+  border: 1px solid #e0e0e0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.stat-card i {
+  font-size: 2rem;
+  color: #131313;
+}
+
+.stat-card.green i { color: #22c55e; }
+.stat-card.red i { color: #960502; }
+.stat-card.blue i { color: #4A6B8E; }
+
+.stat-value {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #131313;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Table */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 2px solid #131313;
+  font-family: 'Chakra Petch', sans-serif;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: #131313;
+}
+
+.admin-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #333;
+}
+
+.admin-table tr.cancelled td {
+  opacity: 0.5;
+}
+
+.status {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.status.actif {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.annule {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.btn-cancel {
+  padding: 6px 12px;
+  background: none;
+  border: 1px solid #960502;
+  color: #960502;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: all 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #960502;
+  color: #fff;
+}
+
+.empty {
+  color: #888;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.error {
+  color: #960502;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+code {
+  background: #f0f0f0;
+  padding: 2px 6px;
+  font-size: 0.85rem;
+  border-radius: 2px;
+}
+
+.stats-extra {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.role-select {
+  padding: 6px 10px;
+  border: 1px solid #131313;
+  background: #F7F7F7;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  color: #131313;
+  cursor: pointer;
+}
+
+.role-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-delete {
+  padding: 6px 12px;
+  background: none;
+  border: 1px solid #960502;
+  color: #960502;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s;
+}
+
+.btn-delete:hover {
+  background: #960502;
+  color: #fff;
+}
+
+.current-user {
+  background: #f9f9f9;
+}
+
+.current-label {
+  font-size: 0.82rem;
+  color: #888;
+  font-style: italic;
+}

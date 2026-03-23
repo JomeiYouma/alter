@@ -13,16 +13,18 @@ class User {
     }
 
     public function findByEmail($email) {
-        $stmt = $this->conn->prepare("SELECT id, email, password, role FROM users WHERE email = :email");
+        $stmt = $this->conn->prepare("SELECT id, email, password, role, nom, prenom, photo FROM users WHERE email = :email");
         $stmt->execute(['email' => $email]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function create($email, $password) {
-        $stmt = $this->conn->prepare("INSERT INTO users (email, password) VALUES (:email, :password)");
+    public function create($email, $password, $nom = null, $prenom = null) {
+        $stmt = $this->conn->prepare("INSERT INTO users (email, password, nom, prenom) VALUES (:email, :password, :nom, :prenom)");
         return $stmt->execute([
             'email' => $email,
-            'password' => $password
+            'password' => $password,
+            'nom' => $nom,
+            'prenom' => $prenom
         ]);
     }
 

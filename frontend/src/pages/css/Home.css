@@ -1,0 +1,133 @@
+/* ============================================================
+   HOME PAGE
+   ============================================================ */
+
+.home {
+  position: relative;
+  width:    100%;
+  height:   100vh;
+  overflow: hidden;
+}
+
+/* Navbar transparente fixée en haut */
+.home__navbar {
+  position: absolute;
+  top:      0;
+  left:     0;
+  right:    0;
+  z-index:  50;
+}
+
+/* ── Bloc ALTER (titre + tagline + CTA) ── */
+.home__hero {
+  position:       absolute;
+  top:            12vh;
+  left:           6vw;
+  z-index:        10;
+  display:        flex;
+  flex-direction: column;
+  align-items:    flex-start;
+  gap:            0;
+}
+
+/* Titre ALTER */
+.home__title {
+  font-family:    'Chakra Petch', sans-serif;
+  font-size:      clamp(5rem, 16vw, 13rem);
+  font-weight:    900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color:          #c81e1e;
+  line-height:    1;
+  user-select:    none;
+  margin:         0;
+  pointer-events: none;
+
+  /* Néon statique — pas de clip-path pour éviter le rectangle */
+  text-shadow:
+    0 0 10px  rgba(255,255,255,0.95),
+    0 0 30px  #c81e1e,
+    0 0 70px  #c81e1e,
+    0 0 130px #960502;
+
+  animation: alter-glitch-in 0.85s ease forwards;
+}
+
+@keyframes alter-glitch-in {
+  0%   {
+    opacity:   0;
+    filter:    blur(6px) brightness(4);
+    transform: translateX(-10px) skewX(-4deg);
+  }
+  15%  {
+    opacity:   1;
+    filter:    blur(1px) brightness(3);
+    transform: translateX(7px) skewX(3deg);
+  }
+  28%  {
+    filter:    brightness(2.5);
+    transform: translateX(-5px) skewX(-2deg);
+  }
+  42%  {
+    filter:    brightness(2);
+    transform: translateX(3px) skewX(1deg);
+  }
+  58%  {
+    filter:    blur(0.5px) brightness(1.6);
+    transform: translateX(-2px);
+  }
+  72%  {
+    filter:    blur(0) brightness(1.3);
+    transform: translateX(1px);
+  }
+  85%  {
+    filter:    brightness(2.8) hue-rotate(15deg);
+    transform: translateX(-1px) skewX(-0.5deg);
+  }
+  100% {
+    opacity:   1;
+    filter:    none;
+    transform: translateX(0) skewX(0);
+  }
+}
+
+/* Tagline sous le titre */
+.home__tagline {
+  font-size:      0.88rem;
+  color:          rgba(255,255,255,0.65);
+  background:     rgba(0,0,0,0.45);
+  padding:        7px 14px;
+  border-left:    2px solid rgba(200,20,20,0.7);
+  letter-spacing: 0.04em;
+  margin:         0;
+  max-width:      380px;
+  pointer-events: none;
+  margin-top:     8px;
+}
+
+/* Bouton — espacé du titre */
+.home__cta-buttons {
+  pointer-events: auto;
+  margin-top:     48px;
+}
+
+.home__btn {
+  display:         inline-block;
+  padding:         14px 32px;
+  font-family:     'Chakra Petch', sans-serif;
+  font-weight:     700;
+  font-size:       0.82rem;
+  letter-spacing:  0.14em;
+  text-transform:  uppercase;
+  text-decoration: none;
+  border-radius:   2px;
+  transition:      opacity 0.2s ease, transform 0.2s ease;
+}
+.home__btn:hover {
+  opacity:   0.85;
+  transform: translateY(-1px);
+}
+.home__btn--primary {
+  background: #c81e1e;
+  color:      #ffffff;
+}

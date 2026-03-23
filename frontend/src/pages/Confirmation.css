@@ -1,0 +1,194 @@
+.confirmation-main {
+  min-height: calc(100vh - 60px - 180px);
+  padding: 60px 40px;
+  background: #F7F7F7;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.confirmation-box {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  padding: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.confirmation-box h2 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #131313;
+}
+
+.confirmation-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.confirmation-produit {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.confirmation-img {
+  width: 80px;
+  height: 80px;
+  background: #d0d0d0;
+  flex-shrink: 0;
+}
+
+.confirmation-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.confirmation-nom {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #131313;
+}
+
+.confirmation-tarif,
+.confirmation-prix,
+.confirmation-date,
+.confirmation-time {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.btn-telecharger {
+  margin-top: 8px;
+  padding: 8px 16px;
+  background: #4A6B8E;
+  color: #fff;
+  border: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-telecharger:hover {
+  background: #1F1F39;
+}
+
+.confirmation-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 250px;
+}
+
+.confirmation-infos h4 {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #131313;
+  letter-spacing: 1px;
+}
+
+.infos-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #333;
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 6px;
+}
+
+.btn-dark {
+  padding: 12px 24px;
+  background: #131313;
+  color: #fff;
+  border: none;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  align-self: flex-start;
+  transition: background 0.2s;
+}
+
+.btn-dark:hover {
+  background: #333;
+}
+
+.confirmation-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-telecharger {
+    padding: 8px 16px;
+    background: #4A6B8E;
+    color: #fff;
+    border: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.btn-telecharger:hover {
+    background: #1F1F39;
+}
+
+.btn-annuler {
+    padding: 8px 16px;
+    background: none;
+    border: 1px solid #960502;
+    color: #960502;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btn-annuler:hover {
+    background: #960502;
+    color: #fff;
+}
+
+.empty {
+    color: #888;
+    font-size: 0.9rem;
+    padding: 20px 0;
+}
+
+.confirmation-date,
+.confirmation-time,
+.confirmation-places {
+    font-size: 0.85rem;
+    color: #131313;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.confirmation-date i,
+.confirmation-time i,
+.confirmation-places i {
+    color: #960502;
+    font-size: 1rem;
+}

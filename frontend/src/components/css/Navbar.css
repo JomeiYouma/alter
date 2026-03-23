@@ -1,0 +1,171 @@
+/* NAVBAR — styles globaux */
+.auth-navbar {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         0 40px;
+  background:      #F7F7F7;
+  border-bottom:   1px solid #e0e0e0;
+  height:          80px;
+  transition:      background 0.3s ease, border-color 0.3s ease;
+}
+
+.logo-img {
+  width:      64px;
+  height:     64px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display:     flex;
+  align-items: center;
+  gap:         16px; /* Réduit pour compenser le padding des liens (hit area visée: 40px total) */
+}
+
+.nav-links a,
+.nav-lang {
+  position:       relative;
+  padding:        8px 12px; /* Augmente la zone cliquable et le déclenchement du hover */
+  font-family:    'Chakra Petch', sans-serif;
+  font-size:      0.95rem;
+  font-weight:    700;
+  color:          #131313;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor:         pointer;
+  transition:     color 0.2s ease;
+}
+
+.nav-links a:hover { color: inherit; }
+
+.nav-links a.active {
+  color: #960502;
+  text-decoration: none;
+}
+
+.nav-links a .bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  stroke: #960502;
+  stroke-width: 2px;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  fill: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a .bracket.tl {
+  top: 0;
+  left: 0;
+}
+
+.nav-links a .bracket.br {
+  bottom: 0;
+  right: 0;
+}
+
+.nav-links a .bracket path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  transition: stroke-dashoffset 0.35s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.nav-links a:hover .bracket {
+  opacity: 1;
+}
+
+.nav-links a:hover .bracket path {
+  stroke-dashoffset: 0;
+}
+
+.nav-actions {
+  display:     flex;
+  align-items: center;
+  gap:         20px;
+}
+
+.btn-reserve {
+  background:      #960502;
+  color:           #F7F7F7 !important;
+  font-family:     'Chakra Petch', sans-serif;
+  font-size:       0.95rem;
+  font-weight:     700;
+  padding:         16px 28px;
+  text-decoration: none !important;
+  text-transform:  uppercase;
+  letter-spacing:  1px;
+  white-space:     nowrap;
+  transition:      background 0.2s ease;
+}
+
+.btn-reserve:hover { background: #460B11 !important; }
+
+.nav-icon {
+  font-size:       1.7rem;
+  color:           #131313;
+  text-decoration: none;
+  transition:      color 0.2s ease;
+}
+
+.nav-icon:hover { color: #960502; }
+
+.panier-icon { position: relative; }
+
+.panier-badge {
+  position:         absolute;
+  top:              -4px;
+  right:            -6px;
+  background:       #960502;
+  color:            #fff;
+  font-size:        0.6rem;
+  font-weight:      700;
+  padding:          1px 5px;
+  border-radius:    99px;
+  line-height:      1.4;
+}
+
+/* ── Variante transparente (home) ────────────────────────────────────────────
+   Appliquée via le wrapper .home__navbar dans Home.css.
+   Ne modifie pas le comportement sur les autres pages.            */
+
+.home__navbar .auth-navbar,
+.jeu-page .auth-navbar {
+  background:   rgba(10, 10, 12, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
+}
+
+/* Liens : blanc sur fond sombre */
+.home__navbar .nav-links a,
+.home__navbar .nav-lang,
+.jeu-page .nav-links a,
+.jeu-page .nav-lang {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Lien actif : texte rouge éclatant sur la home */
+.home__navbar .nav-links a.active,
+.jeu-page .nav-links a.active {
+  color: #ff3b3b;
+}
+
+/* Lien survolé : bracket rouge éclatant sur la home */
+.home__navbar .nav-links a .bracket,
+.jeu-page .nav-links a .bracket {
+  stroke: #ff3b3b;
+}
+
+/* Icônes panier / profil */
+.home__navbar .nav-icon,
+.jeu-page .nav-icon {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.home__navbar .nav-icon:hover,
+.jeu-page .nav-icon:hover {
+  color: #ff3b3b;
+}

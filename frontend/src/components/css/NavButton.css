@@ -1,0 +1,29 @@
+/* ============================================================
+   NAV BUTTON — discret, coin bas droit / bas gauche
+   ============================================================ */
+
+.navbtn {
+  position:   absolute;
+  bottom:     32px;
+  z-index:    25;
+
+  background:  rgba(10, 10, 10, 0.6);
+  border:      1px solid rgba(200, 30, 30, 0.4);
+  color:       rgba(255, 255, 255, 0.6);
+  font-size:   0.8rem;
+  letter-spacing: 0.1em;
+  padding:     8px 14px;
+  cursor:      pointer;
+  border-radius: 2px;
+
+  transition:  opacity 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.navbtn--next { right: 32px; }
+.navbtn--prev { left:  32px; }
+
+.navbtn:hover {
+  color:        #ffffff;
+  border-color: #c81e1e;
+}
