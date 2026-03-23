@@ -24,7 +24,7 @@ export default function Navbar() {
       <a href="/"><img src={logo} alt="Logo" className="logo-img" /></a>
       <div className="nav-links">
         <a href="/">L'EXPOSITION</a>
-        <a href="/">GALERIE</a>
+        <a href="/jeu">JEU</a>
         <a href="/">INFORMATIONS</a>
         <a href="/boutique">BOUTIQUE</a>
         <span className="nav-lang">FR &gt;</span>

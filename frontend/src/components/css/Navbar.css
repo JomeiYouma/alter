@@ -92,7 +92,8 @@
    Appliquée via le wrapper .home__navbar dans Home.css.
    Ne modifie pas le comportement sur les autres pages.            */
 
-.home__navbar .auth-navbar {
+.home__navbar .auth-navbar,
+.jeu-page .auth-navbar {
   background:   rgba(10, 10, 12, 0.55);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(10px);
@@ -100,19 +101,24 @@
 
 /* Liens : blanc sur fond sombre */
 .home__navbar .nav-links a,
-.home__navbar .nav-lang {
+.home__navbar .nav-lang,
+.jeu-page .nav-links a,
+.jeu-page .nav-lang {
   color: rgba(255, 255, 255, 0.82);
 }
 
-.home__navbar .nav-links a:hover {
+.home__navbar .nav-links a:hover,
+.jeu-page .nav-links a:hover {
   color: #ff3b3b;
 }
 
 /* Icônes panier / profil */
-.home__navbar .nav-icon {
+.home__navbar .nav-icon,
+.jeu-page .nav-icon {
   color: rgba(255, 255, 255, 0.75);
 }
 
-.home__navbar .nav-icon:hover {
+.home__navbar .nav-icon:hover,
+.jeu-page .nav-icon:hover {
   color: #ff3b3b;
 }
