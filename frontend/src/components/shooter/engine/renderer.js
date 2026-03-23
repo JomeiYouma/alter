@@ -582,17 +582,28 @@ export function render(ctx, g, bounds) {
 
   // -- VICTORY --
   if (g.phase === STATE.VICTORY) {
-    ctx.fillStyle = 'rgba(0,0,0,0.55)'
+    ctx.fillStyle = 'rgba(0,0,0,0.75)'
     ctx.fillRect(0, 0, width, height)
     ctx.fillStyle = '#ffcc00'
     ctx.font = '700 44px system-ui, sans-serif'
     ctx.textAlign = 'center'
-    ctx.fillText('VICTOIRE !', width / 2, height / 2 - 20)
+    ctx.fillText('VICTOIRE !', width / 2, height / 2 - 80)
+    
     ctx.fillStyle = '#ffffff'
     ctx.font = '500 22px system-ui, sans-serif'
-    ctx.fillText(g.world.name, width / 2, height / 2 + 20)
+    ctx.fillText(g.world.name, width / 2, height / 2 - 35)
+    
+    // Promo Code
+    ctx.fillStyle = '#ff6666'
+    ctx.font = '700 26px system-ui, sans-serif'
+    ctx.fillText('Code Promo : AlterGift', width / 2, height / 2 + 15)
+    
+    ctx.fillStyle = '#e0e8ff'
+    ctx.font = '400 16px system-ui, sans-serif'
+    ctx.fillText('Présente ce code pour obtenir un goodies gratuit lors de ta visite !', width / 2, height / 2 + 45)
+    
     ctx.font = '400 15px system-ui, sans-serif'
-    ctx.fillStyle = 'rgba(255,255,255,0.6)'
-    ctx.fillText('Clique pour recommencer', width / 2, height / 2 + 60)
+    ctx.fillStyle = 'rgba(255,255,255,0.4)'
+    ctx.fillText('Clique pour recommencer', width / 2, height / 2 + 100)
   }
 }
