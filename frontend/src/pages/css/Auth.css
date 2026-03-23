@@ -21,7 +21,11 @@ body {
   min-height: calc(100vh - 60px);
   gap: 16px;
   padding: 40px 20px;
-  background-color: var(--bg-primary);
+  background: var(--bg-dark);
+  font-family: var(--font-primary);
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
 }
 
 .auth-container h2 {

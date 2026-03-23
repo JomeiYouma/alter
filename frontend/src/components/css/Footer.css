@@ -58,8 +58,7 @@
 .footer-col p {
   font-size: 0.85rem;
   color: var(--text-primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 .footer-col a:hover {

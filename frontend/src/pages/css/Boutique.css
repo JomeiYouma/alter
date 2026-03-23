@@ -1,7 +1,7 @@
 .boutique-main {
   min-height: 100vh;
   padding: 60px 10%;
-  background: #000000;
+  background: var(--bg-dark);
   font-family: var(--font-primary);
   margin: 0 auto;
   position: relative;
