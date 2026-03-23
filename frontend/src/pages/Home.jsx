@@ -124,8 +124,17 @@ export default function Home() {
     if (seqRef.current === SEQ.CARTEL) {
       const next = cartelIndex + 1;
       if (next >= cartels.length) {
+        // Dernier cartel dépassé → retour à l'écran initial (boucle)
         setCartelVisible(false);
-        setSeqBoth(SEQ.DONE);
+        clearTimeout(bootTimerRef.current);
+        setTimeout(() => {
+          SceneEvents.goTo('a');
+          setSeqBoth(SEQ.IDLE);
+          setShowScrollCTA(true);
+          setShowProgress(false);
+          setCartelIndex(0);
+          setRideTarget(0);
+        }, 300);
         return;
       }
       startRide(next);
@@ -136,12 +145,6 @@ export default function Home() {
 
   const goPrev = useCallback(() => {
     if (isLocked()) return;
-
-    if (seqRef.current === SEQ.DONE) {
-      // Depuis DONE : afficher le dernier cartel directement
-      showCartel(cartels.length - 1);
-      return;
-    }
 
     if (seqRef.current !== SEQ.CARTEL) return;
 
@@ -218,9 +221,7 @@ export default function Home() {
 
   const isIdle = seq === SEQ.IDLE;
   const isCartel = seq === SEQ.CARTEL || seq === SEQ.BOOTING;
-  const isDone = seq === SEQ.DONE;
   const isLastCartel = cartelIndex === cartels.length - 1;
-  const showCTABlock = isIdle || isDone;
 
   return (
     <div className="home">
@@ -248,7 +249,7 @@ export default function Home() {
         total={cartels.length}
       />
 
-      {(isCartel || isDone) && (
+      {isCartel && (
         <NavButton
           direction="prev"
           visible={true}
@@ -278,15 +279,7 @@ export default function Home() {
           </div>
         </div>
       )}
-      {isDone && (
-        <div className="home__hero">
-          <div className="home__cta-buttons">
-            <Link to="/reservation" className="home__btn home__btn--primary">
-              Réserver un Billet
-            </Link>
-          </div>
-        </div>
-      )}
+
 
       <ScrollCTA
         visible={showScrollCTA && isIdle}
