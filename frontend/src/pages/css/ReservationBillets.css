@@ -209,7 +209,7 @@
 }
 
 .calendar-day:hover:not(.past) {
-  background: #f0f0f0;
+  background: var(--color-red);
 }
 
 .calendar-day.selected {

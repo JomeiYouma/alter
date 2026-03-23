@@ -101,36 +101,6 @@ export default function Paiement() {
                         </div>
                     </div>
 
-                    {/*
-                    <div className="paiement-form">
-                        <h3>Informations de paiement</h3>
-                        <div className="form-group">
-                            <label>Nom sur la carte</label>
-                            <input type="text" placeholder="Jean Dupont" disabled />
-                        </div>
-                        <div className="form-group">
-                            <label>Numéro de carte</label>
-                            <input type="text" placeholder="•••• •••• •••• ••••" disabled />
-                        </div>
-                        <div className="form-row">
-                            <div className="form-group">
-                                <label>Date d'expiration</label>
-                                <input type="text" placeholder="MM/AA" disabled />
-                            </div>
-                            <div className="form-group">
-                                <label>CVV</label>
-                                <input type="text" placeholder="•••" disabled />
-                            </div>
-                        </div>
-                        <p className="paiement-fictif">
-                            <i className="bi bi-info-circle"></i> Paiement fictif — aucune donnée bancaire requise
-                        </p>
-                    </div>
-
-                    {erreur && <p className="error">{erreur}</p>}
-
-                    */} 
-
                     <div className="paiement-actions">
                         <button className="btn-dark" onClick={() => window.location.href = "/panier"}>
                             Retour au panier
