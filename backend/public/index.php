@@ -43,10 +43,14 @@ $router->post('/api/reservations', 'App\Controllers\ReservationController', 'cre
 $router->get('/api/reservations', 'App\Controllers\ReservationController', 'index');
 $router->post('/api/reservations/cancel', 'App\Controllers\ReservationController', 'cancel');
 
-// ✅ Routes utilisateurs (admin)
+// Routes utilisateurs (admin)
 $router->get('/api/users', 'App\Controllers\UserController', 'index');
 $router->post('/api/users/role', 'App\Controllers\UserController', 'updateRole');
 $router->post('/api/users/delete', 'App\Controllers\UserController', 'delete');
+
+// Routes produits
+$router->get('/api/produits', 'App\Controllers\ProduitsController', 'index');
+$router->get('/api/produit', 'App\Controllers\ProduitsController', 'show');
 
 $router->get('/api/ping', 'App\Controllers\Controller', 'ping');
 

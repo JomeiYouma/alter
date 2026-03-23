@@ -1,12 +1,18 @@
 <?php
 namespace App\Controllers;
 
-use App\Models\User;
+use App\Config\Database;
 use App\Config\JWT;
 use App\Middleware\AuthMiddleware;
 use PDO;
 
 class AuthController extends Controller {
+    private $conn;
+
+    public function __construct() {
+        $db = new Database();
+        $this->conn = $db->getConnection();
+    }
 
     public function register() {
         $data = $this->getPostData();
@@ -19,14 +25,14 @@ class AuthController extends Controller {
         $nom = isset($data['nom']) ? strtoupper(htmlspecialchars(strip_tags($data['nom']))) : null;
         $prenom = isset($data['prenom']) ? htmlspecialchars(strip_tags($data['prenom'])) : null;
 
-        $userModel = new User();
-
-        // Check if user exists
-        if ($userModel->emailExists($email)) {
+        $checkStmt = $this->conn->prepare("SELECT id FROM users WHERE email = :email");
+        $checkStmt->execute(['email' => $email]);
+        if ($checkStmt->rowCount() > 0) {
             $this->jsonResponse(['error' => 'Email already exists'], 409);
         }
 
-        if ($userModel->create($email, $password, $nom, $prenom)) {
+        $stmt = $this->conn->prepare("INSERT INTO users (email, password, nom, prenom) VALUES (:email, :password, :nom, :prenom)");
+        if ($stmt->execute(['email' => $email, 'password' => $password, 'nom' => $nom, 'prenom' => $prenom])) {
             $this->jsonResponse(['message' => 'User registered successfully'], 201);
         } else {
             $this->jsonResponse(['error' => 'Failed to register user'], 500);
@@ -40,11 +46,12 @@ class AuthController extends Controller {
         }
 
         $email = htmlspecialchars(strip_tags($data['email']));
-        $userModel = new User();
-        
-        $user = $userModel->findByEmail($email);
-        
-        if ($user) {
+
+        $stmt = $this->conn->prepare("SELECT email, password, role, nom, prenom, photo FROM users WHERE email = :email");
+        $stmt->execute(['email' => $email]);
+
+        if ($stmt->rowCount() > 0) {
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
             if (password_verify($data['password'], $user['password'])) {
                 $jwt = new JWT();
                 $header = ['typ' => 'JWT', 'alg' => 'HS256'];
@@ -82,9 +89,9 @@ class AuthController extends Controller {
         }
 
         $password = password_hash($data['password'], PASSWORD_BCRYPT);
-        
-        $userModel = new User();
-        if ($userModel->updatePassword($payload['email'], $password)) {
+        $stmt = $this->conn->prepare("UPDATE users SET password = :password WHERE email = :email");
+
+        if ($stmt->execute(['password' => $password, 'email' => $payload['email']])) {
             $this->jsonResponse(['message' => 'Mot de passe mis à jour avec succès']);
         } else {
             $this->jsonResponse(['error' => 'Erreur lors de la mise à jour'], 500);
@@ -133,12 +140,13 @@ class AuthController extends Controller {
             return;
         }
 
-        $userModel = new User();
-        if ($userModel->updateProfile($payload['email'], $fields, $params)) {
-            $user = $userModel->findByEmail($payload['email']);
-            if ($user && isset($user['password'])) {
-                unset($user['password']);
-            }
+        $sql = "UPDATE users SET " . implode(', ', $fields) . " WHERE email = :email";
+        $stmt = $this->conn->prepare($sql);
+
+        if ($stmt->execute($params)) {
+            $stmt2 = $this->conn->prepare("SELECT nom, prenom, photo FROM users WHERE email = :email");
+            $stmt2->execute(['email' => $payload['email']]);
+            $user = $stmt2->fetch(PDO::FETCH_ASSOC);
             $this->jsonResponse(['message' => 'Profil mis à jour', 'user' => $user]);
         } else {
             $this->jsonResponse(['error' => 'Erreur lors de la mise à jour'], 500);
@@ -148,11 +156,11 @@ class AuthController extends Controller {
     public function getProfil() {
         $payload = AuthMiddleware::checkToken();
 
-        $userModel = new User();
-        $user = $userModel->findByEmail($payload['email']);
+        $stmt = $this->conn->prepare("SELECT email, role, nom, prenom, photo FROM users WHERE email = :email");
+        $stmt->execute(['email' => $payload['email']]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($user) {
-            unset($user['password']);
             $this->jsonResponse(['user' => $user]);
         } else {
             $this->jsonResponse(['error' => 'Utilisateur non trouvé'], 404);

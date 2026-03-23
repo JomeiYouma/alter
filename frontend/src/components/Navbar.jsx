@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logo from '../assets/logo.png';
+import logo from '../assets/img/logo.png';
 import './css/Navbar.css';
 
 const NavItem = ({ to, onClick, active, children }) => (
