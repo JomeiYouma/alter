@@ -6,9 +6,9 @@
 .co {
   position:  absolute;
   top:       50%;
-  left:      50%;
-  transform: translate(-20%, -50%);  /* légèrement décalé à droite du centre */
-  width:     min(560px, 80vw);       /* plus grand */
+  left:      60%;
+  transform: translate(-25%, -46%);  /* centré, légèrement au-dessus du centre */
+  width:     min(680px, 88vw);       /* occupe bien l'espace disponible */
 
   display:        flex;
   flex-direction: column;
@@ -67,14 +67,14 @@
   opacity:        0;
   visibility:     hidden;
   pointer-events: none;
-  transform:      translate(-20%, -50%);
+  transform:      translate(-50%, -46%);
   transition:     opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .co--booting {
   visibility: visible;
   opacity:    1;
-  transform:  translate(-20%, -50%);
+  transform:  translate(-50%, -46%);
 }
 .co--booting .co__header,
 .co--booting .co__image-wrap,
@@ -93,7 +93,7 @@
 .co--visible {
   visibility:     visible;
   opacity:        1;
-  transform:      translate(-20%, -50%);
+  transform:      translate(-50%, -46%);
   pointer-events: auto;
 }
 .co--visible .co__scanline { opacity: 0; }
@@ -177,7 +177,7 @@
 .co__image-wrap {
   position:    relative;
   width:       100%;
-  height:      260px;   /* augmenté */
+  height:      300px;   /* augmenté */
   overflow:    hidden;
   flex-shrink: 0;
 }

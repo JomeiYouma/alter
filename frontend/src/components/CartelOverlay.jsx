@@ -47,7 +47,7 @@ export default function CartelOverlay({ cartel, visible, index, total }) {
       {/* Header HUD */}
       <div className="co__header">
         <div className="co__play-icon" />
-        <p className="co__label">Cartel</p>
+        <p className="co__label">Transmission</p>
         <span className="co__index">
           {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
         </span>
@@ -56,6 +56,7 @@ export default function CartelOverlay({ cartel, visible, index, total }) {
       {/* Image */}
       <div className="co__image-wrap">
         <img
+          key={cartel.id}
           src={cartel.image}
           alt={cartel.imageAlt}
           className="co__image"
