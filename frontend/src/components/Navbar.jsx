@@ -3,6 +3,18 @@ import { Link, useLocation } from "react-router-dom";
 import logo from '../assets/logo.png';
 import './css/Navbar.css';
 
+const NavItem = ({ to, onClick, active, children }) => (
+  <Link to={to} onClick={onClick} className={active ? 'active' : ''}>
+    <svg className="bracket tl" viewBox="0 0 16 16">
+      <path d="M 1,15 L 1,5 L 5,1 L 15,1" />
+    </svg>
+    {children}
+    <svg className="bracket br" viewBox="0 0 16 16">
+      <path d="M 15,1 L 15,11 L 11,15 L 1,15" />
+    </svg>
+  </Link>
+);
+
 export default function Navbar() {
   const [panierCount, setPanierCount] = useState(0);
   const location = useLocation();
@@ -33,10 +45,10 @@ export default function Navbar() {
         <img src={logo} alt="Logo" className="logo-img" />
       </Link>
       <div className="nav-links">
-        <Link to="/" onClick={handleHomeClick}>L'EXPOSITION</Link>
-        <Link to="/jeu">JEU</Link>
-        <Link to="/" onClick={handleHomeClick}>INFORMATIONS</Link>
-        <Link to="/boutique">BOUTIQUE</Link>
+        <NavItem to="/" onClick={handleHomeClick} active={location.pathname === '/'}>L'EXPOSITION</NavItem>
+        <NavItem to="/jeu" active={location.pathname === '/jeu'}>JEU</NavItem>
+        <NavItem to="/" onClick={handleHomeClick} active={location.pathname === '/'}>INFORMATIONS</NavItem>
+        <NavItem to="/boutique" active={location.pathname === '/boutique'}>BOUTIQUE</NavItem>
         <span className="nav-lang">FR &gt;</span>
       </div>
       <div className="nav-actions">

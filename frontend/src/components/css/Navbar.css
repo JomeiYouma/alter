@@ -19,11 +19,13 @@
 .nav-links {
   display:     flex;
   align-items: center;
-  gap:         40px;
+  gap:         16px; /* Réduit pour compenser le padding des liens (hit area visée: 40px total) */
 }
 
 .nav-links a,
 .nav-lang {
+  position:       relative;
+  padding:        8px 12px; /* Augmente la zone cliquable et le déclenchement du hover */
   font-family:    'Chakra Petch', sans-serif;
   font-size:      0.95rem;
   font-weight:    700;
@@ -35,11 +37,49 @@
   transition:     color 0.2s ease;
 }
 
-.nav-links a:hover { color: #960502; }
+.nav-links a:hover { color: inherit; }
 
 .nav-links a.active {
-  text-decoration:       underline;
-  text-underline-offset: 4px;
+  color: #960502;
+  text-decoration: none;
+}
+
+.nav-links a .bracket {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  stroke: #960502;
+  stroke-width: 2px;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  fill: none;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.nav-links a .bracket.tl {
+  top: 0;
+  left: 0;
+}
+
+.nav-links a .bracket.br {
+  bottom: 0;
+  right: 0;
+}
+
+.nav-links a .bracket path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  transition: stroke-dashoffset 0.35s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.nav-links a:hover .bracket {
+  opacity: 1;
+}
+
+.nav-links a:hover .bracket path {
+  stroke-dashoffset: 0;
 }
 
 .nav-actions {
@@ -107,9 +147,16 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
-.home__navbar .nav-links a:hover,
-.jeu-page .nav-links a:hover {
+/* Lien actif : texte rouge éclatant sur la home */
+.home__navbar .nav-links a.active,
+.jeu-page .nav-links a.active {
   color: #ff3b3b;
+}
+
+/* Lien survolé : bracket rouge éclatant sur la home */
+.home__navbar .nav-links a .bracket,
+.jeu-page .nav-links a .bracket {
+  stroke: #ff3b3b;
 }
 
 /* Icônes panier / profil */
