@@ -244,7 +244,7 @@ export function handleCollisions(g) {
       if (p.shieldForce > p.maxShield) p.shieldForce = p.maxShield
       if (p.talismanCount > p.maxTalisman) p.talismanCount = p.maxTalisman
       if (it.def.name === 'Fuel') g.turboTime = p.turboBars * p.turboBarDuration
-      g.itemPickedUp = it.def.name
+      g.itemPickedUp = `${it.def.name} (${it.def.description})`
       g.itemPickedUpTimer = 2
       return false
     }

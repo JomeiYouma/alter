@@ -22,7 +22,7 @@ const world1 = new World({
         { timeOfEntry: 5, positionOfEntry: 'random', type: 0 },
         { timeOfEntry: 6.5, positionOfEntry: 'random', type: 0 },
       ],
-      amountOfItems: 1000,
+      amountOfItems: 6,
       amountOfObstacles: 2,
       rarity: 'common',
     }),

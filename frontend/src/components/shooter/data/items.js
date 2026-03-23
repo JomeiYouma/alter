@@ -44,7 +44,7 @@ const items = [
   // [0] Kit de reparation - heal
   new Item({
     name: 'Kit de reparation',
-    description: 'Restaure 3 PV.',
+    description: 'Restaure 3 PV',
     type: 'add',
     usedVar: 'healthPoints',
     amount: 3,
@@ -54,8 +54,8 @@ const items = [
 
   // [1] Turbo Engine - vitesse
   new Item({
-    name: 'Turbo Engine',
-    description: 'Augmente la vitesse max de 30.',
+    name: 'Moteur forgé',
+    description: 'Vitesse max +30',
     type: 'add',
     usedVar: 'maxSpeed',
     amount: 30,
@@ -65,8 +65,8 @@ const items = [
 
   // [2] Engine (Rare) - Turbo Bar Duration +0.2s
   new Item({
-    name: 'Engine',
-    description: 'La barre de turbo dure 0.2s de plus par charge.',
+    name: 'Booster turbo',
+    description: 'Temps de turbo + 0.2s',
     type: 'add',
     usedVar: 'turboBarDuration',
     amount: 0.2,
@@ -76,8 +76,8 @@ const items = [
 
   // [3] Fuel (Common) - Refill Turbo
   new Item({
-    name: 'Fuel',
-    description: 'Restaure toutes les barres de turbo.',
+    name: 'Nitro',
+    description: 'Restaure tout le turbo',
     type: 'add',
     usedVar: '_dummy_fuel', // Custom logic in physics.js
     amount: 0,
@@ -87,8 +87,8 @@ const items = [
 
   // [4] Blindage renforce - bouclier
   new Item({
-    name: 'Blindage renforce',
-    description: 'Restaure 1 point de bouclier (max 4).',
+    name: 'Plaque de blindage',
+    description: '+1 bouclier - max 4',
     type: 'add',
     usedVar: 'shieldForce',
     amount: 1,
@@ -98,8 +98,8 @@ const items = [
 
   // [3] Coeur de cristal - maxHealth
   new Item({
-    name: 'Coeur de cristal',
-    description: 'Augmente la sante max de 3.',
+    name: 'Blindage renforce',
+    description: '+3 PV max',
     type: 'add',
     usedVar: 'maxHealth',
     amount: 3,
@@ -110,7 +110,7 @@ const items = [
   // [4] Double Canon - remplace l arme
   new Item({
     name: 'Double Canon',
-    description: 'Remplace votre arme par un double canon.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 1,
@@ -121,7 +121,7 @@ const items = [
   // [5] Cone de feu - remplace l arme
   new Item({
     name: 'Cone de feu',
-    description: 'Remplace votre arme par un cone de feu.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 2,
@@ -131,7 +131,7 @@ const items = [
     // [13] Laser - remplace l arme
   new Item({
     name: 'Laser',
-    description: 'Remplace votre arme par un laser.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 13,
@@ -141,17 +141,17 @@ const items = [
       // [14] Gros canon - remplace l arme
   new Item({
     name: 'Gros canon',
-    description: 'Remplace votre arme par un gros canon.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 14,
     rarity: 'rare',
     png: itemGrosCanon,
   }),
-      // [15] Machine - remplace l arme
+      // [15] Mitrailleuse - remplace l arme
   new Item({
-    name: 'Machine',
-    description: 'Remplace votre arme par une machine.',
+    name: 'Mitrailleuse',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 15,
@@ -161,8 +161,8 @@ const items = [
 
   // [6] Cadence amelioree - reduit le cooldown
   new Item({
-    name: 'Cadence amelioree',
-    description: 'Reduit le temps de recharge de 50ms.',
+    name: 'Cadence améliorée',
+    description: 'Temps de recharge -50ms',
     type: 'weaponStat',
     usedVar: 'cooldownTime',
     amount: -50,
@@ -173,7 +173,7 @@ const items = [
   // [7] Salve supplementaire
   new Item({
     name: 'Salve supplementaire',
-    description: 'Ajoute 1 tir par salve.',
+    description: '+1 tir par salve',
     type: 'weaponStat',
     usedVar: 'bulletsPerSalve',
     amount: 1,
@@ -184,7 +184,7 @@ const items = [
   // [8] Munitions lourdes - degats
   new Item({
     name: 'Munitions lourdes',
-    description: 'Augmente les degats de 1.',
+    description: '+1 degat par balle',
     type: 'weaponStat',
     usedVar: 'damage',
     amount: 1,
@@ -195,7 +195,7 @@ const items = [
   // [9] Balles larges
   new Item({
     name: 'Balles larges',
-    description: 'Augmente la taille des balles de 2.',
+    description: '+2 taille des balles',
     type: 'weaponStat',
     usedVar: 'bulletsSize',
     amount: 2,
@@ -205,8 +205,8 @@ const items = [
 
   // [10] Microchip avance - acceleration
   new Item({
-    name: 'Microchip avance',
-    description: 'Augmente l\'acceleration de 0.5.',
+    name: 'Microchip avancé',
+    description: '+0.5 accélération',
     type: 'add',
     usedVar: 'acceleration',
     amount: 0.5,
@@ -217,7 +217,7 @@ const items = [
   // [11] Retro-propulseur - vitesse arriere
   new Item({
     name: 'Retro-propulseur',
-    description: 'Augmente la vitesse arriere de 30.',
+    description: 'Vitesse de recul +30',
     type: 'add',
     usedVar: 'maxBrakeSpeed',
     amount: 30,
@@ -228,7 +228,7 @@ const items = [
   // [12] Ailerons lateraux - vitesse laterale
   new Item({
     name: 'Ailerons lateraux',
-    description: 'Augmente la vitesse laterale de 30.',
+    description: 'Vitesse latérale +30',
     type: 'add',
     usedVar: 'maxSideSpeed',
     amount: 30,
@@ -239,7 +239,7 @@ const items = [
   // [13] Eventail large (arme 16)
   new Item({
     name: 'Star-canon',
-    description: 'Remplace votre arme par un eventail large (4 dir).',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 16,
@@ -250,7 +250,7 @@ const items = [
   // [14] Eventail triple (arme 17)
   new Item({
     name: 'Tri-canon',
-    description: 'Remplace votre arme par un eventail triple.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 17,
@@ -261,7 +261,7 @@ const items = [
   // [15] Double canon bis (arme 18)
   new Item({
     name: 'Super double canon',
-    description: 'Remplace votre arme par un double canon amélioré.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 18,
@@ -272,7 +272,7 @@ const items = [
   // [16] Phase waller (arme 19)
   new Item({
     name: 'Phase waller',
-    description: 'Remplace votre arme par un phase waller.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 19,
@@ -283,7 +283,7 @@ const items = [
   // [17] Pointes de coque - degats contact
   new Item({
     name: 'Pointes métalliques',
-    description: 'Augmente les degats de contact de 2.',
+    description: 'Degats de contact +2',
     type: 'add',
     usedVar: 'contactDamage',
     amount: 2,
@@ -294,7 +294,7 @@ const items = [
   // [18] Arme aleatoire - remplace
   new Item({
     name: 'Arme aleatoire',
-    description: 'Remplace votre arme par une arme au hasard.',
+    description: 'Remplace votre arme',
     type: 'replaceRandomWeapon',
     usedVar: 'weapons',
     amount: PLAYER_WEAPONS,
@@ -305,7 +305,7 @@ const items = [
   // [19] Arme supplementaire - ajoute
   new Item({
     name: 'Arme supplementaire',
-    description: 'Ajoute une arme au hasard a votre arsenal.',
+    description: 'Ajoute une arme au hasard',
     type: 'addRandomWeapon',
     usedVar: 'weapons',
     amount: PLAYER_WEAPONS,
@@ -316,7 +316,7 @@ const items = [
   // [19] Arme supplementaire - ajoute
   new Item({
     name: 'Arme supplementaire',
-    description: 'Ajoute une arme au hasard a votre arsenal.',
+    description: 'Ajoute une arme au hasard',
     type: 'addRandomWeapon',
     usedVar: 'weapons',
     amount: PLAYER_WEAPONS,
@@ -327,7 +327,7 @@ const items = [
   // [20] Talisman - ameliore la chance
   new Item({
     name: 'Talisman',
-    description: 'Ameliore vos chances de trouver des items rares (max 10).',
+    description: '+10% chance de trouver des items rares',
     type: 'add',
     usedVar: 'talismanCount',
     amount: 1,
@@ -338,7 +338,7 @@ const items = [
   // [21] Gros calibre (arme 20)
   new Item({
     name: 'Gros calibre',
-    description: 'Remplace votre arme par un gros calibre.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 20,
@@ -349,7 +349,7 @@ const items = [
   // [22] Désintégrateur (arme 21)
   new Item({
     name: 'Champ de répulsion',
-    description: 'Inflige des dégats modérés aux ennemis autour de vous.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 21,
@@ -360,7 +360,7 @@ const items = [
   // [22] Désintégrateur (arme 21)
   new Item({
     name: 'Désintégrateur',
-    description: 'Remplace votre arme par le désintégrateur.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 22,
@@ -370,7 +370,7 @@ const items = [
     // [23] Rebond simple - remplace l'arme
     new Item({
       name: 'Lance-grenade rebondissantes',
-      description: 'Remplace votre arme par un tir rebondissant.',
+      description: 'Remplace votre arme',
       type: 'replace',
       usedVar: 'weapons',
       amount: 23,
@@ -380,7 +380,7 @@ const items = [
     // [24] Guidage simple - remplace l'arme
     new Item({
       name: 'Fusil à têtes chercheuses',
-      description: 'Remplace votre arme par un tir téléguidé.',
+      description: 'Remplace votre arme',
       type: 'replace',
       usedVar: 'weapons',
       amount: 24,
@@ -391,7 +391,7 @@ const items = [
   // [23] Rebond - ajoute 1 rebond à une arme au hasard
   new Item({
     name: 'Module de ricochet',
-    description: 'Les balles d\'une arme au hasard rebondissent +1 fois.',
+    description: '+1 ricochet',
     type: 'weaponStat',
     usedVar: 'bounce',
     amount: 1,
@@ -402,7 +402,7 @@ const items = [
   // [24] Heading - ajoute le guidage à une arme au hasard
   new Item({
     name: 'Module de guidage',
-    description: 'Une arme au hasard tire des balles téléguidées.',
+    description: 'Tirs téléguidés',
     type: 'weaponStat',
     usedVar: 'headed',
     amount: 1,
@@ -413,7 +413,7 @@ const items = [
     // [25] Heading - ajoute le guidage à une arme au hasard
   new Item({
     name: 'Bazooka mitrailleur',
-    description: 'Lourd canon militaire sous zaza.',
+    description: 'Remplace votre arme',
     type: 'replace',
     usedVar: 'weapons',
     amount: 25,
