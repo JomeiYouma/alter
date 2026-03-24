@@ -2,9 +2,9 @@ import { useState } from "react";
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Paiement.css';
+import { API_BASE_URL } from '../config/api';
 
-// Proxy Vite → redirigé vers WAMP automatiquement
-const API = "";
+const API = API_BASE_URL;
 
 export default function Paiement() {
     const [loading, setLoading] = useState(false);

@@ -15,11 +15,15 @@ class Router {
     public function dispatch($requestUri, $requestMethod) {
         // Nettoie l'URI (enlève la queryString) et s'assure qu'on match depuis /api/...
         $parsedUri = parse_url($requestUri, PHP_URL_PATH);
-        
-        // Enlève le préfixe du dossier si nécessaire
-        $basePath = '/alter/alter/backend/public';
+
+        // Enlève le préfixe du dossier backend/public (calculé automatiquement)
+        $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
         if (strpos($parsedUri, $basePath) === 0) {
             $parsedUri = substr($parsedUri, strlen($basePath));
+        }
+
+        if ($parsedUri === '') {
+            $parsedUri = '/';
         }
 
         if (isset($this->routes[$requestMethod][$parsedUri])) {

@@ -119,7 +119,8 @@ class AuthController extends Controller {
 
             $filename = uniqid('photo_') . '.' . $ext;
             move_uploaded_file($_FILES['photo']['tmp_name'], $uploadDir . $filename);
-            $photoPath = '/alter/backend/public/uploads/' . $filename;
+            $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+            $photoPath = $basePath . '/uploads/' . $filename;
         }
 
         $fields = [];

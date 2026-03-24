@@ -2,8 +2,9 @@ import { useState } from "react";
 import './css/Auth.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { API_BASE_URL } from '../config/api';
 
-const API = "http://localhost/alter/backend/public";
+const API = API_BASE_URL;
 
 export default function Register() {
   const [email, setEmail] = useState("");

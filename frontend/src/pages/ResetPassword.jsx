@@ -3,8 +3,9 @@ import { useSearchParams } from "react-router-dom";
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Auth.css';
+import { API_BASE_URL } from '../config/api';
 
-const API = "http://localhost/alter/backend/public";
+const API = API_BASE_URL;
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();

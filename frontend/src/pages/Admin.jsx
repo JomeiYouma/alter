@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Admin.css';
+import { API_BASE_URL } from '../config/api';
 
-const API = "http://localhost/alter/backend/public";
+const API = API_BASE_URL;
 
 export default function Admin() {
   const [activeTab, setActiveTab] = useState("stats");

@@ -2,17 +2,27 @@
 namespace App\Config;
 
 class Database {
-    private $host = "127.0.0.1";
-    private $db_name = "alter_db";
-    private $username = "root";
-    private $password = "";
+    private $host;
+    private $port;
+    private $db_name;
+    private $username;
+    private $password;
     public $conn;
+
+    public function __construct() {
+        $this->host = $_ENV['DB_HOST'] ?? "127.0.0.1";
+        $this->port = $_ENV['DB_PORT'] ?? "3306";
+        $this->db_name = $_ENV['DB_NAME'] ?? "alter_db";
+        $this->username = $_ENV['DB_USER'] ?? "root";
+        $this->password = $_ENV['DB_PASS'] ?? "";
+    }
 
     public function getConnection() {
         $this->conn = null;
         try {
-            $this->conn = new \PDO("mysql:host=" . $this->host . ";dbname=" . $this->db_name, $this->username, $this->password);
-            $this->conn->exec("set names utf8");
+            $dsn = "mysql:host={$this->host};port={$this->port};dbname={$this->db_name};charset=utf8mb4";
+            $this->conn = new \PDO($dsn, $this->username, $this->password);
+            $this->conn->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
         } catch(\PDOException $exception) {
             echo "Erreur de connexion : " . $exception->getMessage();
         }

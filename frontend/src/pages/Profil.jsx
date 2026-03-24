@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Profil.css';
+import { API_BASE_URL, APP_ORIGIN } from '../config/api';
 
-const API = "http://localhost/alter/backend/public";
+const API = API_BASE_URL;
 
 export default function Profil() {
   const [reservations, setReservations] = useState([]);
@@ -38,7 +39,7 @@ export default function Profil() {
       if (res.ok) {
         setNom(data.user.nom || "");
         setPrenom(data.user.prenom || "");
-        setPhotoPreview(data.user.photo ? `http://localhost${data.user.photo}` : null);
+        setPhotoPreview(data.user.photo ? `${APP_ORIGIN}${data.user.photo}` : null);
         if (data.user.nom) localStorage.setItem("nom", data.user.nom);
         if (data.user.prenom) localStorage.setItem("prenom", data.user.prenom);
         if (data.user.photo) localStorage.setItem("photo", data.user.photo);

@@ -4,9 +4,9 @@ import Footer from '../components/Footer';
 import './css/ReservationBillets.css';
 import bannerImg from '../assets/img/banner.jpg';
 import logoNoirFond from '../assets/img/logo-noirfond.png';
+import { API_BASE_URL } from '../config/api';
 
-// Proxy Vite → les requêtes /api/* sont redirigées vers WAMP automatiquement
-const API_BASE = "";
+const API_BASE = API_BASE_URL;
 
 const HORAIRES_DEFAUT = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
 
