@@ -1,50 +1,54 @@
-/* NAVBAR — styles globaux */
+/* ── NAVBAR ── */
 .auth-navbar {
-  display:         flex;
-  align-items:     center;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  padding:         0 40px;
-  background:      #F7F7F7;
-  border-bottom:   1px solid #e0e0e0;
-  height:          80px;
-  transition:      background 0.3s ease, border-color 0.3s ease;
+  padding: 0 40px;
+  background: #F7F7F7;
+  border-bottom: 1px solid #e0e0e0;
+  height: 80px;
+  position: relative;
+  z-index: 100;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .logo-img {
-  width:      64px;
-  height:     64px;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
 }
 
+/* ── LIENS ── */
 .nav-links {
-  display:     flex;
+  display: flex;
   align-items: center;
-  gap:         16px; /* Réduit pour compenser le padding des liens (hit area visée: 40px total) */
+  gap: 16px;
 }
 
 .nav-links a,
 .nav-lang {
-  position:       relative;
-  padding:        8px 12px; /* Augmente la zone cliquable et le déclenchement du hover */
-  font-family:    'Chakra Petch', sans-serif;
-  font-size:      0.95rem;
-  font-weight:    700;
-  color:          #131313;
+  position: relative;
+  padding: 8px 12px;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #131313;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 1px;
-  cursor:         pointer;
-  transition:     color 0.2s ease;
+  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
 .nav-links a:hover { color: inherit; }
 
 .nav-links a.active {
   color: #960502;
-  text-decoration: none;
 }
 
-.nav-links a .bracket {
+/* ── BRACKETS HOVER — desktop + mobile ── */
+.nav-links a .bracket,
+.nav-mobile a .bracket {
   position: absolute;
   width: 14px;
   height: 14px;
@@ -58,57 +62,60 @@
   transition: opacity 0.2s ease;
 }
 
-.nav-links a .bracket.tl {
-  top: 0;
-  left: 0;
-}
+.nav-links a .bracket.tl,
+.nav-mobile a .bracket.tl { top: 0; left: 0; }
 
-.nav-links a .bracket.br {
-  bottom: 0;
-  right: 0;
-}
+.nav-links a .bracket.br,
+.nav-mobile a .bracket.br { bottom: 0; right: 0; }
 
-.nav-links a .bracket path {
+.nav-links a .bracket path,
+.nav-mobile a .bracket path {
   stroke-dasharray: 26;
   stroke-dashoffset: 26;
   transition: stroke-dashoffset 0.35s cubic-bezier(0.2, 1, 0.3, 1);
 }
 
-.nav-links a:hover .bracket {
-  opacity: 1;
-}
+.nav-links a:hover .bracket,
+.nav-mobile a:hover .bracket { opacity: 1; }
 
-.nav-links a:hover .bracket path {
-  stroke-dashoffset: 0;
-}
+.nav-links a:hover .bracket path,
+.nav-mobile a:hover .bracket path { stroke-dashoffset: 0; }
 
+/* ── ACTIONS ── */
 .nav-actions {
-  display:     flex;
+  display: flex;
   align-items: center;
-  gap:         20px;
+  gap: 20px;
 }
 
+/* BOUTON RÉSERVER */
 .btn-reserve {
-  background:      #960502;
-  color:           #F7F7F7 !important;
-  font-family:     'Chakra Petch', sans-serif;
-  font-size:       0.95rem;
-  font-weight:     700;
-  padding:         16px 28px;
+  background: #960502;
+  color: #F7F7F7 !important;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 12px 24px;
   text-decoration: none !important;
-  text-transform:  uppercase;
-  letter-spacing:  1px;
-  white-space:     nowrap;
-  transition:      background 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 3px;
 }
 
 .btn-reserve:hover { background: #460B11 !important; }
 
+/* ICÔNES */
 .nav-icon {
-  font-size:       1.7rem;
-  color:           #131313;
+  font-size: 1.7rem;
+  color: #131313;
   text-decoration: none;
-  transition:      color 0.2s ease;
+  transition: color 0.2s ease;
+  display: flex;
+  align-items: center;
 }
 
 .nav-icon:hover { color: #960502; }
@@ -116,30 +123,115 @@
 .panier-icon { position: relative; }
 
 .panier-badge {
-  position:         absolute;
-  top:              -4px;
-  right:            -6px;
-  background:       #960502;
-  color:            #fff;
-  font-size:        0.6rem;
-  font-weight:      700;
-  padding:          1px 5px;
-  border-radius:    99px;
-  line-height:      1.4;
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  background: #960502;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 99px;
+  line-height: 1.4;
 }
 
-/* ── Variante transparente (home) ────────────────────────────────────────────
-   Appliquée via le wrapper .home__navbar dans Home.css.
-   Ne modifie pas le comportement sur les autres pages.            */
+/* ── SÉLECTEUR DE LANGUE ── */
+.nav-lang {
+  user-select: none;
+  color: #666666;
+}
+
+/* ── BURGER MENU ── */
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+  width: 32px;
+  height: 32px;
+}
+
+.nav-burger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #131313;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.nav-burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-burger.open span:nth-child(2) { opacity: 0; }
+.nav-burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ── MENU MOBILE ── */
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 80px;
+  left: 0;
+  right: 0;
+  background: #F7F7F7;
+  padding: 16px 32px;
+  gap: 4px;
+  border-top: 1px solid #e0e0e0;
+  z-index: 99;
+}
+
+.nav-mobile.open { display: flex; }
+
+.nav-mobile a,
+.nav-mobile .nav-lang {
+  position: relative;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #131313;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+  padding: 8px 12px;
+}
+
+.nav-mobile a.active { color: #960502; }
+.nav-mobile a:hover { color: #960502; }
+
+.nav-mobile .btn-reserve {
+  text-align: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.nav-mobile-icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 4px 12px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   VARIANTE DARK — Home & Jeu (fond sombre / transparent)
+   ══════════════════════════════════════════════════════════ */
 
 .home__navbar .auth-navbar,
 .jeu-page .auth-navbar {
-  background:   rgba(10, 10, 12, 0.55);
+  background: rgba(10, 10, 12, 0.55);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   backdrop-filter: blur(10px);
 }
 
-/* Liens : blanc sur fond sombre */
+.home__navbar .nav-burger span,
+.jeu-page .nav-burger span {
+  background: #ffffff;
+}
+
 .home__navbar .nav-links a,
 .home__navbar .nav-lang,
 .jeu-page .nav-links a,
@@ -147,19 +239,18 @@
   color: rgba(255, 255, 255, 0.82);
 }
 
-/* Lien actif : texte rouge éclatant sur la home */
 .home__navbar .nav-links a.active,
 .jeu-page .nav-links a.active {
   color: #ff3b3b;
 }
 
-/* Lien survolé : bracket rouge éclatant sur la home */
 .home__navbar .nav-links a .bracket,
-.jeu-page .nav-links a .bracket {
+.jeu-page .nav-links a .bracket,
+.home__navbar .nav-mobile a .bracket,
+.jeu-page .nav-mobile a .bracket {
   stroke: #ff3b3b;
 }
 
-/* Icônes panier / profil */
 .home__navbar .nav-icon,
 .jeu-page .nav-icon {
   color: rgba(255, 255, 255, 0.75);
@@ -168,4 +259,43 @@
 .home__navbar .nav-icon:hover,
 .jeu-page .nav-icon:hover {
   color: #ff3b3b;
+}
+
+.home__navbar .nav-mobile,
+.jeu-page .nav-mobile {
+  background: rgba(10, 10, 12, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.home__navbar .nav-mobile a,
+.home__navbar .nav-mobile .nav-lang,
+.jeu-page .nav-mobile a,
+.jeu-page .nav-mobile .nav-lang {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.home__navbar .nav-mobile a.active,
+.jeu-page .nav-mobile a.active {
+  color: #ff3b3b;
+}
+
+/* ── RESPONSIVE 1024px ── */
+@media (max-width: 1024px) {
+  .auth-navbar { padding: 0 30px; }
+  .nav-links { gap: 8px; }
+  .nav-links a { font-size: 0.82rem; }
+  .btn-reserve { font-size: 0.82rem; padding: 10px 18px; }
+  .nav-actions { gap: 14px; }
+}
+
+/* ── RESPONSIVE 768px — burger ── */
+@media (max-width: 768px) {
+  .auth-navbar { padding: 0 20px; }
+
+  .nav-links,
+  .nav-actions {
+    display: none;
+  }
+
+  .nav-burger { display: flex; }
 }

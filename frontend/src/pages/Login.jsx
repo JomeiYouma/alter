@@ -42,6 +42,11 @@ export default function Login() {
     <>
       <Navbar />
       <div className="auth-container">
+
+                {/* Glows décoratifs */}
+        <div className="glow glow-top-left"></div>
+        <div className="glow glow-bottom-right"></div>
+        
         <h2>Connexion</h2>
         <div className="auth-box">
           {error && <p className="error">{error}</p>}

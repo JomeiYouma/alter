@@ -4,6 +4,7 @@
 
 import React from 'react';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import ShooterGame from '../components/shooter/ShooterGame';
 import './css/Jeu.css';
 
@@ -25,6 +26,7 @@ export default function Jeu() {
           <ShooterGame width={900} height={540} />
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

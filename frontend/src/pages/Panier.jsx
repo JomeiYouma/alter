@@ -13,22 +13,37 @@ export default function Panier() {
         setPanier(stored);
     }, []);
 
+    // ========== UPDATE QUANTITÉ ==========
     const updatePlaces = (id, delta) => {
         const item = panier.find(i => i.id === id);
-        if (item.places === 1 && delta === -1) {
+        const currentQty = item.places || item.quantite || 1;
+
+        // Supprimer si quantité = 1 et on décrémente
+        if (currentQty <= 1 && delta === -1) {
             if (window.confirm("Voulez-vous supprimer cet article du panier ?")) {
                 removeItem(id);
             }
             return;
         }
+
+        // Confirmation si on passe en dessous de 3
+        if (currentQty === 3 && delta === -1) {
+            if (!window.confirm("Voulez-vous passer à 2 articles ?")) return;
+        }
+
         const updated = panier.map(i =>
-            i.id === id ? { ...i, places: Math.min(10, i.places + delta) } : i
+            i.id === id ? { 
+                ...i, 
+                places: Math.min(10, currentQty + delta), 
+                quantite: Math.min(10, currentQty + delta) 
+            } : i
         );
         setPanier(updated);
         localStorage.setItem("panier", JSON.stringify(updated));
         window.dispatchEvent(new Event("panierUpdated"));
     };
 
+    // ========== SUPPRIMER UN ARTICLE ==========
     const removeItem = (id) => {
         const updated = panier.filter(item => item.id !== id);
         setPanier(updated);
@@ -36,13 +51,15 @@ export default function Panier() {
         window.dispatchEvent(new Event("panierUpdated"));
     };
 
-    const total = panier.reduce((acc, item) => acc + item.prix * item.places, 0);
+    const total = panier.reduce((acc, item) => acc + item.prix * (item.places || item.quantite || 1), 0);
 
     return (
         <>
             <Navbar />
             <main className="panier-main">
                 <div className="panier-box">
+
+                    {/* ========== HEADER ========== */}
                     <div className="panier-header">
                         <h2>Mon panier <span className="panier-count">{panier.length}</span></h2>
                         <div className="promo-box">
@@ -56,6 +73,7 @@ export default function Panier() {
                         </div>
                     </div>
 
+                    {/* ========== TABLE HEADER ========== */}
                     <div className="panier-table-header">
                         <span>Produit</span>
                         <span>Date</span>
@@ -64,6 +82,7 @@ export default function Panier() {
                         <span>Total</span>
                     </div>
 
+                    {/* ========== ARTICLES ========== */}
                     {panier.length === 0 ? (
                         <p className="panier-empty">Votre panier est vide.</p>
                     ) : (
@@ -73,24 +92,37 @@ export default function Panier() {
                                     <div className="panier-img"></div>
                                     <div>
                                         <p className="panier-nom">{item.nom}</p>
-                                        <p className="panier-tarif">Gratuit -18 ans</p>
+                                        <p className="panier-tarif">
+                                            {item.type === 'produit' ? item.categorie : 'Gratuit -18 ans'}
+                                        </p>
                                     </div>
                                 </div>
                                 <div className="panier-date">
-                                    <p>{item.date}</p>
-                                    <p>{item.time}</p>
+                                    <p>{item.date || '—'}</p>
+                                    <p>{item.time || ''}</p>
                                 </div>
                                 <div className="panier-qty">
                                     <button onClick={() => updatePlaces(item.id, -1)}>−</button>
-                                    <span>{item.places}</span>
+                                    <span>{item.places || item.quantite || 1}</span>
                                     <button onClick={() => updatePlaces(item.id, +1)}>+</button>
                                 </div>
-                                <span className="panier-prix">{item.prix.toFixed(2)}€</span>
-                                <span className="panier-total">{(item.prix * item.places).toFixed(2)}€</span>
+                                <span className="panier-prix">{parseFloat(item.prix).toFixed(2)}€</span>
+                                <span className="panier-total">
+                                    {(parseFloat(item.prix) * (item.places || item.quantite || 1)).toFixed(2)}€
+                                </span>
                             </div>
                         ))
                     )}
 
+                    {/* ========== TOTAL ========== */}
+                    {panier.length > 0 && (
+                        <div className="panier-total-row">
+                            <span>Total</span>
+                            <span>{total.toFixed(2)}€</span>
+                        </div>
+                    )}
+
+                    {/* ========== FOOTER ========== */}
                     <div className="panier-footer">
                         <button className="btn-dark" onClick={() => window.location.href = '/reservation'}>
                             Continuer mes achats
@@ -106,6 +138,7 @@ export default function Panier() {
                 </div>
             </main>
 
+            {/* ========== MODAL CGV ========== */}
             {showCGV && (
                 <div className="modal-overlay">
                     <div className="modal-cgv">
@@ -116,7 +149,6 @@ export default function Panier() {
                         </div>
                         <div className="cgv-actions">
                             <button className="btn-dark" onClick={() => setShowCGV(false)}>Retour</button>
-                            {/* ✅ Ferme le popup ET redirige vers /paiement */}
                             <button className="btn-green" onClick={() => {
                                 setShowCGV(false);
                                 window.location.href = "/paiement";
@@ -127,6 +159,7 @@ export default function Panier() {
                     </div>
                 </div>
             )}
+
             <Footer />
         </>
     );

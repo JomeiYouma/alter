@@ -1,13 +1,13 @@
 .admin-main {
   min-height: calc(100vh - 60px - 180px);
-  padding: 60px 40px;
-  background: #F7F7F7;
-  font-family: 'Space Grotesk', sans-serif;
+  padding: var(--spacing-4xl) var(--spacing-3xl);
+  background: var(--bg-primary);
+  font-family: var(--font-primary);
 }
 
 .admin-container {
   display: flex;
-  gap: 32px;
+  gap: var(--spacing-2xl);
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -16,88 +16,88 @@
 .admin-sidebar {
   width: 220px;
   flex-shrink: 0;
-  background: #131313;
-  padding: 32px 20px;
+  background: var(--bg-dark);
+  padding: var(--spacing-2xl) var(--spacing-md);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--spacing-sm);
 }
 
 .admin-sidebar-title {
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #F7F7F7;
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
   text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 16px;
+  letter-spacing: var(--letter-spacing-md);
+  margin-bottom: var(--spacing-md);
 }
 
 .admin-nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--spacing-xs);
 }
 
 .admin-nav button {
   width: 100%;
-  padding: 10px 16px;
+  padding: var(--spacing-sm) var(--spacing-md);
   background: none;
   border: none;
   text-align: left;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.9rem;
-  color: #C7C7C7;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 10px;
-  transition: all 0.2s;
+  gap: var(--spacing-sm);
+  transition: all var(--transition-fast);
 }
 
 .admin-nav button:hover {
-  color: #F7F7F7;
-  background: rgba(255,255,255,0.1);
+  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .admin-nav button.active {
-  background: #960502;
-  color: #F7F7F7;
+  background: var(--color-red);
+  color: var(--text-light);
 }
 
 /* Contenu */
 .admin-content {
   flex: 1;
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  padding: 32px;
+  background: var(--bg-secondary);
+  border: var(--border-width) solid var(--border-color);
+  padding: var(--spacing-2xl);
 }
 
 .admin-section h2 {
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #131313;
-  margin-bottom: 32px;
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-2xl);
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: var(--letter-spacing-md);
 }
 
 /* Stats */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: var(--spacing-lg);
 }
 
 .stat-card {
-  background: #F7F7F7;
-  border: 1px solid #e0e0e0;
-  padding: 24px;
+  background: var(--bg-secondary);
+  border: var(--border-width) solid var(--border-color);
+  padding: var(--spacing-xl);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: var(--spacing-sm);
   text-align: center;
 }
 

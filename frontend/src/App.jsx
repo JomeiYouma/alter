@@ -4,7 +4,6 @@ import Home from './pages/Home';
 import Legal from './pages/Legal';
 import Login from './pages/Login';
 import Register from './pages/Register';
-import Reservation from './pages/Reservation';
 import ReservationBillets from './pages/ReservationBillets';
 import Panier from './pages/Panier';
 import ForgotPassword from './pages/ForgotPassword';
@@ -15,6 +14,7 @@ import Boutique from './pages/Boutique';
 import Admin from './pages/Admin';
 import Paiement from './pages/Paiement';
 import Jeu from './pages/Jeu';
+import Informations from './pages/Informations';
 
 function App() {
   return (
@@ -24,7 +24,6 @@ function App() {
         <Route path="/legal" element={<Legal />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/reservation" element={<Reservation />} />
         <Route path="/reservation/billets" element={<ReservationBillets />} />
         <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
@@ -35,6 +34,7 @@ function App() {
         <Route path="/admin" element={<Admin />} />
         <Route path="/paiement" element={<Paiement />} />
         <Route path="/jeu" element={<Jeu />} />
+        <Route path="/informations" element={<Informations />} />
       </Routes>
     </Router>
   );
