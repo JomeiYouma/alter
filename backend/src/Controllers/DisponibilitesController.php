@@ -1,28 +1,32 @@
 <?php
-
 namespace App\Controllers;
 
-class DisponibilitesController extends Controller
-{
-    public function getDisponibilites(): void
-    {
+use App\Config\Database;
+use PDO;
+
+class DisponibilitesController extends Controller {
+    private $conn;
+
+    public function __construct() {
+        $db = new Database();
+        $this->conn = $db->getConnection();
+    }
+
+    public function getDisponibilites(): void {
         $date = $_GET['date'] ?? '';
 
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || !strtotime($date)) {
             $this->jsonResponse(['error' => 'Paramètre date invalide (format attendu : YYYY-MM-DD)'], 400);
-            return;
         }
 
         try {
-            $pdo = $this->db->getConnection();
-
             $sql = "
                 SELECT
                     DATE_FORMAT(c.heure, '%H:%i') AS heure,
                     c.capacite,
-                    COALESCE(SUM(b.quantite), 0)                               AS reservees,
-                    c.capacite - COALESCE(SUM(b.quantite), 0)                  AS disponibles,
-                    IF(c.capacite - COALESCE(SUM(b.quantite), 0) <= 0, 1, 0)  AS complet
+                    COALESCE(SUM(b.quantite), 0)                              AS reservees,
+                    c.capacite - COALESCE(SUM(b.quantite), 0)                AS disponibles,
+                    IF(c.capacite - COALESCE(SUM(b.quantite), 0) <= 0, 1, 0) AS complet
                 FROM creneaux c
                 LEFT JOIN reservations r
                     ON TIME(r.reservation_time) = c.heure
@@ -35,20 +39,21 @@ class DisponibilitesController extends Controller
                 ORDER BY c.heure ASC
             ";
 
-            $stmt = $pdo->prepare($sql);
+            $stmt = $this->conn->prepare($sql);
             $stmt->execute([':date' => $date]);
-            $creneaux = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+            $creneaux = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
             foreach ($creneaux as &$row) {
-                $row['capacite']    = (int) $row['capacite'];
-                $row['reservees']   = (int) $row['reservees'];
-                $row['disponibles'] = (int) $row['disponibles'];
-                $row['complet']     = (bool) $row['complet'];
+                $row['capacite']    = (int)$row['capacite'];
+                $row['reservees']   = (int)$row['reservees'];
+                $row['disponibles'] = (int)$row['disponibles'];
+                $row['complet']     = (bool)$row['complet'];
             }
 
             $this->jsonResponse($creneaux);
 
         } catch (\PDOException $e) {
+            error_log('DisponibilitesController error: ' . $e->getMessage());
             $this->jsonResponse(['error' => 'Erreur serveur'], 500);
         }
     }

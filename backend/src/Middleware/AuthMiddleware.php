@@ -4,58 +4,57 @@ namespace App\Middleware;
 use App\Config\JWT;
 
 class AuthMiddleware {
-    public static function checkToken() {
-        
-        // Lire le token depuis plusieurs sources (Apache bloque parfois HTTP_AUTHORIZATION)
+    public static function checkToken(): array {
+
+        // ── Lecture du header Authorization ──────────────────────────────────
+        // Apache peut bloquer HTTP_AUTHORIZATION selon la config — on essaie les trois sources
         $authHeader = null;
 
-        if (isset($_SERVER['HTTP_AUTHORIZATION'])) {
+        if (!empty($_SERVER['HTTP_AUTHORIZATION'])) {
             $authHeader = $_SERVER['HTTP_AUTHORIZATION'];
-        } elseif (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
+        } elseif (!empty($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) {
             $authHeader = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
         } elseif (function_exists('apache_request_headers')) {
             $headers = apache_request_headers();
-            if (isset($headers['Authorization'])) {
+            if (!empty($headers['Authorization'])) {
                 $authHeader = $headers['Authorization'];
             }
         }
 
         if (!$authHeader) {
             http_response_code(401);
-            echo json_encode(['error' => 'No token provided.']);
+            echo json_encode(['error' => 'Token manquant.']);
             exit;
         }
 
-        $tokenStr = trim($authHeader);
-        if (!preg_match('/Bearer\s(\S+)/', $tokenStr, $matches)) {
+        if (!preg_match('/^Bearer\s(\S+)$/i', trim($authHeader), $matches)) {
             http_response_code(400);
-            echo json_encode(['error' => 'Invalid token format.']);
+            echo json_encode(['error' => 'Format du token invalide.']);
             exit;
         }
 
-        $token = $matches[1];
-        $jwt = new JWT();
-        $secret = $_ENV['JWT_SECRET'] ?? 'YOUR_SUPER_SECRET_KEY_ALTER_2026_AKIRA';
+        $token  = $matches[1];
+        $jwt    = new JWT();
+        $secret = $_ENV['JWT_SECRET']; // Garanti non-vide par index.php
 
         if (!$jwt->isValid($token)) {
             http_response_code(401);
-            echo json_encode(['error' => 'Malformed token.']);
+            echo json_encode(['error' => 'Token malformé.']);
             exit;
         }
 
         if (!$jwt->check($token, $secret)) {
             http_response_code(401);
-            echo json_encode(['error' => 'Invalid token signature.']);
+            echo json_encode(['error' => 'Signature du token invalide.']);
             exit;
         }
 
         if ($jwt->isExpired($token)) {
             http_response_code(401);
-            echo json_encode(['error' => 'Token expired.']);
+            echo json_encode(['error' => 'Token expiré.']);
             exit;
         }
 
-        $payload = $jwt->getPayload($token);
-        return $payload;
+        return $jwt->getPayload($token);
     }
 }
