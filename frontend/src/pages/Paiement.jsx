@@ -3,18 +3,19 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Paiement.css';
 
-const API = "http://localhost/alter/backend/public";
+// Proxy Vite → redirigé vers WAMP automatiquement
+const API = "";
 
 export default function Paiement() {
     const [loading, setLoading] = useState(false);
-    const [erreur, setErreur] = useState("");
+    const [erreur, setErreur]   = useState("");
 
     const panier = JSON.parse(localStorage.getItem("panier") || "[]");
-    const total = panier.reduce((acc, item) => acc + item.prix * item.places, 0);
+    const total  = panier.reduce((acc, item) => acc + item.prix * item.places, 0);
 
     const handlePayer = async () => {
         const token = localStorage.getItem("token");
-        if (!token) { window.location.href = "/login"; return; }
+        if (!token)              { window.location.href = "/login"; return; }
         if (panier.length === 0) { setErreur("Votre panier est vide"); return; }
 
         setLoading(true);
@@ -29,9 +30,10 @@ export default function Paiement() {
                         "Authorization": `Bearer ${token}`
                     },
                     body: JSON.stringify({
-                        places: item.places,
-                        date: item.date,
-                        time: item.time
+                        places:  item.places,
+                        date:    item.date,
+                        time:    item.time,
+                        billets: item.billets ?? []
                     })
                 });
 
@@ -43,7 +45,6 @@ export default function Paiement() {
                 }
             }
 
-            // ✅ Vider le panier après paiement
             localStorage.removeItem("panier");
             window.dispatchEvent(new Event("panierUpdated"));
             window.location.href = "/confirmation";
@@ -61,7 +62,6 @@ export default function Paiement() {
                 <div className="paiement-box">
                     <h2>Récapitulatif de commande</h2>
 
-                    {/* Récap du panier */}
                     <div className="paiement-recap">
                         {panier.length === 0 ? (
                             <p className="empty">Votre panier est vide.</p>
@@ -74,6 +74,20 @@ export default function Paiement() {
                                             <p className="paiement-nom">{item.nom}</p>
                                             <p className="paiement-detail">📅 {item.date} à {item.time}</p>
                                             <p className="paiement-detail">👥 {item.places} place(s)</p>
+                                            {item.billets && item.billets.length > 0 && (
+                                                <ul className="paiement-billets">
+                                                    {Object.entries(
+                                                        item.billets.reduce((acc, b) => {
+                                                            acc[b.type_billet] = (acc[b.type_billet] || 0) + 1;
+                                                            return acc;
+                                                        }, {})
+                                                    ).map(([type, qte]) => (
+                                                        <li key={type}>
+                                                            {qte}× {type.replace(/_/g, " ").toLowerCase()}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            )}
                                         </div>
                                     </div>
                                     <span className="paiement-prix">{(item.prix * item.places).toFixed(2)}€</span>
@@ -86,34 +100,6 @@ export default function Paiement() {
                             <span>{total.toFixed(2)}€</span>
                         </div>
                     </div>
-
-                    {/* Formulaire fictif */}
-                    <div className="paiement-form">
-                        <h3>Informations de paiement</h3>
-                        <div className="form-group">
-                            <label>Nom sur la carte</label>
-                            <input type="text" placeholder="Jean Dupont" disabled />
-                        </div>
-                        <div className="form-group">
-                            <label>Numéro de carte</label>
-                            <input type="text" placeholder="•••• •••• •••• ••••" disabled />
-                        </div>
-                        <div className="form-row">
-                            <div className="form-group">
-                                <label>Date d'expiration</label>
-                                <input type="text" placeholder="MM/AA" disabled />
-                            </div>
-                            <div className="form-group">
-                                <label>CVV</label>
-                                <input type="text" placeholder="•••" disabled />
-                            </div>
-                        </div>
-                        <p className="paiement-fictif">
-                            <i className="bi bi-info-circle"></i> Paiement fictif — aucune donnée bancaire requise
-                        </p>
-                    </div>
-
-                    {erreur && <p className="error">{erreur}</p>}
 
                     <div className="paiement-actions">
                         <button className="btn-dark" onClick={() => window.location.href = "/panier"}>

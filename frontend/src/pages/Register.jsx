@@ -40,6 +40,12 @@ export default function Register() {
     <>
       <Navbar />
       <div className="auth-container">
+
+                {/* Glows décoratifs */}
+        <div className="glow glow-top-left"></div>
+        <div className="glow glow-bottom-right"></div>
+
+        
         <h2>Inscription</h2>
         <div className="auth-box">
           {error && <p className="error">{error}</p>}
