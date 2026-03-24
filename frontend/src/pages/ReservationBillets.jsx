@@ -11,20 +11,20 @@ const API_BASE = API_BASE_URL;
 const HORAIRES_DEFAUT = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
 
 const TYPES_BILLETS = [
-  { type: "PLEIN_TARIF", label: "Plein tarif", prix: 15.00 },
-  { type: "MOINS_18", label: "Tarif -18 ans", prix: 0.00 },
-  { type: "DIX_HUIT_VINGTCINQ", label: "18–25 ans", prix: 0.00 },
-  { type: "HANDICAP", label: "Tarif handicap", prix: 0.00 },
+  { type: "PLEIN_TARIF",          label: "Plein tarif",     prix: 15.00 },
+  { type: "MOINS_18",             label: "Tarif -18 ans",   prix: 0.00  },
+  { type: "DIX_HUIT_VINGTCINQ",  label: "18–25 ans",       prix: 0.00  },
+  { type: "HANDICAP",             label: "Tarif handicap",  prix: 0.00  },
 ];
 
 function getMonthDays(year, month) {
-  const firstDay = new Date(year, month, 1).getDay();
+  const firstDay   = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   return { firstDay: firstDay === 0 ? 6 : firstDay - 1, daysInMonth };
 }
 
-const MOIS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet",
-  "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+const MOIS = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet",
+              "Août","Septembre","Octobre","Novembre","Décembre"];
 
 function genNumeroBillet(date, index) {
   return `ALT-${date.replace(/-/g, "")}-${String(index).padStart(3, "0")}`;
@@ -32,17 +32,17 @@ function genNumeroBillet(date, index) {
 
 export default function ReservationBillets() {
   const today = new Date();
-  const [year, setYear] = useState(today.getFullYear());
-  const [month, setMonth] = useState(today.getMonth());
+  const [year,         setYear]         = useState(today.getFullYear());
+  const [month,        setMonth]        = useState(today.getMonth());
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState(null);
-  const [showModal, setShowModal] = useState(false);
-  const [error, setError] = useState("");
+  const [showModal,    setShowModal]    = useState(false);
+  const [error,        setError]        = useState("");
 
-  const [dispos, setDispos] = useState({});
-  const [loadingDispos, setLoadingDispos] = useState(false);
-  const [errorDispos, setErrorDispos] = useState("");
-  const [disposChargees, setDisposChargees] = useState(false);
+  const [dispos,          setDispos]          = useState({});
+  const [loadingDispos,   setLoadingDispos]   = useState(false);
+  const [errorDispos,     setErrorDispos]     = useState("");
+  const [disposChargees,  setDisposChargees]  = useState(false);
 
   const [qteBillets, setQteBillets] = useState(
     Object.fromEntries(TYPES_BILLETS.map(t => [t.type, 0]))
@@ -51,7 +51,7 @@ export default function ReservationBillets() {
   const { firstDay, daysInMonth } = getMonthDays(year, month);
 
   const totalBillets = Object.values(qteBillets).reduce((a, b) => a + b, 0);
-  const totalPrix = TYPES_BILLETS.reduce(
+  const totalPrix    = TYPES_BILLETS.reduce(
     (sum, t) => sum + t.prix * (qteBillets[t.type] || 0), 0
   );
 
@@ -61,16 +61,13 @@ export default function ReservationBillets() {
   }, [year, month]);
 
   const dispoSelectionnee = selectedTime ? (dispos[selectedTime] ?? null) : null;
-  const placesRestantes = dispoSelectionnee?.disponibles ?? null;
+  const placesRestantes   = dispoSelectionnee?.disponibles ?? null;
 
-  // ── Fetch disponibilités ────────────────────────────────────────────────
+  // ── Fetch disponibilités ──────────────────────────────────────────────────
   useEffect(() => {
     if (!selectedDate) {
-      setDispos({});
-      setDisposChargees(false);
-      return;
+      setDispos({}); setDisposChargees(false); return;
     }
-
     const date = formatDate(selectedDate);
     setLoadingDispos(true);
     setErrorDispos("");
@@ -88,7 +85,6 @@ export default function ReservationBillets() {
       })
       .catch((err) => {
         console.warn("Disponibilités non chargées :", err.message);
-        // Fallback : créneaux accessibles avec 45 places par défaut
         const fallback = {};
         HORAIRES_DEFAUT.forEach(h => {
           fallback[h] = { heure: h, capacite: 45, reservees: 0, disponibles: 45, complet: false };
@@ -100,7 +96,7 @@ export default function ReservationBillets() {
       .finally(() => setLoadingDispos(false));
   }, [selectedDate, formatDate]);
 
-  // ── Navigation calendrier ───────────────────────────────────────────────
+  // ── Navigation calendrier ─────────────────────────────────────────────────
   const prevMonth = () => {
     if (month === 0) { setMonth(11); setYear(y => y - 1); }
     else setMonth(m => m - 1);
@@ -112,10 +108,10 @@ export default function ReservationBillets() {
     setSelectedDate(null); setSelectedTime(null); setDispos({}); setDisposChargees(false);
   };
 
-  // ── Compteur billets ────────────────────────────────────────────────────
+  // ── Compteur billets ──────────────────────────────────────────────────────
   const handleSetQte = (type, delta) => {
     setQteBillets(prev => {
-      const next = Math.max(0, Math.min(10, (prev[type] || 0) + delta));
+      const next    = Math.max(0, Math.min(10, (prev[type] || 0) + delta));
       const newTotal = Object.entries(prev).reduce(
         (s, [k, v]) => s + (k === type ? next : v), 0
       );
@@ -130,7 +126,7 @@ export default function ReservationBillets() {
       .filter(t => qteBillets[t.type] > 0)
       .flatMap((t, ti) =>
         Array.from({ length: qteBillets[t.type] }, (_, i) => ({
-          type_billet: t.type,
+          type_billet:   t.type,
           prix_unitaire: t.prix,
           numero_billet: genNumeroBillet(date, ti * 10 + i + 1),
         }))
@@ -151,13 +147,14 @@ export default function ReservationBillets() {
   };
 
   const pushToPanier = () => ({
-    id: Date.now(),
-    nom: "ALTER",
-    date: formatDate(selectedDate),
-    time: selectedTime,
-    places: totalBillets,
+    id:      Date.now(),
+    type:    'billet',
+    nom:     "ALTER",
+    date:    formatDate(selectedDate),
+    time:    selectedTime,
+    places:  totalBillets,
     billets: buildBillets(),
-    prix: totalPrix,
+    prix:    totalPrix,
   });
 
   const handleAjouterPanier = () => {
@@ -169,21 +166,7 @@ export default function ReservationBillets() {
     setShowModal(true);
   };
 
-  const handleContinuer = () => {
-    if (!validate()) return;
-    const panier = JSON.parse(localStorage.getItem("panier") || "[]");
-    const dejaAjoute = panier.some(
-      item => item.date === formatDate(selectedDate) && item.time === selectedTime
-    );
-    if (!dejaAjoute) {
-      panier.push(pushToPanier());
-      localStorage.setItem("panier", JSON.stringify(panier));
-      window.dispatchEvent(new Event("panierUpdated"));
-    }
-    window.location.href = "/panier";
-  };
-
-  // ── Helpers UI ──────────────────────────────────────────────────────────
+  // ── Helpers UI ────────────────────────────────────────────────────────────
   const getSlotClass = (h) => {
     if (loadingDispos) return "disabled";
     const d = dispos[h];
@@ -210,9 +193,11 @@ export default function ReservationBillets() {
     <>
       <Navbar />
       <main className="billets-main">
-        <h1 className="billets-title">Réservation Exposition</h1>
-        <p className="billets-subtitle">Sélectionnez votre date et horaire</p>
 
+        <h1 className="billets-title">Réservation Exposition</h1>
+        <p className="billets-subtitle">Sélectionnez votre date, votre horaire et vos billets</p>
+
+        {/* ── Bannière ── */}
         <div className="billets-banner" style={{ backgroundImage: `url(${bannerImg})` }}>
           <div className="billets-banner-text">
             <h2>ALTER</h2>
@@ -220,11 +205,25 @@ export default function ReservationBillets() {
           </div>
         </div>
 
-        <div className="billets-grid">
+        {/* ── Rappel des tarifs (inline, sans encadré) ── */}
+        <div className="billets-tarifs-intro">
+          <span className="tarifs-intro-label">Tarifs :</span>
+          {TYPES_BILLETS.map((t, i) => (
+            <span key={t.type} className="tarifs-intro-item">
+              {t.label} — <strong>{t.prix === 0 ? "Gratuit" : `${t.prix.toFixed(2)} €`}</strong>
+              {i < TYPES_BILLETS.length - 1 && <span className="tarifs-sep"> · </span>}
+            </span>
+          ))}
+          <span className="tarifs-note">* Justificatif demandé sur place pour les tarifs réduits</span>
+        </div>
 
-          {/* ── Calendrier ── */}
+        {/* ── Étape 1 : Calendrier ── */}
+        <div className="billets-step">
+          <div className="billets-step-header">
+            <span className="billets-step-num">1</span>
+            <h2>Choisissez une date</h2>
+          </div>
           <div className="billets-section">
-            <h3><i className="bi bi-calendar3"></i> Choisissez une date</h3>
             <p className="billets-section-sub">Sélectionnez le jour de votre visite</p>
             <div className="calendar">
               <div className="calendar-header">
@@ -233,12 +232,12 @@ export default function ReservationBillets() {
                 <button onClick={nextMonth}>&#8250;</button>
               </div>
               <div className="calendar-grid">
-                {["L", "M", "M", "J", "V", "S", "D"].map((d, i) => (
+                {["L","M","M","J","V","S","D"].map((d, i) => (
                   <div key={i} className="calendar-day-label">{d}</div>
                 ))}
                 {Array(firstDay).fill(null).map((_, i) => <div key={`e-${i}`} />)}
                 {Array(daysInMonth).fill(null).map((_, i) => {
-                  const day = i + 1;
+                  const day    = i + 1;
                   const isPast = new Date(year, month, day) <
                     new Date(today.getFullYear(), today.getMonth(), today.getDate());
                   return (
@@ -255,74 +254,59 @@ export default function ReservationBillets() {
               </div>
             </div>
           </div>
+        </div>
 
-          {/* ── Créneaux ── */}
-          <div className="billets-section">
-            <h3><i className="bi bi-clock"></i> Créneaux horaires</h3>
-            <p className="billets-section-sub">
-              {selectedDate
-                ? `Disponibilités pour le ${String(selectedDate).padStart(2, "0")}/${String(month + 1).padStart(2, "0")}/${year}`
-                : "Sélectionnez d'abord une date"}
-            </p>
-
-            {errorDispos && (
-              <p className="error" style={{ fontSize: "12px", opacity: 0.7 }}>{errorDispos}</p>
-            )}
-
-            <div className="horaires-grid">
-              {horairesAffiches.map(h => {
-                const d = dispos[h];
-                const isSelected = selectedTime === h;
-                const isBlocked = !selectedDate || (d && d.complet) || loadingDispos;
-                return (
-                  <div
-                    key={h}
-                    className={`horaire-slot ${getSlotClass(h)} ${isSelected ? "selected" : ""}`}
-                    onClick={() => !isBlocked && setSelectedTime(h)}
-                    style={!isBlocked ? { cursor: "pointer" } : {}}
-                  >
-                    <span className="horaire-time">{h}</span>
-                    <span className="horaire-places">{getSlotLabel(h)}</span>
-                    {disposChargees && d && d.disponibles > 0 && d.disponibles <= 5 && (
-                      <span className="horaire-urgence">Presque complet !</span>
-                    )}
-                  </div>
-                );
-              })}
+        {/* ── Étape 2 : Créneaux (visible seulement si date choisie) ── */}
+        {selectedDate && (
+          <div className="billets-step">
+            <div className="billets-step-header">
+              <span className="billets-step-num">2</span>
+              <h2>Choisissez un créneau</h2>
             </div>
-          </div>
-
-          {/* ── Tarifs ── */}
-          <div className="billets-section">
-            <h3><i className="bi bi-tag"></i> Tarifs</h3>
-            <div className="tarif-table">
-              {TYPES_BILLETS.map(t => (
-                <div key={t.type} className="tarif-row">
-                  <span>{t.label}</span>
-                  <span>{t.prix === 0 ? "Gratuit" : `${t.prix.toFixed(2)} €`}</span>
-                </div>
-              ))}
-              <div className="tarif-row total">
-                <span>Total</span>
-                <span>{totalPrix === 0 ? "Gratuit" : `${totalPrix.toFixed(2)} €`}</span>
+            <div className="billets-section">
+              <p className="billets-section-sub">
+                Disponibilités pour le {String(selectedDate).padStart(2, "0")}/{String(month + 1).padStart(2, "0")}/{year}
+              </p>
+              {errorDispos && (
+                <p className="error" style={{ fontSize: "12px", opacity: 0.7, marginBottom: "12px" }}>
+                  {errorDispos}
+                </p>
+              )}
+              <div className="horaires-grid">
+                {horairesAffiches.map(h => {
+                  const d          = dispos[h];
+                  const isSelected = selectedTime === h;
+                  const isBlocked  = (d && d.complet) || loadingDispos;
+                  return (
+                    <div
+                      key={h}
+                      className={`horaire-slot ${getSlotClass(h)} ${isSelected ? "selected" : ""}`}
+                      onClick={() => !isBlocked && setSelectedTime(h)}
+                      style={!isBlocked ? { cursor: "pointer" } : {}}
+                    >
+                      <span className="horaire-time">{h}</span>
+                      <span className="horaire-places">{getSlotLabel(h)}</span>
+                      {disposChargees && d && d.disponibles > 0 && d.disponibles <= 5 && (
+                        <span className="horaire-urgence">Presque complet !</span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
-            <button
-              className={`btn-continuer ${selectedDate && selectedTime && totalBillets > 0 ? "active" : ""}`}
-              onClick={handleContinuer}
-              disabled={!selectedDate || !selectedTime || totalBillets === 0}
-            >
-              Continuer
-            </button>
           </div>
+        )}
 
-          {/* ── Finaliser ── */}
-          <div className="billets-section">
-            <h3><i className="bi bi-ticket-perforated"></i> Choisissez vos billets</h3>
-            <div className="finaliser-box">
-
-              {selectedTime && placesRestantes !== null && disposChargees && (
-                <div className="places-jauge">
+        {/* ── Étape 3 : Sélection billets (visible seulement si créneau choisi) ── */}
+        {selectedDate && selectedTime && (
+          <div className="billets-step">
+            <div className="billets-step-header">
+              <span className="billets-step-num">3</span>
+              <h2>Sélectionnez vos billets</h2>
+            </div>
+            <div className="billets-section">
+              {placesRestantes !== null && disposChargees && (
+                <div className="places-jauge" style={{ marginBottom: "16px" }}>
                   <span>
                     {placesRestantes} place{placesRestantes > 1 ? "s" : ""} disponible{placesRestantes > 1 ? "s" : ""}
                   </span>
@@ -337,56 +321,63 @@ export default function ReservationBillets() {
                 </div>
               )}
 
-              {TYPES_BILLETS.map(t => (
-                <div key={t.type} className="billet-type-row">
-                  <div className="billet-type-info">
-                    <span className="billet-type-label">{t.label}</span>
-                    <span className="billet-type-prix">
-                      {t.prix === 0 ? "Gratuit" : `${t.prix.toFixed(2)} €`}
-                    </span>
+              <div className="finaliser-box">
+                {TYPES_BILLETS.map(t => (
+                  <div key={t.type} className="billet-type-row">
+                    <div className="billet-type-info">
+                      <span className="billet-type-label">{t.label}</span>
+                      <span className="billet-type-prix">
+                        {t.prix === 0 ? "Gratuit" : `${t.prix.toFixed(2)} €`}
+                      </span>
+                    </div>
+                    <div className="places-counter">
+                      <button
+                        onClick={() => handleSetQte(t.type, -1)}
+                        disabled={qteBillets[t.type] === 0}
+                      >−</button>
+                      <span>{qteBillets[t.type]}</span>
+                      <button
+                        onClick={() => handleSetQte(t.type, +1)}
+                        disabled={
+                          disposChargees && placesRestantes !== null && totalBillets >= placesRestantes
+                        }
+                      >+</button>
+                    </div>
                   </div>
-                  <div className="places-counter">
-                    <button
-                      onClick={() => handleSetQte(t.type, -1)}
-                      disabled={!selectedTime || qteBillets[t.type] === 0}
-                    >−</button>
-                    <span>{qteBillets[t.type]}</span>
-                    <button
-                      onClick={() => handleSetQte(t.type, +1)}
-                      disabled={
-                        !selectedTime ||
-                        (disposChargees && placesRestantes !== null && totalBillets >= placesRestantes)
-                      }
-                    >+</button>
-                  </div>
-                </div>
-              ))}
+                ))}
 
-              <div className="finaliser-recap">
-                <div className="recap-row">
-                  <span>Nombre de billets</span><span>{totalBillets}</span>
+                <div className="finaliser-recap">
+                  <div className="recap-row">
+                    <span>Date</span>
+                    <span>{String(selectedDate).padStart(2, "0")}/{String(month + 1).padStart(2, "0")}/{year} à {selectedTime}</span>
+                  </div>
+                  <div className="recap-row">
+                    <span>Nombre de billets</span>
+                    <span>{totalBillets}</span>
+                  </div>
+                  <div className="recap-row total">
+                    <span>Total</span>
+                    <span>{totalPrix === 0 ? "0,00 €" : `${totalPrix.toFixed(2)} €`}</span>
+                  </div>
                 </div>
-                <div className="recap-row total">
-                  <span>Total</span>
-                  <span>{totalPrix === 0 ? "0,00 €" : `${totalPrix.toFixed(2)} €`}</span>
-                </div>
+
+                {error && <p className="error">{error}</p>}
+
+                <button
+                  className="btn-panier"
+                  onClick={handleAjouterPanier}
+                  disabled={totalBillets === 0}
+                >
+                  <i className="bi bi-bag"></i> Ajouter au panier
+                </button>
               </div>
-
-              {error && <p className="error">{error}</p>}
-
-              <button
-                className="btn-panier"
-                onClick={handleAjouterPanier}
-                disabled={!selectedTime || totalBillets === 0}
-              >
-                Ajouter au panier
-              </button>
             </div>
           </div>
+        )}
 
-        </div>
       </main>
 
+      {/* ── Modal confirmation ajout panier ── */}
       {showModal && (
         <div className="modal-overlay">
           <div className="modal">
@@ -395,14 +386,17 @@ export default function ReservationBillets() {
                 <img src={logoNoirFond} alt="ALTER" />
               </div>
               <div className="modal-text">
-                <h3>Achat ajouté</h3>
+                <h3>Ajouté au panier</h3>
                 <p className="modal-expo">ALTER — {totalBillets} billet{totalBillets > 1 ? "s" : ""}</p>
+                <p className="modal-expo" style={{ fontSize: "0.8rem", color: "#555" }}>
+                  {String(selectedDate).padStart(2,"0")}/{String(month+1).padStart(2,"0")}/{year} à {selectedTime}
+                </p>
                 <div className="modal-actions">
                   <button className="btn-dark" onClick={() => setShowModal(false)}>
                     Continuer mes achats
                   </button>
                   <button className="btn-green" onClick={() => window.location.href = "/panier"}>
-                    Valider mon panier
+                    Voir mon panier
                   </button>
                 </div>
               </div>
