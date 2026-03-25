@@ -6,62 +6,125 @@ import { API_BASE_URL } from '../config/api';
 
 const API = API_BASE_URL;
 
-// Mapping des types de billets vers un label lisible
 const LABEL_BILLET = {
-  PLEIN_TARIF:          "Plein tarif",
-  MOINS_18:             "Tarif -18 ans",
+  PLEIN_TARIF:         "Plein tarif",
+  MOINS_18:            "Tarif -18 ans",
   DIX_HUIT_VINGTCINQ:  "18–25 ans",
-  HANDICAP:             "Tarif handicap",
+  HANDICAP:            "Tarif handicap",
 };
+
+function itemTotal(item) {
+  if (item.type === 'produit') return parseFloat(item.prix) * (item.quantite || 1);
+  return parseFloat(item.prix);
+}
+
+function itemQte(item) {
+  if (item.type === 'produit') return item.quantite || 1;
+  return item.places || 1;
+}
 
 export default function Paiement() {
   const [loading, setLoading] = useState(false);
   const [erreur,  setErreur]  = useState("");
 
   const panier = JSON.parse(localStorage.getItem("panier") || "[]");
-  const total  = panier.reduce((acc, item) => acc + item.prix * (item.places || 1), 0);
+  const total  = panier.reduce((acc, item) => acc + itemTotal(item), 0);
 
   const handleConfirmer = async () => {
-    const token = localStorage.getItem("token");
-    if (!token)              { window.location.href = "/login"; return; }
+    const token      = localStorage.getItem("token");
+    const guestEmail = localStorage.getItem("guest_email");
+
+    if (!token && !guestEmail) {
+      window.location.href = "/login";
+      return;
+    }
     if (panier.length === 0) { setErreur("Votre panier est vide."); return; }
 
     setLoading(true);
     setErreur("");
 
+    const headers = { "Content-Type": "application/json" };
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+
+    // Données collectées pour l'email groupé final
+    const reservationsCreees = [];
+    const commandesCreees    = [];
+
     try {
-      for (const item of panier) {
+      // ── 1. Billets ─────────────────────────────────────────────────────
+      const billetItems = panier.filter(item => item.type !== 'produit');
+      for (const item of billetItems) {
         const res = await fetch(`${API}/api/reservations`, {
           method: "POST",
-          headers: {
-            "Content-Type":  "application/json",
-            "Authorization": `Bearer ${token}`,
-          },
+          headers,
           body: JSON.stringify({
-            places:  item.places,
-            date:    item.date,
-            time:    item.time,
-            billets: item.billets ?? [],
+            places:      item.places,
+            date:        item.date,
+            time:        item.time,
+            billets:     item.billets ?? [],
+            guest_email: !token ? guestEmail : undefined,
+            send_email:  false,   // on groupera dans l'email final
           }),
         });
-
+        const data = await res.json();
         if (!res.ok) {
-          const data = await res.json();
           setErreur(data.error || "Erreur lors de la réservation.");
           setLoading(false);
           return;
         }
+        reservationsCreees.push(data);
       }
 
+      // ── 2. Produits ────────────────────────────────────────────────────
+      const produitItems = panier.filter(item => item.type === 'produit');
+      if (produitItems.length > 0) {
+        const res = await fetch(`${API}/api/commandes`, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            items: produitItems.map(item => ({
+              id:       item.id,
+              quantite: item.quantite || 1,
+            })),
+            guest_email: !token ? guestEmail : undefined,
+            send_email:  false,   // on groupera dans l'email final
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setErreur(data.error || "Erreur lors de la commande produits.");
+          setLoading(false);
+          return;
+        }
+        commandesCreees.push(data);
+      }
+
+      // ── 3. Email récapitulatif groupé ──────────────────────────────────
+      const emailDest = token
+        ? null           // le backend retrouvera l'email via le token
+        : guestEmail;
+
+      await fetch(`${API}/api/email/confirmation`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          guest_email:  emailDest,
+          reservations: reservationsCreees,
+          commandes:    commandesCreees,
+        }),
+      });
+      // On ne bloque pas sur l'erreur email — la commande est déjà créée
+
+      // ── 4. Nettoyage & redirection ─────────────────────────────────────
       localStorage.removeItem("panier");
+      localStorage.removeItem("guest_email");
       window.dispatchEvent(new Event("panierUpdated"));
       window.location.href = "/confirmation";
 
     } catch {
       setErreur("Impossible de contacter le serveur.");
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   return (
@@ -85,14 +148,21 @@ export default function Paiement() {
                     <div className="paiement-img"></div>
                     <div className="paiement-info">
                       <p className="paiement-nom">{item.nom}</p>
+
+                      {item.type !== 'produit' && item.date && (
+                        <p className="paiement-detail">
+                          <i className="bi bi-calendar3"></i> {item.date} à {item.time}
+                        </p>
+                      )}
+
                       <p className="paiement-detail">
-                        <i className="bi bi-calendar3"></i> {item.date} à {item.time}
-                      </p>
-                      <p className="paiement-detail">
-                        <i className="bi bi-people"></i> {item.places} place{item.places > 1 ? "s" : ""}
+                        <i className={item.type === 'produit' ? "bi bi-box" : "bi bi-people"}></i>
+                        {item.type === 'produit'
+                          ? ` ${itemQte(item)} article${itemQte(item) > 1 ? "s" : ""}`
+                          : ` ${itemQte(item)} place${itemQte(item) > 1 ? "s" : ""}`
+                        }
                       </p>
 
-                      {/* Détail des types de billets */}
                       {item.billets && item.billets.length > 0 && (
                         <ul className="paiement-billets">
                           {Object.entries(
@@ -109,9 +179,7 @@ export default function Paiement() {
                       )}
                     </div>
                   </div>
-                  <span className="paiement-prix">
-                    {(item.prix * (item.places || 1)).toFixed(2)} €
-                  </span>
+                  <span className="paiement-prix">{itemTotal(item).toFixed(2)} €</span>
                 </div>
               ))
             )}
@@ -135,7 +203,7 @@ export default function Paiement() {
             >
               {loading
                 ? "Traitement en cours…"
-                : `Confirmer la réservation — ${total.toFixed(2)} €`}
+                : `Confirmer ma commande — ${total.toFixed(2)} €`}
             </button>
           </div>
 

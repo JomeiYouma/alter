@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import './css/Auth.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -10,6 +10,14 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    const role = localStorage.getItem("role") || "user";
+    window.location.href = role === "admin" ? "/admin" : "/profil";
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,7 +40,7 @@ export default function Login() {
       if (data.role === "admin") {
         window.location.href = "/admin";
       } else {
-        window.history.back();
+        window.location.href = "/profil";
       }
     } catch {
       setError("Impossible de contacter le serveur");

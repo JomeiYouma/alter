@@ -192,3 +192,33 @@
     color: #960502;
     font-size: 1rem;
 }
+
+/* ========== BLOC INVITE ========== */
+.confirmation-guest {
+  text-align: center;
+  padding: 32px 24px;
+  border: 1px dashed #e0e0e0;
+  border-radius: 4px;
+  margin: 24px 0;
+}
+.confirmation-guest > i {
+  font-size: 2.5rem;
+  color: #ccc;
+  display: block;
+  margin-bottom: 16px;
+}
+.confirmation-guest p {
+  color: #333;
+  font-size: 0.9rem;
+  margin: 0 0 8px;
+}
+.confirmation-guest-sub {
+  color: #888 !important;
+  font-size: 0.82rem !important;
+}
+.confirmation-guest-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+ 

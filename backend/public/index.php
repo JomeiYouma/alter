@@ -1,12 +1,30 @@
 <?php
 
+// ── Chargement .env (fait tôt pour FRONT_URL / JWT_SECRET / SMTP) ───────────
+$dotenvFile = __DIR__ . '/../.env';
+if (file_exists($dotenvFile)) {
+    $lines = file($dotenvFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) continue;
+        if (strpos($line, '=') === false) continue;
+        [$name, $value] = explode('=', $line, 2);
+        $_ENV[trim($name)] = trim($value, '"\'');
+    }
+}
+
 // ── CORS ──────────────────────────────────────────────────────────────────────
-// En dev on accepte localhost:5173, en prod remplace par ton domaine réel
+// En dev on accepte les ports front usuels + FRONT_URL depuis .env
 $allowedOrigins = [
     'http://localhost:5173',
+    'http://localhost:5174',
     'http://localhost:3000',
     // 'https://ton-domaine.fr', // ← décommenter en prod
 ];
+
+$frontUrl = trim($_ENV['FRONT_URL'] ?? '');
+if ($frontUrl !== '') {
+    $allowedOrigins[] = rtrim($frontUrl, '/');
+}
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if (in_array($origin, $allowedOrigins)) {
@@ -25,18 +43,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 header("Content-Type: application/json; charset=UTF-8");
 
 require_once __DIR__ . '/../vendor/autoload.php';
-
-// ── Chargement .env ───────────────────────────────────────────────────────────
-$dotenvFile = __DIR__ . '/../.env';
-if (file_exists($dotenvFile)) {
-    $lines = file($dotenvFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    foreach ($lines as $line) {
-        if (strpos(trim($line), '#') === 0) continue;
-        if (strpos($line, '=') === false) continue;
-        [$name, $value] = explode('=', $line, 2);
-        $_ENV[trim($name)] = trim($value, '"\'');
-    }
-}
 
 // ── Vérification JWT_SECRET obligatoire ───────────────────────────────────────
 if (empty($_ENV['JWT_SECRET'])) {
@@ -66,6 +72,11 @@ $router->post('/api/profil/update',     'App\Controllers\AuthController',      '
 $router->post('/api/reservations',      'App\Controllers\ReservationController','create');
 $router->get('/api/reservations',       'App\Controllers\ReservationController','index');
 $router->post('/api/reservations/cancel','App\Controllers\ReservationController','cancel');
+
+// Routes commandes produits (token ou guest_email)
+$router->post('/api/commandes', 'App\Controllers\CommandeController', 'create');
+$router->get('/api/commandes',  'App\Controllers\CommandeController', 'index');
+$router->post('/api/email/confirmation', 'App\Controllers\EmailController', 'sendConfirmation');
 
 // Routes admin (JWT + rôle admin — vérifié dans chaque controller)
 $router->get('/api/users',         'App\Controllers\UserController', 'index');

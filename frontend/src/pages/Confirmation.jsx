@@ -13,37 +13,54 @@ const LABEL_BILLET = {
   HANDICAP:            "Tarif handicap",
 };
 
-// Formatte une date "YYYY-MM-DD" en "DD/MM/YYYY"
 function formatDate(str) {
   if (!str) return str;
   const [y, m, d] = str.split("-");
   return `${d}/${m}/${y}`;
 }
 
+function groupBillets(billets) {
+  if (!billets || billets.length === 0) return null;
+  return billets.reduce((acc, b) => {
+    acc[b.type_billet] = (acc[b.type_billet] || 0) + 1;
+    return acc;
+  }, {});
+}
+
 export default function Confirmation() {
   const [reservations, setReservations] = useState([]);
+  const [commandes,    setCommandes]    = useState([]);
   const [loading,      setLoading]      = useState(true);
-  const token = localStorage.getItem("token");
+
+  const token   = localStorage.getItem("token");
+  const isGuest = !token;
 
   useEffect(() => {
-    fetchReservations();
+    if (isGuest) { setLoading(false); return; }
+    fetchAll();
   }, []);
 
-  const fetchReservations = async () => {
+  const fetchAll = async () => {
     try {
-      const res  = await fetch(`${API}/api/reservations`, {
-        headers: { "Authorization": `Bearer ${token}` },
-      });
-      const data = await res.json();
-      if (res.ok) {
-        // Seulement les réservations actives, triées du plus récent au plus ancien
-        const actives = data.reservations
+      const [resaRes, cmdRes] = await Promise.all([
+        fetch(`${API}/api/reservations`, { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(`${API}/api/commandes`,    { headers: { Authorization: `Bearer ${token}` } }),
+      ]);
+
+      if (resaRes.ok) {
+        const data = await resaRes.json();
+        const actives = (data.reservations || [])
           .filter(r => !r.annulation)
           .sort((a, b) => b.id - a.id);
         setReservations(actives);
       }
+
+      if (cmdRes.ok) {
+        const data = await cmdRes.json();
+        setCommandes((data.commandes || []).sort((a, b) => b.id - a.id));
+      }
     } catch {
-      console.error("Erreur chargement réservations");
+      console.error("Erreur chargement confirmation");
     }
     setLoading(false);
   };
@@ -53,26 +70,16 @@ export default function Confirmation() {
     try {
       const res = await fetch(`${API}/api/reservations/cancel`, {
         method: "POST",
-        headers: {
-          "Content-Type":  "application/json",
-          "Authorization": `Bearer ${token}`,
-        },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ id }),
       });
-      if (res.ok) fetchReservations();
+      if (res.ok) fetchAll();
     } catch {
       alert("Erreur lors de l'annulation.");
     }
   };
 
-  // Regroupe les billets d'une réservation par type → { "PLEIN_TARIF": 2, ... }
-  const groupBillets = (billets) => {
-    if (!billets || billets.length === 0) return null;
-    return billets.reduce((acc, b) => {
-      acc[b.type_billet] = (acc[b.type_billet] || 0) + 1;
-      return acc;
-    }, {});
-  };
+  const hasContent = reservations.length > 0 || commandes.length > 0;
 
   return (
     <>
@@ -85,112 +92,175 @@ export default function Confirmation() {
             <div className="confirmation-success-icon">
               <i className="bi bi-check-lg"></i>
             </div>
-            <h2>Réservation confirmée !</h2>
+            <h2>Commande confirmée !</h2>
             <p className="confirmation-mail-info">
               <i className="bi bi-envelope"></i>{" "}
-              Un email de confirmation avec le détail de votre commande vous a été envoyé.
+              Un email de confirmation a été envoyé à votre adresse.
             </p>
           </div>
 
-          {loading ? (
+          {/* ── Cas invité ── */}
+          {isGuest ? (
+            <div className="confirmation-guest">
+              <i className="bi bi-person-circle"></i>
+              <p>
+                Vous avez commandé en tant qu'invité. Votre confirmation vous a été envoyée par email.
+              </p>
+              <p className="confirmation-guest-sub">
+                Créez un compte pour retrouver vos réservations à tout moment.
+              </p>
+              <div className="confirmation-guest-actions">
+                <button className="btn-dark" onClick={() => window.location.href = '/register'}>
+                  Créer un compte
+                </button>
+              </div>
+            </div>
+          ) : loading ? (
             <p className="empty">Chargement…</p>
-          ) : reservations.length === 0 ? (
-            <p className="empty">Aucune réservation trouvée.</p>
+          ) : !hasContent ? (
+            <p className="empty">Aucune commande trouvée.</p>
           ) : (
-            reservations.map((r) => {
-              const billets = r.billets ? groupBillets(r.billets) : null;
+            <>
+              {/* ── Billets ── */}
+              {reservations.length > 0 && (
+                <section className="confirmation-section">
+                  <h3 className="confirmation-section-title">
+                    <i className="bi bi-ticket-perforated"></i> Billets d'exposition
+                  </h3>
+                  {reservations.map((r) => {
+                    const billets = r.billets ? groupBillets(r.billets) : null;
+                    return (
+                      <div key={r.id} className="confirmation-row">
+                        <div className="confirmation-produit">
+                          <div className="confirmation-img"></div>
+                          <div className="confirmation-details">
+                            <p className="confirmation-nom">ALTER — Exposition Akira</p>
 
-              return (
-                <div key={r.id} className="confirmation-row">
+                            {billets ? (
+                              <ul className="confirmation-billets-list">
+                                {Object.entries(billets).map(([type, qte]) => (
+                                  <li key={type}>
+                                    {qte}× {LABEL_BILLET[type] ?? type.replace(/_/g, " ").toLowerCase()}
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : (
+                              <p className="confirmation-tarif">{r.places} place{r.places > 1 ? "s" : ""}</p>
+                            )}
 
-                  {/* ── Détail billet ── */}
-                  <div className="confirmation-produit">
-                    <div className="confirmation-img"></div>
-                    <div className="confirmation-details">
-                      <p className="confirmation-nom">ALTER — Exposition Akira</p>
+                            <p className="confirmation-prix">
+                              {r.total_prix != null ? `${parseFloat(r.total_prix).toFixed(2)} €` : "0,00 €"}
+                            </p>
+                            <p className="confirmation-date">
+                              <i className="bi bi-calendar3"></i> {formatDate(r.reservation_date)}
+                            </p>
+                            <p className="confirmation-time">
+                              <i className="bi bi-clock"></i> {r.reservation_time}
+                            </p>
+                            <p className="confirmation-places">
+                              <i className="bi bi-people"></i> {r.places} place{r.places > 1 ? "s" : ""}
+                            </p>
 
-                      {/* Types de billets réels */}
-                      {billets ? (
-                        <ul className="confirmation-billets-list">
-                          {Object.entries(billets).map(([type, qte]) => (
-                            <li key={type}>
-                              {qte}× {LABEL_BILLET[type] ?? type.replace(/_/g, " ").toLowerCase()}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="confirmation-tarif">
-                          {r.places} place{r.places > 1 ? "s" : ""}
-                        </p>
-                      )}
+                            <div className="confirmation-btns">
+                              <button className="btn-annuler" onClick={() => handleAnnuler(r.id)}>
+                                <i className="bi bi-x-circle"></i> Annuler ce billet
+                              </button>
+                            </div>
+                          </div>
+                        </div>
 
-                      <p className="confirmation-prix">
-                        {r.total_prix != null
-                          ? `${parseFloat(r.total_prix).toFixed(2)} €`
-                          : "0,00 €"}
-                      </p>
-                      <p className="confirmation-date">
-                        <i className="bi bi-calendar3"></i> {formatDate(r.reservation_date)}
-                      </p>
-                      <p className="confirmation-time">
-                        <i className="bi bi-clock"></i> {r.reservation_time}
-                      </p>
-                      <p className="confirmation-places">
-                        <i className="bi bi-people"></i> {r.places} place{r.places > 1 ? "s" : ""}
-                      </p>
+                        <div className="confirmation-infos">
+                          <h4>DÉTAIL</h4>
+                          <div className="infos-row">
+                            <span>Référence :</span>
+                            <span className="infos-ref">#{String(r.id).padStart(6, "0")}</span>
+                          </div>
+                          <div className="infos-row">
+                            <span>Date :</span>
+                            <span>{formatDate(r.reservation_date)}</span>
+                          </div>
+                          <div className="infos-row">
+                            <span>Créneau :</span>
+                            <span>{r.reservation_time}</span>
+                          </div>
+                          <div className="infos-row">
+                            <span>Places :</span>
+                            <span>{r.places}</span>
+                          </div>
+                          <div className="infos-row infos-row-total">
+                            <span>Montant :</span>
+                            <span>
+                              {r.total_prix != null ? `${parseFloat(r.total_prix).toFixed(2)} €` : "0,00 €"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </section>
+              )}
 
-                      <div className="confirmation-btns">
-                        <button className="btn-telecharger">
-                          <i className="bi bi-download"></i> Télécharger le billet
-                        </button>
-                        <button className="btn-annuler" onClick={() => handleAnnuler(r.id)}>
-                          <i className="bi bi-x-circle"></i> Annuler ce billet
-                        </button>
+              {/* ── Commandes boutique ── */}
+              {commandes.length > 0 && (
+                <section className="confirmation-section">
+                  <h3 className="confirmation-section-title">
+                    <i className="bi bi-bag"></i> Commandes boutique
+                  </h3>
+                  {commandes.map((c) => (
+                    <div key={c.id} className="confirmation-row">
+                      <div className="confirmation-produit">
+                        <div className="confirmation-img"></div>
+                        <div className="confirmation-details">
+                          <p className="confirmation-nom">Boutique ALTER</p>
+                          {c.items && c.items.length > 0 && (
+                            <ul className="confirmation-billets-list">
+                              {c.items.map((item) => (
+                                <li key={item.id}>
+                                  {item.quantite}× {item.nom}
+                                  <span style={{ color: '#888', marginLeft: '6px' }}>
+                                    ({parseFloat(item.prix_unitaire).toFixed(2)} €/u)
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                          <p className="confirmation-prix">
+                            {parseFloat(c.total_prix).toFixed(2)} €
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="confirmation-infos">
+                        <h4>DÉTAIL</h4>
+                        <div className="infos-row">
+                          <span>Référence :</span>
+                          <span className="infos-ref">#{String(c.id).padStart(6, "0")}</span>
+                        </div>
+                        <div className="infos-row">
+                          <span>Statut :</span>
+                          <span>{c.statut}</span>
+                        </div>
+                        <div className="infos-row infos-row-total">
+                          <span>Montant :</span>
+                          <span>{parseFloat(c.total_prix).toFixed(2)} €</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-
-                  {/* ── Informations commande ── */}
-                  <div className="confirmation-infos">
-                    <h4>DÉTAIL DE LA COMMANDE</h4>
-                    <div className="infos-row">
-                      <span>Référence :</span>
-                      <span className="infos-ref">#{String(r.id).padStart(6, "0")}</span>
-                    </div>
-                    <div className="infos-row">
-                      <span>Date de réservation :</span>
-                      <span>{formatDate(r.reservation_date)}</span>
-                    </div>
-                    <div className="infos-row">
-                      <span>Créneau :</span>
-                      <span>{r.reservation_time}</span>
-                    </div>
-                    <div className="infos-row">
-                      <span>Places :</span>
-                      <span>{r.places}</span>
-                    </div>
-                    <div className="infos-row infos-row-total">
-                      <span>Montant :</span>
-                      <span>
-                        {r.total_prix != null
-                          ? `${parseFloat(r.total_prix).toFixed(2)} €`
-                          : "0,00 €"}
-                      </span>
-                    </div>
-                  </div>
-
-                </div>
-              );
-            })
+                  ))}
+                </section>
+              )}
+            </>
           )}
 
           <div className="confirmation-footer-actions">
             <button className="btn-dark" onClick={() => window.location.href = "/"}>
               Retour à l'accueil
             </button>
-            <button className="btn-dark" onClick={() => window.location.href = "/reservation/billets"}>
-              <i className="bi bi-plus"></i> Nouvelle réservation
-            </button>
+            {!isGuest && (
+              <button className="btn-dark" onClick={() => window.location.href = "/reservation/billets"}>
+                <i className="bi bi-plus"></i> Nouvelle réservation
+              </button>
+            )}
           </div>
 
         </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import './css/Auth.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -14,6 +14,14 @@ export default function Register() {
   const [prenom, setPrenom] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) return;
+
+    const role = localStorage.getItem("role") || "user";
+    window.location.href = role === "admin" ? "/admin" : "/profil";
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
