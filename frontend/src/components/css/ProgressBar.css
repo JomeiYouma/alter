@@ -12,7 +12,7 @@
   display:     flex;
   align-items: center;
   gap:         12px;
-  padding:     7px 20px;
+  padding:     17px 20px;
 
   background:      rgba(8, 8, 8, 0.72);
   border-bottom:   1px solid rgba(200, 30, 30, 0.2);
@@ -39,6 +39,29 @@
   bottom: -10px;
   left: 0;
   right: 0;
+}
+
+.pb__step-title {
+  position:       absolute;
+  bottom:         8px;
+  left:           2px;
+  width:          100%;
+  font-family:    var(--font-primary, sans-serif);
+  font-size:      0.55rem;
+  letter-spacing: 0.08em;
+  color:          rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  white-space:    normal;
+  word-wrap:      break-word;
+  overflow:       visible;
+  line-height:    1.2;
+  pointer-events: none;
+  transition:     color 0.2s ease;
+}
+
+.pb__step-wrap:hover .pb__step-title,
+.pb__step-title.active {
+  color: rgba(255, 255, 255, 0.95);
 }
 
 /* Base commune */
@@ -79,4 +102,13 @@
   color:                rgba(255, 255, 255, 0.3);
   white-space:          nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .pb {
+    padding: 7px 20px;
+  }
+  .pb__step-title {
+    display: none;
+  }
 }

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { cartels } from '../data/cartels';
 import './css/ProgressBar.css';
 
 /**
@@ -45,6 +46,7 @@ export default function ProgressBar({ target, total, visible, riding, rideDurati
           if (i < target) {
             return (
               <div key={i} className="pb__step-wrap" onClick={() => onStepClick?.(i)}>
+                <span className="pb__step-title">{cartels[i]?.title}</span>
                 <div className="pb__step pb__step--done" />
               </div>
             );
@@ -52,6 +54,7 @@ export default function ProgressBar({ target, total, visible, riding, rideDurati
           if (i === target) {
             return (
               <div key={i} className="pb__step-wrap" onClick={() => onStepClick?.(i)}>
+                <span className="pb__step-title active">{cartels[i]?.title}</span>
                 <div className="pb__step pb__step--active">
                   <div className="pb__step-fill" style={{ width: `${fillPct}%` }} />
                 </div>
@@ -60,6 +63,7 @@ export default function ProgressBar({ target, total, visible, riding, rideDurati
           }
           return (
             <div key={i} className="pb__step-wrap" onClick={() => onStepClick?.(i)}>
+              <span className="pb__step-title">{cartels[i]?.title}</span>
               <div className="pb__step pb__step--empty" />
             </div>
           );

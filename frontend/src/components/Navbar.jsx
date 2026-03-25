@@ -99,7 +99,7 @@ export default function Navbar() {
       {/* ── Actions desktop ── */}
       <div className="nav-actions">
         <Link to="/reservation/billets" className="btn-reserve">
-          BILLETERIE
+          RÉSERVER
         </Link>
         <Link to="/profil" className="nav-icon">
           <i className="bi bi-person-circle"></i>
@@ -152,7 +152,7 @@ export default function Navbar() {
           className="btn-reserve"
           onClick={() => setMenuOpen(false)}
         >
-          RÉSERVER BILLETS
+          RÉSERVER
         </Link>
         <div className="nav-mobile-icons">
           <Link

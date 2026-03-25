@@ -20,7 +20,7 @@ export default function NavButton({ direction, onClick, visible, isLast }) {
       aria-label={isNext ? 'Cartel suivant' : 'Cartel précédent'}
     >
       {isNext
-        ? (isLast ? '→ Réserver' : '→')
+        ? (isLast ? '→ Accueil' : '→')
         : '←'
       }
     </button>

@@ -17,7 +17,6 @@ export default function Informations() {
           Explorez l'univers cyberpunk à travers des expositions d'art contemporain.
         </p>
         <a href="/reservation" className="info-hero-btn">DÉCOUVRIR</a>
-            <div className="info-hero-chevron" style={{ color: 'var(--color-red)' }}>&#8964;</div>
       </section>
 
       {/* ── Contenu principal ── */}
@@ -103,32 +102,6 @@ export default function Informations() {
           </div>
         </div>
 
-        {/* Accès */}
-        <div className="info-card">
-          <h3 className="info-card-title">
-            <i className="bi bi-geo-alt-fill red"></i> ACCÈS À L'EXPOSITION
-          </h3>
-          <div className="info-acces">
-            <div className="info-acces-adresse">
-              <p className="info-acces-nom">AKIRA EXPO Gallery</p>
-              <p className="info-acces-rue">42 Rue des Arts, Paris 75000 Paris</p>
-            </div>
-            <div className="info-transports">
-              <p className="info-transport-label">TRANSPORTS</p>
-              <div className="info-transport-grid">
-                <div className="info-transport-item">
-                  <span className="transport-badge rer">RER A</span>
-                  <span>Arrêt "Néo-Tokyo Station"</span>
-                </div>
-                <div className="info-transport-item">
-                  <span className="transport-badge bus">BUS</span>
-                  <span>Lignes 111 · 222 · 555, arrêt "Akira Gallery"</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Tarifs */}
         <div className="info-card">
           <h3 className="info-card-title">
@@ -156,6 +129,34 @@ export default function Informations() {
             * Le tarif réduit est accordé sur présentation d'un justificatif en cours de validité.
           </p>
         </div>
+
+        {/* Accès */}
+        <div className="info-card">
+          <h3 className="info-card-title">
+            <i className="bi bi-geo-alt-fill red"></i> ACCÈS À L'EXPOSITION
+          </h3>
+          <div className="info-acces">
+            <div className="info-acces-adresse">
+              <p className="info-acces-nom">AKIRA EXPO Gallery</p>
+              <p className="info-acces-rue">42 Rue des Arts, Paris 75000 Paris</p>
+            </div>
+            <div className="info-transports">
+              <p className="info-transport-label">TRANSPORTS</p>
+              <div className="info-transport-grid">
+                <div className="info-transport-item">
+                  <span className="transport-badge rer">RER A</span>
+                  <span>Arrêt "Néo-Tokyo Station"</span>
+                </div>
+                <div className="info-transport-item">
+                  <span className="transport-badge bus">BUS</span>
+                  <span>Lignes 111 · 222 · 555, arrêt "Akira Gallery"</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
 
         {/* CTA */}
         <div className="info-cta">

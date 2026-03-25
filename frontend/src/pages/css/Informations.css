@@ -1,8 +1,7 @@
-/* ========== HERO ========== */
 .info-hero {
   background: var(--bg-dark);
   text-align: center;
-  padding: 80px 10% 60px;
+  padding: 48px 10% 48px;
   position: relative;
   overflow: hidden;
 }
@@ -76,12 +75,6 @@
 
 .info-hero-btn:hover {
   background: var(--color-red-dark);
-}
-
-.info-hero-chevron {
-  margin-top: 40px;
-  font-size: 2rem;
-  color: var(--color-red);
 }
 
 /* ========== MAIN ========== */

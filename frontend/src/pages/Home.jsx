@@ -236,17 +236,15 @@ export default function Home() {
         visible={cartelVisible}
         index={cartelIndex}
         total={cartels.length}
+        onPrev={goPrev}
+        onNext={goNext}
+        isLast={isLastCartel}
       />
-
-      {isCartel && (
-        <NavButton direction="prev" visible={true} isLast={false} onClick={goPrev} />
-      )}
-      {isCartel && (
-        <NavButton direction="next" visible={true} isLast={isLastCartel} onClick={goNext} />
-      )}
 
       {isIdle && (
         <div className="home__hero">
+
+          {/* Logo seul dans son wrapper */}
           <div className="home__logo-wrap">
             <img
               src={logoAlter}
@@ -254,15 +252,28 @@ export default function Home() {
               className="home__title-img"
               draggable={false}
             />
+          </div>
+
+          {/* Tagline + infos expo en flux normal sous le logo */}
+          <div className="home__text-block">
             <p className="home__tagline">
               Comment décrire une société en observant sa technologie ?
             </p>
+            <p className="home__expo-info">
+              <span className="home__expo-name">Exposition Akira</span>
+              <span className="home__expo-sep">·</span>
+              À partir du 25 mars
+              <span className="home__expo-sep">·</span>
+              Tous les jours · 9h–19h
+            </p>
           </div>
+
           <div className="home__cta-buttons">
             <Link to="/reservation/billets" className="btn-reserve">
-              BILLETTERIE
+              RÉSERVER MA VISITE
             </Link>
           </div>
+
         </div>
       )}
 

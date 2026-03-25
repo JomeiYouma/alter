@@ -3,12 +3,36 @@
    Centré légèrement à droite, grand, attire l'attention
    ============================================================ */
 
-.co {
+.co-wrapper {
   position:  absolute;
   top:       50%;
   left:      60%;
-  transform: translate(-25%, -46%);  /* centré, légèrement au-dessus du centre */
-  width:     min(680px, 88vw);       /* occupe bien l'espace disponible */
+  transform: translate(-25%, -46%);
+  width:     min(680px, 88vw);
+  z-index:   20;
+  display:   flex;
+  flex-direction: column;
+  gap:       12px;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.co-wrapper--hidden {
+  opacity: 0; visibility: hidden;
+}
+.co-wrapper--visible {
+  opacity: 1; visibility: visible;
+}
+
+.co-nav {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.co {
+  position:  relative;
+  width:     100%;
 
   display:        flex;
   flex-direction: column;
@@ -67,14 +91,14 @@
   opacity:        0;
   visibility:     hidden;
   pointer-events: none;
-  transform:      translate(-50%, -46%);
-  transition:     opacity 0.25s ease, visibility 0.25s ease;
+  transform:      translateY(10px);
+  transition:     opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
 }
 
 .co--booting {
   visibility: visible;
   opacity:    1;
-  transform:  translate(-50%, -46%);
+  transform:  translateY(0);
 }
 .co--booting .co__header,
 .co--booting .co__image-wrap,
@@ -93,7 +117,7 @@
 .co--visible {
   visibility:     visible;
   opacity:        1;
-  transform:      translate(-50%, -46%);
+  transform:      translateY(0);
   pointer-events: auto;
 }
 .co--visible .co__scanline { opacity: 0; }
@@ -248,10 +272,18 @@
 
 /* ── Mobile ── */
 @media (max-width: 640px) {
-  .co {
+  .co-wrapper {
     top: auto; left: 0; right: 0; bottom: 0;
     width: 100vw;
     transform: none;
+    flex-direction: column-reverse; /* Arrows above cartel */
+    gap: 12px;
+  }
+  .co-nav {
+    padding: 0 16px;
+    margin-bottom: 24px;
+  }
+  .co {
     clip-path: none;
     border-left: none; border-right: none; border-bottom: none;
     border-top: 2px solid #c81e1e;

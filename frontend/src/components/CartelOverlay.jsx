@@ -4,11 +4,12 @@
 
 import React, { useEffect, useRef } from 'react';
 import './css/CartelOverlay.css';
+import NavButton from './NavButton';
 
 /**
  * @param {{ cartel: object, visible: boolean, index: number, total: number }} props
  */
-export default function CartelOverlay({ cartel, visible, index, total }) {
+export default function CartelOverlay({ cartel, visible, index, total, onPrev, onNext, isLast }) {
   const ref = useRef(null);
   const timerRef = useRef(null);
 
@@ -39,9 +40,10 @@ export default function CartelOverlay({ cartel, visible, index, total }) {
   if (!cartel) return null;
 
   return (
-    <div ref={ref} className="co co--hidden" aria-live="polite">
+    <div className={`co-wrapper ${visible ? 'co-wrapper--visible' : 'co-wrapper--hidden'}`}>
+      <div ref={ref} className="co co--hidden" aria-live="polite">
 
-      {/* Scan line — animée pendant le boot */}
+        {/* Scan line — animée pendant le boot */}
       <div className="co__scanline" aria-hidden="true" />
 
       {/* Header HUD */}
@@ -75,6 +77,13 @@ export default function CartelOverlay({ cartel, visible, index, total }) {
       <div className="co__footer">
         <div className="co__footer-line" />
         <div className="co__footer-dot" />
+      </div>
+
+      </div>
+
+      <div className="co-nav">
+        <NavButton direction="prev" visible={true} isLast={false} onClick={onPrev} />
+        <NavButton direction="next" visible={true} isLast={isLast} onClick={onNext} />
       </div>
 
     </div>
