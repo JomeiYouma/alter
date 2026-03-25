@@ -82,7 +82,7 @@
   border-radius: 0 var(--border-radius) var(--border-radius) 0;
   margin-bottom: var(--spacing-3xl);
   font-size: 0.85rem;
-  color: #aaaaaa;
+  color: var(--text-secondary);
   max-width: 860px;
   margin-left: auto;
   margin-right: auto;
@@ -90,30 +90,21 @@
 
 .tarifs-intro-label {
   font-weight: var(--font-weight-bold);
-  color: #ffffff;
+  color: var(--text-light);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-size: 0.75rem;
   flex-shrink: 0;
 }
 
-.tarifs-intro-item {
-  color: #cccccc;
-}
-
-.tarifs-intro-item strong {
-  color: #ffffff;
-  font-weight: var(--font-weight-bold);
-}
-
-.tarifs-sep {
-  color: #555555;
-}
+.tarifs-intro-item { color: var(--text-primary); }
+.tarifs-intro-item strong { color: var(--text-light); font-weight: var(--font-weight-bold); }
+.tarifs-sep { color: var(--text-muted); }
 
 .tarifs-note {
   width: 100%;
   font-size: 0.75rem;
-  color: #666666;
+  color: var(--text-muted);
   font-style: italic;
   margin-top: 2px;
 }
@@ -137,7 +128,7 @@
   width: 32px;
   height: 32px;
   background: var(--color-red);
-  color: #ffffff;
+  color: var(--color-white);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -152,12 +143,12 @@
   font-family: var(--font-secondary);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-  color: #ffffff;
+  color: var(--text-light);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-/* ========== SECTIONS (cards blanches) ========== */
+/* ========== SECTION (encadré principal) ========== */
 .billets-section {
   background: var(--bg-card);
   border: 1px solid var(--border-dark);
@@ -183,6 +174,67 @@
   margin-bottom: var(--spacing-md);
 }
 
+/* ========== SOUS-ÉTAPES (A / B dans le même encadré) ========== */
+.billets-substep {
+  position: relative;
+}
+
+.billets-substep-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--spacing-sm);
+}
+
+.billets-substep-num {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--color-red);
+  color: var(--color-red);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  flex-shrink: 0;
+  font-family: var(--font-secondary);
+}
+
+.billets-substep-lock-hint {
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-normal);
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--font-primary);
+  margin-left: 4px;
+}
+
+/* Séparateur entre sous-étapes */
+.billets-substep-divider {
+  border: none;
+  border-top: 1px solid var(--border-dark);
+  margin: var(--spacing-xl) 0;
+}
+
+/* Sous-étape verrouillée */
+.billets-substep--locked {
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Calendrier désactivé */
+.calendar--disabled .calendar-day { cursor: not-allowed !important; }
+.calendar--disabled .calendar-header button { cursor: not-allowed; opacity: 0.4; }
+
 /* ========== CALENDRIER ========== */
 .calendar-header {
   display: flex;
@@ -199,9 +251,11 @@
   color: var(--text-primary);
   line-height: 1;
   padding: 2px 6px;
+  transition: color var(--transition-fast);
 }
 
-.calendar-header button:hover { color: var(--color-red); }
+.calendar-header button:hover:not(:disabled) { color: var(--color-red); }
+.calendar-header button:disabled { opacity: 0.35; cursor: not-allowed; }
 
 .calendar-header span {
   font-family: var(--font-secondary);
@@ -219,7 +273,7 @@
 
 .calendar-day-label {
   font-size: 0.7rem;
-  color: #aaaaaa;
+  color: var(--text-secondary);
   font-weight: var(--font-weight-bold);
   padding: 4px 2px;
 }
@@ -229,19 +283,19 @@
   padding: 6px 2px;
   cursor: pointer;
   border-radius: 50%;
-  transition: background 0.15s;
+  transition: background var(--transition-fast);
   color: var(--text-primary);
   font-weight: 500;
 }
 
-.calendar-day.past { color: var(--text-muted); cursor: not-allowed; }
+.calendar-day.past      { color: var(--text-muted); cursor: not-allowed; }
 .calendar-day:hover:not(.past) { background: var(--color-red); color: var(--text-light); }
-.calendar-day.selected { background: var(--text-light); color: var(--color-black); }
+.calendar-day.selected  { background: var(--text-light); color: var(--color-black); }
 
 /* ========== HORAIRES ========== */
 .horaires-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: var(--spacing-sm);
 }
 
@@ -249,7 +303,7 @@
   border: 1px solid var(--border-dark);
   padding: 10px var(--spacing-sm);
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -259,12 +313,12 @@
 
 .horaire-slot:hover:not(.disabled):not(.complet) {
   border-color: var(--color-red);
-  background: rgba(150,5,2,0.1);
+  background: rgba(150, 5, 2, 0.1);
 }
 
-.horaire-slot.selected { border-color: var(--color-red); background: rgba(150,5,2,0.12); }
-.horaire-slot.disabled { opacity: 0.4; cursor: not-allowed; }
-.horaire-slot.complet  { opacity: 0.5; cursor: not-allowed; }
+.horaire-slot.selected      { border-color: var(--color-red); background: rgba(150, 5, 2, 0.12); }
+.horaire-slot.disabled      { opacity: 0.4; cursor: not-allowed; }
+.horaire-slot.complet       { opacity: 0.5; cursor: not-allowed; }
 .horaire-slot.quasi-complet .horaire-places { background: #ff6b35; }
 
 .horaire-time {
@@ -277,7 +331,7 @@
 .horaire-places {
   font-size: 0.7rem;
   background: var(--color-red);
-  color: #ffffff;
+  color: var(--color-white);
   padding: 2px 8px;
   display: inline-block;
   width: fit-content;
@@ -286,7 +340,7 @@
 }
 
 .horaire-slot.disabled .horaire-places,
-.horaire-slot.complet .horaire-places { background: #cccccc; }
+.horaire-slot.complet  .horaire-places { background: var(--color-gray); }
 
 .horaire-urgence {
   font-size: 0.65rem;
@@ -321,7 +375,7 @@
   height: 100%;
   background: var(--color-red);
   border-radius: 2px;
-  transition: width 0.3s;
+  transition: width var(--transition-normal);
 }
 
 /* Ligne billet type */
@@ -330,7 +384,7 @@
   justify-content: space-between;
   align-items: center;
   padding-bottom: 10px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--border-dark);
 }
 
 .billet-type-info {
@@ -368,10 +422,10 @@
   justify-content: center;
   color: var(--text-light);
   border-radius: 2px;
-  transition: border-color 0.15s;
+  transition: border-color var(--transition-fast);
 }
 
-.places-counter button:hover:not(:disabled) { border-color: #333333; }
+.places-counter button:hover:not(:disabled) { border-color: var(--text-muted); }
 .places-counter button:disabled { opacity: 0.35; cursor: not-allowed; }
 
 .places-counter span {
@@ -414,7 +468,7 @@
   width: 100%;
   padding: 12px;
   background: var(--color-red);
-  color: #ffffff;
+  color: var(--color-white);
   border: none;
   font-family: var(--font-secondary);
   font-size: var(--font-size-sm);
@@ -422,7 +476,7 @@
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: var(--letter-spacing-sm);
-  transition: background 0.15s;
+  transition: background var(--transition-fast);
   border-radius: 2px;
   display: flex;
   align-items: center;
@@ -431,7 +485,7 @@
 }
 
 .btn-panier:hover:not(:disabled) { background: var(--color-red-dark); }
-.btn-panier:disabled { background: #cccccc; cursor: not-allowed; }
+.btn-panier:disabled { background: var(--color-gray); cursor: not-allowed; }
 
 /* ========== MODAL ========== */
 .modal-overlay {
@@ -468,11 +522,7 @@
   overflow: hidden;
 }
 
-.modal-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+.modal-img img { width: 100%; height: 100%; object-fit: cover; }
 
 .modal-text h3 {
   font-family: var(--font-secondary);
@@ -507,10 +557,10 @@
   font-size: var(--font-size-sm);
   cursor: pointer;
   border-radius: var(--border-radius);
-  transition: background 0.15s;
+  transition: background var(--transition-fast);
 }
 
-.btn-dark:hover { background: #333333; }
+.btn-dark:hover { background: var(--bg-card-alt); }
 
 .btn-green {
   flex: 1;
@@ -522,7 +572,7 @@
   font-size: var(--font-size-sm);
   cursor: pointer;
   border-radius: var(--border-radius);
-  transition: background 0.15s;
+  transition: background var(--transition-fast);
 }
 
 .btn-green:hover { background: #16a34a; }
@@ -535,7 +585,7 @@
 
 /* ========== RESPONSIVE ========== */
 @media (max-width: 768px) {
-  .billets-main { padding: 24px 5%; }
-  .horaires-grid { grid-template-columns: repeat(2, 1fr); }
-  .billets-tarifs-intro { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .billets-main          { padding: 24px 5%; }
+  .horaires-grid         { grid-template-columns: repeat(2, 1fr); }
+  .billets-tarifs-intro  { flex-direction: column; align-items: flex-start; gap: 6px; }
 }
