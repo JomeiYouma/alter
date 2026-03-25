@@ -1,40 +1,14 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Home from './pages/Home';
-import Legal from './pages/Legal';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import ReservationBillets from './pages/ReservationBillets';
-import Panier from './pages/Panier';
-import ForgotPassword from './pages/ForgotPassword';
-import ResetPassword from './pages/ResetPassword';
-import Confirmation from './pages/Confirmation';
-import Profil from './pages/Profil';
-import Boutique from './pages/Boutique';
-import Admin from './pages/Admin';
-import Paiement from './pages/Paiement';
-import Jeu from './pages/Jeu';
-import Informations from './pages/Informations';
+import { APP_ROUTES } from './config/routes';
 
 function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/legal" element={<Legal />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/reservation/billets" element={<ReservationBillets />} />
-        <Route path="/mot-de-passe-oublie" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/panier" element={<Panier />} />
-        <Route path="/confirmation" element={<Confirmation />} />
-        <Route path="/profil" element={<Profil />} />
-        <Route path="/boutique" element={<Boutique />} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/paiement" element={<Paiement />} />
-        <Route path="/jeu" element={<Jeu />} />
-        <Route path="/informations" element={<Informations />} />
+        {APP_ROUTES.map(({ path, component: Component }) => (
+          <Route key={path} path={path} element={<Component />} />
+        ))}
       </Routes>
     </Router>
   );

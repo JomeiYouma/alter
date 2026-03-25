@@ -13,9 +13,10 @@ export default function Footer() {
         <div className="footer-col">
           <h4>LIENS RAPIDES</h4>
           <a href="/">L'exposition</a>
-          <a href="/">Informations</a>
+          <a href="/informations">Informations</a>
           <a href="/">L'agence</a>
           <a href="/legal">Mentions Légales</a>
+          <a href="/plan-du-site">Plan du site</a>
         </div>
 
         <div className="footer-col">

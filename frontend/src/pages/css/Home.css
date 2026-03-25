@@ -18,7 +18,7 @@
   z-index:  50;
 }
 
-/* ── Bloc ALTER (titre + tagline + CTA) ── */
+/* ── Bloc hero (logo + tagline + CTA) ── */
 .home__hero {
   position:       absolute;
   top:            12vh;
@@ -30,25 +30,28 @@
   gap:            0;
 }
 
-/* Titre ALTER */
-.home__title {
-  font-family:    'Chakra Petch', sans-serif;
-  font-size:      clamp(5rem, 16vw, 13rem);
-  font-weight:    900;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color:          #c81e1e;
-  line-height:    1;
-  user-select:    none;
-  margin:         0;
-  pointer-events: none;
+/* ── Wrapper logo + tagline superposée ── */
+.home__logo-wrap {
+  position: relative;
+  display:  block;
+  width:    clamp(280px, 38vw, 680px);
+}
 
-  /* Néon statique — pas de clip-path pour éviter le rectangle */
-  text-shadow:
-    0 0 10px  rgba(255,255,255,0.95),
-    0 0 30px  #c81e1e,
-    0 0 70px  #c81e1e,
-    0 0 130px #960502;
+/* ── Logo image ALTER ── */
+.home__title-img {
+  width:          100%;
+  height:         auto;
+  display:        block;
+  user-select:    none;
+  pointer-events: none;
+  margin:         0;
+
+  filter:
+    drop-shadow(0 0  4px rgba(255,255,255,0.25))
+    drop-shadow(0 0 12px rgba(200,30,30,0.25))
+    drop-shadow(0 0 30px rgba(200,30,30,0.25))
+    drop-shadow(0 0 60px rgba(150,5,2,0.25))
+    drop-shadow(0 0 90px rgba(150,5,2,0.25));
 
   animation: alter-glitch-in 0.85s ease forwards;
 }
@@ -56,56 +59,87 @@
 @keyframes alter-glitch-in {
   0%   {
     opacity:   0;
-    filter:    blur(6px) brightness(4);
+    filter:
+      blur(6px) brightness(4)
+      drop-shadow(0 0 4px rgba(255,255,255,0.95))
+      drop-shadow(0 0 30px #c81e1e);
     transform: translateX(-10px) skewX(-4deg);
   }
   15%  {
     opacity:   1;
-    filter:    blur(1px) brightness(3);
+    filter:
+      blur(1px) brightness(3)
+      drop-shadow(0 0 12px #c81e1e)
+      drop-shadow(0 0 40px #c81e1e);
     transform: translateX(7px) skewX(3deg);
   }
   28%  {
-    filter:    brightness(2.5);
+    filter:
+      brightness(2.5)
+      drop-shadow(0 0 20px #c81e1e)
+      drop-shadow(0 0 50px #960502);
     transform: translateX(-5px) skewX(-2deg);
   }
   42%  {
-    filter:    brightness(2);
+    filter:
+      brightness(2)
+      drop-shadow(0 0 15px #c81e1e)
+      drop-shadow(0 0 45px #960502);
     transform: translateX(3px) skewX(1deg);
   }
   58%  {
-    filter:    blur(0.5px) brightness(1.6);
+    filter:
+      blur(0.5px) brightness(1.6)
+      drop-shadow(0 0 12px #c81e1e)
+      drop-shadow(0 0 40px #960502);
     transform: translateX(-2px);
   }
   72%  {
-    filter:    blur(0) brightness(1.3);
+    filter:
+      blur(0) brightness(1.3)
+      drop-shadow(0 0 12px #c81e1e)
+      drop-shadow(0 0 35px #960502);
     transform: translateX(1px);
   }
   85%  {
-    filter:    brightness(2.8) hue-rotate(15deg);
+    filter:
+      brightness(2.8) hue-rotate(15deg)
+      drop-shadow(0 0 20px #c81e1e)
+      drop-shadow(0 0 60px #960502);
     transform: translateX(-1px) skewX(-0.5deg);
   }
   100% {
     opacity:   1;
-    filter:    none;
+    filter:
+      drop-shadow(0 0  4px rgba(255,255,255,0.25))
+      drop-shadow(0 0 12px rgba(200,30,30,0.25))
+      drop-shadow(0 0 30px rgba(200,30,30,0.25))
+      drop-shadow(0 0 60px rgba(150,5,2,0.25))
+      drop-shadow(0 0 90px rgba(150,5,2,0.25));
     transform: translateX(0) skewX(0);
   }
 }
 
-/* Tagline sous le titre */
+/* Tagline superposée en bas du logo */
 .home__tagline {
-  font-size:      0.88rem;
-  color:          rgba(255,255,255,0.65);
+  position:       absolute;
+  bottom:         0;
+  left:           0;
+  z-index:        2;
+  width:          100%;
+  box-sizing:     border-box;
+  font-family:    'Akira Expanded', sans-serif;
+  font-size:      1.2rem;
+  color:          rgba(255,255,255,0.95);
   background:     rgba(0,0,0,0.45);
   padding:        7px 14px;
   border-left:    2px solid rgba(200,20,20,0.7);
   letter-spacing: 0.04em;
   margin:         0;
-  max-width:      380px;
   pointer-events: none;
-  margin-top:     8px;
 }
 
-/* Bouton — espacé du titre */
+/* Bouton — espacé du logo */
 .home__cta-buttons {
   pointer-events: auto;
   margin-top:     48px;

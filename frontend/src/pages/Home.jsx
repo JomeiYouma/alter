@@ -14,17 +14,19 @@ import NavButton from '../components/NavButton';
 import { SceneEvents } from '../components/3d/engine/sceneEvents';
 import { cartels } from '../data/cartels';
 
+import logoAlter from '../assets/img/sanscercleblanc.png';
+
 import './css/Home.css';
 
 const RIDE_DURATION_MS = 2800;
 const CARTEL_DELAY_MS = 400;
-const BOOT_DURATION_MS = 620; // durée animation boot CartelOverlay
+const BOOT_DURATION_MS = 620;
 
 const SEQ = {
   IDLE: 'idle',
   RIDING: 'riding',
   TRANSITIONING: 'transitioning',
-  BOOTING: 'booting',  // cartel visible mais animation en cours — inputs bloqués
+  BOOTING: 'booting',
   CARTEL: 'cartel',
   DONE: 'done',
 };
@@ -50,13 +52,9 @@ export default function Home() {
     SEQ.BOOTING,
   ].includes(seqRef.current);
 
-  // ── Reset scène au montage ────────────────────────────────────────────────
-
   useEffect(() => {
     SceneEvents.reset();
   }, []);
-
-  // ── startRide — déclenche le ride vers targetIndex ────────────────────────
 
   const startRide = useCallback((targetIndex) => {
     clearTimeout(rideTimerRef.current);
@@ -82,7 +80,6 @@ export default function Home() {
         setCartelVisible(true);
         setSeqBoth(SEQ.BOOTING);
 
-        // Débloquer les inputs après la durée du boot
         bootTimerRef.current = setTimeout(() => {
           setSeqBoth(SEQ.CARTEL);
         }, BOOT_DURATION_MS);
@@ -90,8 +87,6 @@ export default function Home() {
       }, CARTEL_DELAY_MS);
     }, RIDE_DURATION_MS);
   }, [setSeqBoth]);
-
-  // ── showCartel — affiche directement un cartel (swap sans ride) ───────────
 
   const showCartel = useCallback((index) => {
     clearTimeout(bootTimerRef.current);
@@ -111,8 +106,6 @@ export default function Home() {
     }, 300);
   }, [setSeqBoth]);
 
-  // ── goNext ────────────────────────────────────────────────────────────────
-
   const goNext = useCallback(() => {
     if (isLocked()) return;
 
@@ -124,7 +117,6 @@ export default function Home() {
     if (seqRef.current === SEQ.CARTEL) {
       const next = cartelIndex + 1;
       if (next >= cartels.length) {
-        // Dernier cartel dépassé → retour à l'écran initial (boucle)
         setCartelVisible(false);
         clearTimeout(bootTimerRef.current);
         setTimeout(() => {
@@ -141,17 +133,13 @@ export default function Home() {
     }
   }, [cartelIndex, startRide, setSeqBoth]);
 
-  // ── goPrev — swap direct sans ride ────────────────────────────────────────
-
   const goPrev = useCallback(() => {
     if (isLocked()) return;
-
     if (seqRef.current !== SEQ.CARTEL) return;
 
     const prev = cartelIndex - 1;
 
     if (prev < 0) {
-      // Retour IDLE
       setCartelVisible(false);
       setIsRiding(false);
       clearTimeout(bootTimerRef.current);
@@ -168,8 +156,6 @@ export default function Home() {
 
     showCartel(prev);
   }, [cartelIndex, setSeqBoth, showCartel]);
-
-  // ── Inputs ────────────────────────────────────────────────────────────────
 
   useEffect(() => {
     let lastWheel = 0;
@@ -209,15 +195,11 @@ export default function Home() {
     };
   }, [goNext, goPrev]);
 
-  // ── Cleanup ───────────────────────────────────────────────────────────────
-
   useEffect(() => () => {
     clearTimeout(rideTimerRef.current);
     clearTimeout(bootTimerRef.current);
     SceneEvents.reset();
   }, []);
-
-  // ── Rendu ─────────────────────────────────────────────────────────────────
 
   const isIdle = seq === SEQ.IDLE;
   const isCartel = seq === SEQ.CARTEL || seq === SEQ.BOOTING;
@@ -227,8 +209,6 @@ export default function Home() {
     <div className="home">
 
       <MotorcycleScene />
-
-
 
       <div className="home__navbar">
         <Navbar />
@@ -242,13 +222,11 @@ export default function Home() {
         rideDurationMs={RIDE_DURATION_MS}
         onStepClick={(index) => {
           if (!isRiding && index === cartelIndex) return;
-
           if (isRiding) {
             clearTimeout(rideTimerRef.current);
             SceneEvents.stop();
             setIsRiding(false);
           }
-
           showCartel(index);
         }}
       />
@@ -261,36 +239,32 @@ export default function Home() {
       />
 
       {isCartel && (
-        <NavButton
-          direction="prev"
-          visible={true}
-          isLast={false}
-          onClick={goPrev}
-        />
+        <NavButton direction="prev" visible={true} isLast={false} onClick={goPrev} />
       )}
       {isCartel && (
-        <NavButton
-          direction="next"
-          visible={true}
-          isLast={isLastCartel}
-          onClick={goNext}
-        />
+        <NavButton direction="next" visible={true} isLast={isLastCartel} onClick={goNext} />
       )}
 
       {isIdle && (
         <div className="home__hero">
-          <h1 className="home__title" aria-label="ALTER">ALTER</h1>
-          <p className="home__tagline">
-            Comment décrire une société en observant sa technologie
-          </p>
+          <div className="home__logo-wrap">
+            <img
+              src={logoAlter}
+              alt="ALTER"
+              className="home__title-img"
+              draggable={false}
+            />
+            <p className="home__tagline">
+              Comment décrire une société en observant sa technologie ?
+            </p>
+          </div>
           <div className="home__cta-buttons">
-            <Link to="/reservation" className="home__btn home__btn--primary">
-              Réserver un Billet
+            <Link to="/reservation/billets" className="btn-reserve">
+              BILLETTERIE
             </Link>
           </div>
         </div>
       )}
-
 
       <ScrollCTA
         visible={showScrollCTA && isIdle}
