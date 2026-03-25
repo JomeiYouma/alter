@@ -4,12 +4,13 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 40px;
-  background: #F7F7F7;
-  border-bottom: 1px solid #e0e0e0;
+  background: rgba(10, 10, 12, 0.55);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(10px);
   height: 80px;
   position: relative;
   z-index: 100;
-  transition: background 0.3s ease, border-color 0.3s ease;
+  transition: background var(--transition-normal) ease, border-color var(--transition-normal) ease;
 }
 
 .logo-img {
@@ -29,21 +30,22 @@
 .nav-lang {
   position: relative;
   padding: 8px 12px;
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 0.95rem;
-  font-weight: 700;
-  color: #131313;
+  font-weight: var(--font-weight-bold);
+  color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: var(--letter-spacing-sm);
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color var(--transition-fast) ease;
 }
 
 .nav-links a:hover { color: inherit; }
 
-.nav-links a.active {
-  color: #960502;
+.nav-links a.active,
+.nav-links a.active:hover {
+  color: #ff3b3b;
 }
 
 /* ── BRACKETS HOVER — desktop + mobile ── */
@@ -52,14 +54,14 @@
   position: absolute;
   width: 14px;
   height: 14px;
-  stroke: #960502;
+  stroke: var(--color-red);
   stroke-width: 2px;
   stroke-linecap: square;
   stroke-linejoin: miter;
   fill: none;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity var(--transition-fast) ease;
 }
 
 .nav-links a .bracket.tl,
@@ -90,35 +92,35 @@
 
 /* BOUTON RÉSERVER */
 .btn-reserve {
-  background: #960502;
-  color: #F7F7F7 !important;
-  font-family: 'Chakra Petch', sans-serif;
+  background: var(--color-red);
+  color: var(--color-white) !important;
+  font-family: var(--font-secondary);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   padding: 12px 24px;
   text-decoration: none !important;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: var(--letter-spacing-sm);
   white-space: nowrap;
-  transition: background 0.2s ease;
+  transition: background var(--transition-fast) ease;
   display: inline-flex;
   align-items: center;
   border-radius: 3px;
 }
 
-.btn-reserve:hover { background: #460B11 !important; }
+.btn-reserve:hover { background: var(--color-red-dark) !important; }
 
 /* ICÔNES */
 .nav-icon {
   font-size: 1.7rem;
-  color: #131313;
+  color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color var(--transition-fast) ease;
   display: flex;
   align-items: center;
 }
 
-.nav-icon:hover { color: #960502; }
+.nav-icon:hover { color: #ff3b3b; }
 
 .panier-icon { position: relative; }
 
@@ -126,10 +128,10 @@
   position: absolute;
   top: -4px;
   right: -6px;
-  background: #960502;
-  color: #fff;
+  background: var(--color-red);
+  color: var(--color-white);
   font-size: 0.6rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   padding: 1px 5px;
   border-radius: 99px;
   line-height: 1.4;
@@ -138,7 +140,7 @@
 /* ── SÉLECTEUR DE LANGUE ── */
 .nav-lang {
   user-select: none;
-  color: #666666;
+  color: var(--text-muted);
 }
 
 /* ── BURGER MENU ── */
@@ -159,8 +161,8 @@
   display: block;
   width: 26px;
   height: 2px;
-  background: #131313;
-  transition: all 0.3s ease;
+  background: var(--text-light);
+  transition: all var(--transition-normal) ease;
   transform-origin: center;
 }
 
@@ -176,10 +178,10 @@
   top: 80px;
   left: 0;
   right: 0;
-  background: #F7F7F7;
+  background: rgba(10, 10, 12, 0.92);
   padding: 16px 32px;
   gap: 4px;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
   z-index: 99;
 }
 
@@ -188,19 +190,19 @@
 .nav-mobile a,
 .nav-mobile .nav-lang {
   position: relative;
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 0.9rem;
-  font-weight: 700;
-  color: #131313;
+  font-weight: var(--font-weight-bold);
+  color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: color 0.2s ease;
+  letter-spacing: var(--letter-spacing-sm);
+  transition: color var(--transition-fast) ease;
   padding: 8px 12px;
 }
 
-.nav-mobile a.active { color: #960502; }
-.nav-mobile a:hover { color: #960502; }
+.nav-mobile a.active { color: #ff3b3b; }
+.nav-mobile a:hover  { color: #ff3b3b; }
 
 .nav-mobile .btn-reserve {
   text-align: center;
@@ -216,68 +218,7 @@
   padding: 4px 12px;
 }
 
-/* ══════════════════════════════════════════════════════════
-   VARIANTE DARK — Home & Jeu (fond sombre / transparent)
-   ══════════════════════════════════════════════════════════ */
-
-.home__navbar .auth-navbar,
-.jeu-page .auth-navbar {
-  background: rgba(10, 10, 12, 0.55);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(10px);
-}
-
-.home__navbar .nav-burger span,
-.jeu-page .nav-burger span {
-  background: #ffffff;
-}
-
-.home__navbar .nav-links a,
-.home__navbar .nav-lang,
-.jeu-page .nav-links a,
-.jeu-page .nav-lang {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.home__navbar .nav-links a.active,
-.jeu-page .nav-links a.active {
-  color: #ff3b3b;
-}
-
-.home__navbar .nav-links a .bracket,
-.jeu-page .nav-links a .bracket,
-.home__navbar .nav-mobile a .bracket,
-.jeu-page .nav-mobile a .bracket {
-  stroke: #ff3b3b;
-}
-
-.home__navbar .nav-icon,
-.jeu-page .nav-icon {
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.home__navbar .nav-icon:hover,
-.jeu-page .nav-icon:hover {
-  color: #ff3b3b;
-}
-
-.home__navbar .nav-mobile,
-.jeu-page .nav-mobile {
-  background: rgba(10, 10, 12, 0.92);
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.home__navbar .nav-mobile a,
-.home__navbar .nav-mobile .nav-lang,
-.jeu-page .nav-mobile a,
-.jeu-page .nav-mobile .nav-lang {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.home__navbar .nav-mobile a.active,
-.jeu-page .nav-mobile a.active {
-  color: #ff3b3b;
-}
+/* Les variantes dark ont été supprimées — le dark est désormais le style par défaut */
 
 /* ── RESPONSIVE 1024px ── */
 @media (max-width: 1024px) {

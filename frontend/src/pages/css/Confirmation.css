@@ -1,13 +1,13 @@
 .confirmation-main {
   min-height: calc(100vh - 60px - 180px);
   padding: 60px 40px;
-  background: #F7F7F7;
-  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg-dark);
+  font-family: var(--font-primary);
 }
 
 .confirmation-box {
-  background: #fff;
-  border: 1px solid #e0e0e0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-dark);
   padding: 40px;
   max-width: 900px;
   margin: 0 auto;
@@ -17,10 +17,10 @@
 }
 
 .confirmation-box h2 {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 1.6rem;
-  font-weight: 700;
-  color: #131313;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
 }
 
 .confirmation-row {
@@ -29,7 +29,7 @@
   align-items: flex-start;
   gap: 40px;
   padding-bottom: 24px;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--border-dark);
 }
 
 .confirmation-produit {
@@ -41,7 +41,7 @@
 .confirmation-img {
   width: 80px;
   height: 80px;
-  background: #d0d0d0;
+  background: var(--bg-card-alt);
   flex-shrink: 0;
 }
 
@@ -52,34 +52,34 @@
 }
 
 .confirmation-nom {
-  font-family: 'Chakra Petch', sans-serif;
-  font-weight: 700;
+  font-family: var(--font-secondary);
+  font-weight: var(--font-weight-bold);
   font-size: 1rem;
-  color: #131313;
+  color: var(--text-light);
 }
 
 .confirmation-tarif,
-.confirmation-prix,
+.confirmation-prix {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
 .confirmation-date,
-.confirmation-time {
+.confirmation-time,
+.confirmation-places {
   font-size: 0.85rem;
-  color: #555;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
 }
 
-.btn-telecharger {
-  margin-top: 8px;
-  padding: 8px 16px;
-  background: #4A6B8E;
-  color: #fff;
-  border: none;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.btn-telecharger:hover {
-  background: #1F1F39;
+.confirmation-date i,
+.confirmation-time i,
+.confirmation-places i {
+  color: var(--color-red);
+  font-size: 1rem;
 }
 
 .confirmation-infos {
@@ -90,35 +90,35 @@
 }
 
 .confirmation-infos h4 {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 0.8rem;
-  font-weight: 700;
-  color: #131313;
-  letter-spacing: 1px;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  letter-spacing: var(--letter-spacing-sm);
 }
 
 .infos-row {
   display: flex;
   justify-content: space-between;
   font-size: 0.85rem;
-  color: #333;
-  border-bottom: 1px solid #f0f0f0;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-dark);
   padding-bottom: 6px;
 }
 
 .btn-dark {
   padding: 12px 24px;
-  background: #131313;
-  color: #fff;
+  background: var(--color-black);
+  color: var(--text-light);
   border: none;
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: var(--letter-spacing-sm);
   align-self: flex-start;
-  transition: background 0.2s;
+  transition: background var(--transition-fast);
 }
 
 .btn-dark:hover {
@@ -126,94 +126,76 @@
 }
 
 .confirmation-btns {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .btn-telecharger {
-    padding: 8px 16px;
-    background: #4A6B8E;
-    color: #fff;
-    border: none;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.85rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: background 0.2s;
+  padding: 8px 16px;
+  background: #4A6B8E;
+  color: var(--text-light);
+  border: none;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background var(--transition-fast);
 }
 
 .btn-telecharger:hover {
-    background: #1F1F39;
+  background: #2a4b6e;
 }
 
 .btn-annuler {
-    padding: 8px 16px;
-    background: none;
-    border: 1px solid #960502;
-    color: #960502;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 0.85rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s;
+  padding: 8px 16px;
+  background: none;
+  border: 1px solid var(--color-red);
+  color: var(--color-red);
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
 }
 
 .btn-annuler:hover {
-    background: #960502;
-    color: #fff;
+  background: var(--color-red);
+  color: var(--text-light);
 }
 
 .empty {
-    color: #888;
-    font-size: 0.9rem;
-    padding: 20px 0;
-}
-
-.confirmation-date,
-.confirmation-time,
-.confirmation-places {
-    font-size: 0.85rem;
-    color: #131313;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 4px;
-}
-
-.confirmation-date i,
-.confirmation-time i,
-.confirmation-places i {
-    color: #960502;
-    font-size: 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 20px 0;
 }
 
 /* ========== BLOC INVITE ========== */
 .confirmation-guest {
   text-align: center;
   padding: 32px 24px;
-  border: 1px dashed #e0e0e0;
+  border: 1px dashed var(--border-dark);
   border-radius: 4px;
   margin: 24px 0;
 }
 .confirmation-guest > i {
   font-size: 2.5rem;
-  color: #ccc;
+  color: var(--text-muted);
   display: block;
   margin-bottom: 16px;
 }
 .confirmation-guest p {
-  color: #333;
+  color: var(--text-primary);
   font-size: 0.9rem;
   margin: 0 0 8px;
 }
 .confirmation-guest-sub {
-  color: #888 !important;
+  color: var(--text-muted) !important;
   font-size: 0.82rem !important;
 }
 .confirmation-guest-actions {
@@ -221,4 +203,3 @@
   display: flex;
   justify-content: center;
 }
- 

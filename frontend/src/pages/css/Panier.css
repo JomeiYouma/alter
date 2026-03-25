@@ -2,13 +2,13 @@
 .panier-main {
   min-height: calc(100vh - 60px - 180px);
   padding: 60px 40px;
-  background-color: var(--bg-primary);
-  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg-dark);
+  font-family: var(--font-primary);
 }
 
 .panier-box {
-  background: #fff;
-  border: 1px solid #e0e0e0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-dark);
   padding: 32px;
   max-width: 900px;
   margin: 0 auto;
@@ -23,18 +23,18 @@
 }
 
 .panier-header h2 {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 1.6rem;
-  font-weight: 700;
-  color: #131313;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
 .panier-count {
-  background: #960502;
-  color: #fff;
+  background: var(--color-red);
+  color: var(--text-light);
   border-radius: 50%;
   width: 28px;
   height: 28px;
@@ -47,38 +47,37 @@
 .promo-box {
   display: flex;
   align-items: center;
-  border: 1px solid #131313;
+  border: 1px solid var(--border-dark);
 }
 
 .promo-box input {
   padding: 8px 12px;
   border: none;
   outline: none;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-primary);
   font-size: 0.85rem;
-  background: #F7F7F7;
-  color: #131313;
+  background: var(--bg-card-alt);
+  color: var(--text-light);
 }
 
 .btn-promo {
   padding: 8px 12px;
-  background: #131313;
-  color: #fff;
+  background: var(--text-light);
+  color: var(--color-black);
   border: none;
   cursor: pointer;
   font-size: 1rem;
 }
 
 /* ========== TABLE HEADER ========== */
-/* 4 colonnes : Produit | Date | Détail | Total */
 .panier-table-header {
   display: grid;
   grid-template-columns: 2fr 1fr 2fr 1fr;
   padding: 12px 0;
-  border-bottom: 2px solid #131313;
-  font-weight: 700;
+  border-bottom: 2px solid var(--border-dark);
+  font-weight: var(--font-weight-bold);
   font-size: 0.85rem;
-  color: #131313;
+  color: var(--text-primary);
   text-transform: uppercase;
 }
 
@@ -92,7 +91,7 @@
   grid-template-columns: 2fr 1fr 2fr 1fr;
   align-items: start;
   padding: 20px 0;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--border-dark);
   gap: 0 8px;
 }
 
@@ -105,25 +104,25 @@
 .panier-img {
   width: 70px;
   height: 70px;
-  background: #d0d0d0;
+  background: var(--bg-card-alt);
   flex-shrink: 0;
 }
 
 .panier-nom {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   font-size: 0.9rem;
-  color: #131313;
+  color: var(--text-light);
   margin-bottom: 2px;
 }
 
 .panier-tarif {
   font-size: 0.8rem;
-  color: #555;
+  color: var(--text-muted);
 }
 
 .panier-date {
   font-size: 0.85rem;
-  color: #131313;
+  color: var(--text-primary);
   padding-top: 2px;
 }
 
@@ -135,7 +134,7 @@
   padding-top: 2px;
 }
 
-/* Billets : liste par type */
+/* Billets */
 .panier-billets-list {
   list-style: none;
   margin: 0;
@@ -150,18 +149,18 @@
   align-items: baseline;
   gap: 6px;
   font-size: 0.82rem;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .billet-qte {
-  font-weight: 700;
-  color: #131313;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
   min-width: 20px;
 }
 
 .billet-label {
   flex: 1;
-  color: #333;
+  color: var(--text-primary);
 }
 
 .panier-billets-prix-list {
@@ -176,7 +175,7 @@
 
 .panier-billets-prix-list li {
   font-size: 0.82rem;
-  color: #333;
+  color: var(--text-primary);
   height: 1.4em;
   display: flex;
   align-items: center;
@@ -184,18 +183,18 @@
 
 .billet-gratuit {
   font-size: 0.78rem;
-  color: #888;
+  color: var(--text-muted);
 }
 
 /* Lien modifier */
 .panier-modifier-link {
   font-size: 0.78rem;
-  color: #960502;
+  color: var(--color-red);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  transition: opacity 0.15s;
+  transition: opacity var(--transition-fast);
 }
 
 .panier-modifier-link:hover { opacity: 0.7; }
@@ -210,8 +209,9 @@
 .panier-qty button {
   width: 28px;
   height: 28px;
-  border: 1px solid #131313;
-  background: none;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-card-alt);
+  color: var(--text-light);
   font-size: 1rem;
   cursor: pointer;
   display: flex;
@@ -220,16 +220,16 @@
 }
 
 .panier-qty span {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   font-size: 0.95rem;
-  color: #131313;
+  color: var(--text-light);
   min-width: 16px;
   text-align: center;
 }
 
 .panier-prix-unit {
   font-size: 0.78rem;
-  color: #888;
+  color: var(--text-muted);
 }
 
 /* ========== COLONNE TOTAL ========== */
@@ -242,23 +242,23 @@
 }
 
 .panier-total {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   font-size: 0.95rem;
-  color: #131313;
+  color: var(--text-light);
 }
 
 .panier-remove {
   background: none;
   border: none;
   cursor: pointer;
-  color: #aaa;
+  color: var(--text-muted);
   font-size: 0.9rem;
   padding: 0;
-  transition: color 0.15s;
+  transition: color var(--transition-fast);
   line-height: 1;
 }
 
-.panier-remove:hover { color: #960502; }
+.panier-remove:hover { color: var(--color-red); }
 
 /* ========== LIGNE TOTAL ========== */
 .panier-total-row {
@@ -266,16 +266,16 @@
   justify-content: space-between;
   align-items: center;
   padding: 16px 0 4px;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   font-size: 1rem;
-  color: #131313;
+  color: var(--text-light);
 }
 
 /* ========== VIDE ========== */
 .panier-empty {
   text-align: center;
   padding: 40px;
-  color: #888;
+  color: var(--text-muted);
 }
 
 /* ========== FOOTER ========== */
@@ -291,27 +291,27 @@
 .btn-dark,
 .btn-green {
   padding: 12px 24px;
-  color: #fff;
+  color: var(--text-light);
   border: none;
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: background 0.2s;
+  letter-spacing: var(--letter-spacing-sm);
+  transition: background var(--transition-fast);
 }
 
-.btn-dark { background: #131313; }
-.btn-dark:hover { background: #333; }
-.btn-green { background: #22c55e; }
+.btn-dark        { background: var(--color-black); }
+.btn-dark:hover  { background: #333; }
+.btn-green       { background: #22c55e; }
 .btn-green:hover { background: #16a34a; }
 
 /* ========== MODAL CGV ========== */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0,0,0,0.7);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -319,7 +319,8 @@
 }
 
 .modal-cgv {
-  background: #fff;
+  background: var(--bg-card);
+  border: 1px solid var(--border-dark);
   padding: 40px;
   max-width: 520px;
   width: 90%;
@@ -327,25 +328,25 @@
 }
 
 .modal-cgv h3 {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 1.2rem;
-  font-weight: 700;
-  color: #131313;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
   margin-bottom: 8px;
 }
 
 .modal-cgv h4 {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 0.95rem;
-  font-weight: 700;
-  color: #131313;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
   margin-bottom: 16px;
   text-align: center;
 }
 
 .cgv-text {
   font-size: 0.85rem;
-  color: #333;
+  color: var(--text-primary);
   line-height: 1.6;
   margin-bottom: 24px;
   max-height: 200px;
@@ -376,7 +377,8 @@
 
 /* ========== MODAL AUTH / INVITÉ ========== */
 .modal-auth {
-  background: #fff;
+  background: var(--bg-card);
+  border: 1px solid var(--border-dark);
   padding: 36px 32px 32px;
   max-width: 480px;
   width: 90%;
@@ -391,30 +393,30 @@
   background: none;
   border: none;
   font-size: 1rem;
-  color: #aaa;
+  color: var(--text-muted);
   cursor: pointer;
   line-height: 1;
-  transition: color 0.15s;
+  transition: color var(--transition-fast);
 }
-.modal-auth-close:hover { color: #131313; }
+.modal-auth-close:hover { color: var(--text-light); }
 
 .modal-auth h3 {
-  font-family: 'Chakra Petch', sans-serif;
+  font-family: var(--font-secondary);
   font-size: 1.25rem;
-  font-weight: 700;
-  color: #131313;
+  font-weight: var(--font-weight-bold);
+  color: var(--text-light);
   margin-bottom: 4px;
 }
 
 .modal-auth-sub {
   font-size: 0.85rem;
-  color: #888;
+  color: var(--text-muted);
   margin-bottom: 24px;
 }
 
 /* Bloc option */
 .modal-auth-option {
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border-dark);
   border-radius: 4px;
   padding: 16px;
   display: flex;
@@ -430,21 +432,21 @@
 
 .modal-auth-option-header > i {
   font-size: 1.4rem;
-  color: #960502;
+  color: var(--color-red);
   margin-top: 2px;
   flex-shrink: 0;
 }
 
 .modal-auth-option-title {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   font-size: 0.9rem;
-  color: #131313;
+  color: var(--text-light);
   margin-bottom: 2px;
 }
 
 .modal-auth-option-desc {
   font-size: 0.78rem;
-  color: #888;
+  color: var(--text-muted);
   line-height: 1.4;
 }
 
@@ -463,19 +465,19 @@
 
 .btn-outline {
   background: none;
-  border: 1px solid #131313;
-  color: #131313;
-  font-family: 'Chakra Petch', sans-serif;
+  border: 1px solid var(--border-dark);
+  color: var(--text-light);
+  font-family: var(--font-secondary);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: background 0.15s, color 0.15s;
+  letter-spacing: var(--letter-spacing-sm);
+  transition: background var(--transition-fast), color var(--transition-fast);
   border-radius: 2px;
   padding: 12px 24px;
 }
-.btn-outline:hover { background: #131313; color: #fff; }
+.btn-outline:hover { background: var(--text-light); color: var(--color-black); }
 
 /* Séparateur "ou" */
 .modal-auth-separator {
@@ -483,7 +485,6 @@
   align-items: center;
   gap: 12px;
   margin: 16px 0;
-  color: #ccc;
   font-size: 0.8rem;
 }
 .modal-auth-separator::before,
@@ -491,9 +492,9 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: #e0e0e0;
+  background: var(--border-dark);
 }
-.modal-auth-separator span { color: #aaa; }
+.modal-auth-separator span { color: var(--text-muted); }
 
 /* Formulaire invité */
 .modal-auth-guest-form {
@@ -505,20 +506,22 @@
 .modal-auth-guest-form input {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #e0e0e0;
-  font-family: 'Space Grotesk', sans-serif;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-card-alt);
+  font-family: var(--font-primary);
   font-size: 0.88rem;
-  color: #131313;
+  color: var(--text-light);
   outline: none;
   box-sizing: border-box;
-  transition: border-color 0.15s;
+  transition: border-color var(--transition-fast);
 }
-.modal-auth-guest-form input:focus { border-color: #131313; }
-.modal-auth-guest-form input.input-error { border-color: #960502; }
+.modal-auth-guest-form input::placeholder { color: var(--text-placeholder); }
+.modal-auth-guest-form input:focus { border-color: var(--color-gray); }
+.modal-auth-guest-form input.input-error { border-color: var(--color-red); }
 
 .modal-auth-error {
   font-size: 0.78rem;
-  color: #960502;
+  color: var(--color-red);
 }
 
 .modal-auth-guest-form .btn-green {

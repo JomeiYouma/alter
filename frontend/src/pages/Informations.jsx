@@ -5,7 +5,9 @@ import './css/Informations.css';
 export default function Informations() {
   return (
     <>
-      <Navbar />
+      <div className="dark-page">
+        <Navbar />
+      </div>
 
       {/* ── Hero ── */}
       <section className="info-hero">

@@ -236,7 +236,7 @@ function drawStartScreen(c, g, bounds) {
   c.fillText(g.world.name, width / 2, height / 2 - 60)
 
   c.font = '400 18px system-ui, sans-serif'
-  c.fillStyle = '#b0c4ff'
+  c.fillStyle = '#ff8888'
   c.fillText(g.world.levelCount + ' niveaux', width / 2, height / 2 - 25)
 
   c.font = '600 22px system-ui, sans-serif'
@@ -250,8 +250,8 @@ export function render(ctx, g, bounds) {
 
   // Background
   const grad = ctx.createLinearGradient(0, 0, 0, height)
-  grad.addColorStop(0, '#0a0e1a')
-  grad.addColorStop(1, '#050710')
+  grad.addColorStop(0, '#120a0a')
+  grad.addColorStop(1, '#0a0404')
   ctx.fillStyle = grad
   ctx.fillRect(0, 0, width, height)
 
@@ -560,7 +560,7 @@ export function render(ctx, g, bounds) {
     ctx.fillText(g.transitionText, width / 2, bannerY + 35)
 
     ctx.font = '400 16px system-ui, sans-serif'
-    ctx.fillStyle = 'rgba(180,200,255,0.8)'
+    ctx.fillStyle = 'rgba(255,160,160,0.85)'
     const secs = Math.ceil(g.transitionTimer)
     ctx.fillText('Suite dans ' + secs + 's...', width / 2, bannerY + 65)
 

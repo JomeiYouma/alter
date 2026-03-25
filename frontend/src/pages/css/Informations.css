@@ -1,6 +1,6 @@
 /* ========== HERO ========== */
 .info-hero {
-  background: #1a1a1a;
+  background: var(--bg-dark);
   text-align: center;
   padding: 80px 10% 60px;
   position: relative;
@@ -35,7 +35,7 @@
   font-family: var(--font-secondary);
   font-size: 6rem;
   font-weight: var(--font-weight-bold);
-  color: #ffffff;
+  color: var(--text-light);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   line-height: 1;
@@ -53,7 +53,7 @@
 
 .info-hero-desc {
   font-size: var(--font-size-sm);
-  color: #aaaaaa;
+  color: var(--text-secondary);
   max-width: 480px;
   margin: 0 auto 32px;
   line-height: 1.6;
@@ -86,7 +86,7 @@
 
 /* ========== MAIN ========== */
 .info-main {
-  background: #1a1a1a;
+  background: var(--bg-dark);
   padding: 60px 10%;
   min-height: calc(100vh - 60px - 180px);
   position: relative;
@@ -100,7 +100,7 @@
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #ffffff;
+  color: var(--text-light);
   margin-bottom: 40px;
   padding-bottom: 12px;
   display: inline-block;
@@ -119,8 +119,8 @@
 
 /* ========== CARDS ========== */
 .info-card {
-  background: #252525;
-  border: 1px solid #333333;
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-dark);
   border-radius: var(--border-radius);
   padding: var(--spacing-xl);
   margin-bottom: var(--spacing-2xl);
@@ -147,7 +147,7 @@
 
 .info-card-body {
   font-size: var(--font-size-sm);
-  color: #bbbbbb;
+  color: var(--text-primary);
   line-height: 1.7;
 }
 
@@ -179,7 +179,7 @@
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  color: #aaaaaa;
+  color: var(--text-secondary);
   font-size: var(--font-size-sm);
 }
 
@@ -193,7 +193,7 @@
 .info-list-label {
   display: block;
   font-size: 0.7rem;
-  color: #666666;
+  color: var(--text-placeholder);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 2px;
@@ -201,7 +201,7 @@
 
 .info-list-val {
   display: block;
-  color: #cccccc;
+  color: var(--text-primary);
 }
 
 /* ========== HORAIRES ========== */
@@ -216,12 +216,12 @@
   justify-content: space-between;
   align-items: center;
   padding-bottom: 14px;
-  border-bottom: 1px solid #333333;
+  border-bottom: 1px solid var(--border-dark);
 }
 
 .info-horaire-jour {
   font-size: 0.75rem;
-  color: #888888;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -230,7 +230,7 @@
   font-family: var(--font-secondary);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-bold);
-  color: #ffffff;
+  color: var(--text-light);
 }
 
 .info-horaire-note {
@@ -249,18 +249,18 @@
   font-family: var(--font-secondary);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-bold);
-  color: #ffffff;
+  color: var(--text-light);
   margin-bottom: 4px;
 }
 
 .info-acces-rue {
   font-size: var(--font-size-sm);
-  color: #888888;
+  color: var(--text-muted);
 }
 
 .info-transport-label {
   font-size: 0.7rem;
-  color: #555555;
+  color: var(--text-placeholder);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 12px;
@@ -277,7 +277,7 @@
   align-items: flex-start;
   gap: 10px;
   font-size: var(--font-size-sm);
-  color: #aaaaaa;
+  color: var(--text-secondary);
 }
 
 .transport-badge {
@@ -313,9 +313,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 0;
-  border-bottom: 1px solid #333333;
+  border-bottom: 1px solid var(--border-dark);
   font-size: var(--font-size-sm);
-  color: #cccccc;
+  color: var(--text-primary);
   padding-right: var(--spacing-xl);
 }
 
@@ -327,7 +327,7 @@
 
 .info-tarif-note {
   font-size: 0.75rem;
-  color: #555555;
+  color: var(--text-placeholder);
   font-style: italic;
   margin-top: var(--spacing-sm);
 }

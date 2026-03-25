@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import logo from "../assets/img/logo.png";
 import logoDark from "../assets/img/logo-trans-white.png";
 import "./css/Navbar.css";
 
@@ -61,16 +60,13 @@ export default function Navbar() {
   };
 
   const isHome = location.pathname === "/";
-  const isJeu  = location.pathname === "/jeu";
-
-  // Utilise le logo blanc sur les pages dark (home & jeu)
-  const logoSrc = isHome || isJeu ? logoDark : logo;
+  const isJeu = location.pathname === "/jeu";
 
   return (
     <nav className="auth-navbar">
       {/* ── Logo ── */}
       <Link to="/" onClick={handleHomeClick}>
-        <img src={logoSrc} alt="Logo" className="logo-img" />
+        <img src={logoDark} alt="Logo" className="logo-img" />
       </Link>
 
       {/* ── Liens desktop ── */}

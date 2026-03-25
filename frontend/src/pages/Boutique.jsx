@@ -34,10 +34,10 @@ export default function Boutique() {
   // ========== AJOUTER AU PANIER ==========
   const ajouterAuPanier = (produit) => {
     const panier = JSON.parse(localStorage.getItem("panier") || "[]");
-    
+
     // Vérifier si le produit est déjà dans le panier
     const existant = panier.find(item => item.id === produit.id && item.type === 'produit');
-    
+
     if (existant) {
       existant.quantite += 1;
     } else {
@@ -62,7 +62,9 @@ export default function Boutique() {
 
   return (
     <>
-      <Navbar />
+      <div className="dark-page">
+        <Navbar />
+      </div>
 
       {/* ========== NOTIFICATION ========== */}
       {notification && (
@@ -111,7 +113,7 @@ export default function Boutique() {
 
         {/* ========== META ========== */}
         <div className="boutique-meta">
-          <span style={{color: '#ffffff'}}><span className="red">{filtered.length}</span> produits trouvés</span>
+          <span style={{ color: '#ffffff' }}>{filtered.length} produits trouvés</span>
           <button className="btn-panier-boutique" onClick={() => window.location.href = '/panier'}>
             <i className="bi bi-bag"></i> PANIER ({panierCount})
           </button>
