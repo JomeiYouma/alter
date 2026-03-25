@@ -48,6 +48,10 @@ export default function ReservationBillets() {
     Object.fromEntries(TYPES_BILLETS.map(t => [t.type, 0]))
   );
 
+  useEffect(() => {
+    document.title = "Réservation - ALTER";
+  }, []);
+
   const { firstDay, daysInMonth } = getMonthDays(year, month);
 
   const totalBillets = Object.values(qteBillets).reduce((a, b) => a + b, 0);
@@ -244,7 +248,7 @@ export default function ReservationBillets() {
         </div>
 
         {/* ══ Étape 1 : Horaire + Date dans un seul bloc ══ */}
-        <div className="billets-step">
+        <div className="billets-step" aria-current={!selectedTime ? "step" : undefined}>
           <div className="billets-step-header">
             <span className="billets-step-num">1</span>
             <h2>Choisissez votre créneau</h2>
@@ -280,7 +284,8 @@ export default function ReservationBillets() {
                         key={day}
                         className={`calendar-day ${isPast ? "past" : ""} ${selectedDate === day ? "selected" : ""}`}
                         onClick={() => { if (!isPast) setSelectedDate(day); }}
-                        style={!isPast ? { cursor: "pointer" } : {}}
+                        style={!isPast ? { cursor: "pointer" } : { textDecoration: "line-through" }}
+                        aria-disabled={isPast ? "true" : undefined}
                       >
                         {day}
                       </div>
@@ -302,7 +307,7 @@ export default function ReservationBillets() {
               </h3>
               <p className="billets-section-sub">
                 {selectedDate
-                  ? `Disponibilités pour le ${String(selectedDate).padStart(2, "0")}/${String(month + 1).padStart(2, "0")}/${year}`
+                  ? `Disponibilités pour le ${selectedDate} ${MOIS[month].toLowerCase()} ${year}`
                   : "Les créneaux s'afficheront après sélection d'une date"}
               </p>
 
@@ -343,7 +348,7 @@ export default function ReservationBillets() {
 
         {/* ══ Étape 2 : Sélection billets ══ */}
         {selectedDate && selectedTime && (
-          <div className="billets-step">
+          <div className="billets-step" aria-current={selectedTime ? "step" : undefined}>
             <div className="billets-step-header">
               <span className="billets-step-num">2</span>
               <h2>Sélectionnez vos billets</h2>
@@ -394,7 +399,7 @@ export default function ReservationBillets() {
                   <div className="recap-row">
                     <span>Date</span>
                     <span>
-                      {String(selectedDate).padStart(2, "0")}/{String(month + 1).padStart(2, "0")}/{year} à {selectedTime}
+                      {selectedDate} {MOIS[month].toLowerCase()} {year} à {selectedTime}
                     </span>
                   </div>
                   <div className="recap-row">
@@ -427,6 +432,7 @@ export default function ReservationBillets() {
       {showModal && (
         <div className="modal-overlay">
           <div className="modal">
+            <button className="modal-close-icon" onClick={() => setShowModal(false)} aria-label="Fermer la fenêtre" title="Fermer">✕</button>
             <div className="modal-content">
               <div className="modal-img">
                 <img src={logoNoirFond} alt="ALTER" />
@@ -435,7 +441,7 @@ export default function ReservationBillets() {
                 <h3>Ajouté au panier</h3>
                 <p className="modal-expo">ALTER — {totalBillets} billet{totalBillets > 1 ? "s" : ""}</p>
                 <p className="modal-expo" style={{ fontSize: "0.8rem", color: "#555" }}>
-                  {String(selectedDate).padStart(2, "0")}/{String(month + 1).padStart(2, "0")}/{year} à {selectedTime}
+                  {selectedDate} {MOIS[month].toLowerCase()} {year} à {selectedTime}
                 </p>
                 <div className="modal-actions">
                   <button className="btn-dark" onClick={() => setShowModal(false)}>

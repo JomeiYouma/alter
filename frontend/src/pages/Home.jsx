@@ -54,6 +54,7 @@ export default function Home() {
 
   useEffect(() => {
     SceneEvents.reset();
+    document.title = "L'Exposition - ALTER";
   }, []);
 
   const startRide = useCallback((targetIndex) => {

@@ -14,6 +14,7 @@ import Paiement from '../pages/Paiement';
 import Jeu from '../pages/Jeu';
 import Informations from '../pages/Informations';
 import Sitemap from '../pages/Sitemap';
+import Lexique from '../pages/Lexique';
 
 export const APP_ROUTES = [
   {
@@ -29,6 +30,14 @@ export const APP_ROUTES = [
     component: Informations,
     label: 'Informations pratiques',
     section: 'Exposition',
+    contentType: 'core',
+    includeInSitemap: true,
+  },
+  {
+    path: '/lexique',
+    component: Lexique,
+    label: 'Lexique',
+    section: 'Informations',
     contentType: 'core',
     includeInSitemap: true,
   },

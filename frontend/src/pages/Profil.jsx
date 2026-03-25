@@ -25,6 +25,7 @@ export default function Profil() {
   const token = localStorage.getItem("token");
 
   useEffect(() => {
+    document.title = "Profil - ALTER";
     if (!token) { window.location.href = "/login"; return; }
     fetchProfil();
     fetchReservations();
@@ -140,6 +141,25 @@ export default function Profil() {
     }
   };
 
+  const handleDeleteAccount = async () => {
+    if (!window.confirm("Êtes-vous sûr de vouloir supprimer définitivement votre compte ALTER ? Cette action est irréversible et annulera toutes vos réservations en cours.")) return;
+    
+    try {
+      const res = await fetch(`${API}/api/users/delete`, {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      if (res.ok) {
+        handleLogout();
+      } else {
+        const data = await res.json();
+        setError(data.error || "Erreur lors de la suppression du compte");
+      }
+    } catch {
+      setError("Impossible de contacter le serveur");
+    }
+  };
+
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("role");
@@ -230,6 +250,15 @@ export default function Profil() {
                     <div className="info-row">
                       <span className="info-label">Rôle</span>
                       <span className="info-value">{role === 'admin' ? 'Administrateur' : 'Utilisateur'}</span>
+                    </div>
+                    <div className="danger-zone" style={{ marginTop: '40px', paddingTop: '24px', borderTop: '1px solid var(--border-dark)' }}>
+                      <h3 style={{ color: 'var(--color-red)', fontSize: '1.1rem', marginBottom: '8px' }}>Zone de danger</h3>
+                      <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '16px', lineHeight: '1.4' }}>
+                        La suppression de votre compte est définitive. Cette action effacera toutes vos données personnelles ainsi que vos réservations de billets.
+                      </p>
+                      <button className="btn-cancel" onClick={handleDeleteAccount}>
+                        <i className="bi bi-trash"></i> Supprimer mon compte ALTER
+                      </button>
                     </div>
                   </>
                 ) : (

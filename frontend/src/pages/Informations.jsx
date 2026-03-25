@@ -1,8 +1,12 @@
+import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Informations.css';
 
 export default function Informations() {
+  useEffect(() => { document.title = "Informations - ALTER"; }, []);
+
   return (
     <>
       <div className="dark-page">

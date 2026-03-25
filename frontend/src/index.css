@@ -129,3 +129,9 @@ h1 {
   height: var(--glow-size-lg);
   background: radial-gradient(circle, var(--glow-color-medium) 0%, transparent 65%);
 }
+
+/* ── Accessibilité (Opquast) ── */
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 4px;
+}

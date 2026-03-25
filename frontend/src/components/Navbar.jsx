@@ -93,7 +93,7 @@ export default function Navbar() {
         >
           BOUTIQUE
         </NavItem>
-        <span className="nav-lang">FR &gt;</span>
+        <span className="nav-lang" title="Changer de langue" aria-label="Langue sélectionnée : Français">FR &gt;</span>
       </div>
 
       {/* ── Actions desktop ── */}
@@ -146,7 +146,7 @@ export default function Navbar() {
         >
           BOUTIQUE
         </NavItem>
-        <span className="nav-lang">FR &gt;</span>
+        <span className="nav-lang" title="Changer de langue" aria-label="Langue sélectionnée : Français">FR &gt;</span>
         <Link
           to="/reservation"
           className="btn-reserve"
