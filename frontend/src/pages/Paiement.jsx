@@ -46,10 +46,6 @@ export default function Paiement() {
     const headers = { "Content-Type": "application/json" };
     if (token) headers["Authorization"] = `Bearer ${token}`;
 
-    // Données collectées pour l'email groupé final
-    const reservationsCreees = [];
-    const commandesCreees    = [];
-
     try {
       // ── 1. Billets ─────────────────────────────────────────────────────
       const billetItems = panier.filter(item => item.type !== 'produit');
@@ -63,7 +59,7 @@ export default function Paiement() {
             time:        item.time,
             billets:     item.billets ?? [],
             guest_email: !token ? guestEmail : undefined,
-            send_email:  false,   // on groupera dans l'email final
+            send_email:  false,
           }),
         });
         const data = await res.json();
@@ -72,7 +68,6 @@ export default function Paiement() {
           setLoading(false);
           return;
         }
-        reservationsCreees.push(data);
       }
 
       // ── 2. Produits ────────────────────────────────────────────────────
@@ -87,7 +82,6 @@ export default function Paiement() {
               quantite: item.quantite || 1,
             })),
             guest_email: !token ? guestEmail : undefined,
-            send_email:  false,   // on groupera dans l'email final
           }),
         });
         const data = await res.json();
@@ -96,28 +90,12 @@ export default function Paiement() {
           setLoading(false);
           return;
         }
-        commandesCreees.push(data);
       }
 
-      // ── 3. Email récapitulatif groupé ──────────────────────────────────
-      const emailDest = token
-        ? null           // le backend retrouvera l'email via le token
-        : guestEmail;
-
-      await fetch(`${API}/api/email/confirmation`, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({
-          guest_email:  emailDest,
-          reservations: reservationsCreees,
-          commandes:    commandesCreees,
-        }),
-      });
-      // On ne bloque pas sur l'erreur email — la commande est déjà créée
-
-      // ── 4. Nettoyage & redirection ─────────────────────────────────────
+      // ── 3. Nettoyage & redirection ─────────────────────────────────────
       localStorage.removeItem("panier");
       localStorage.removeItem("guest_email");
+      localStorage.setItem("email_confirmation_simulee", "1");
       window.dispatchEvent(new Event("panierUpdated"));
       window.location.href = "/confirmation";
 
@@ -135,7 +113,7 @@ export default function Paiement() {
 
           <h2>Récapitulatif de commande</h2>
           <p className="paiement-info-text">
-            Vérifiez votre commande avant de confirmer. Un email de confirmation vous sera envoyé.
+            Verifiez votre commande avant de confirmer. La confirmation email est simulee sur l'interface.
           </p>
 
           <div className="paiement-recap">

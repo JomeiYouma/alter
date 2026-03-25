@@ -4,8 +4,6 @@ namespace App\Controllers;
 use App\Config\Database;
 use App\Middleware\AuthMiddleware;
 use PDO;
-use PHPMailer\PHPMailer\PHPMailer;
-use PHPMailer\PHPMailer\Exception;
 
 class CommandeController extends Controller {
     private $conn;
@@ -17,7 +15,6 @@ class CommandeController extends Controller {
 
     // =========================================================
     //  POST /api/commandes
-    //  Paramètre optionnel : send_email (bool, défaut true)
     // =========================================================
     public function create() {
         $data = $this->getPostData();
@@ -99,12 +96,6 @@ class CommandeController extends Controller {
             ]);
         }
 
-        // send_email = false quand Paiement gère un email groupé
-        $sendEmail = $data['send_email'] ?? true;
-        if ($sendEmail) {
-            $this->sendConfirmationEmail($userEmail, $commandeId, $itemsValides, $totalPrix);
-        }
-
         $this->jsonResponse([
             'message'     => 'Commande créée avec succès.',
             'commande_id' => (int)$commandeId,
@@ -143,158 +134,5 @@ class CommandeController extends Controller {
         unset($c);
 
         $this->jsonResponse(['commandes' => $commandes]);
-    }
-
-    // =========================================================
-    //  Mail de confirmation commande produits uniquement
-    // =========================================================
-    public function sendConfirmationEmail($toEmail, $commandeId, $items, $totalPrix) {
-        $mail = new PHPMailer(true);
-        try {
-            $this->configureMail($mail, $toEmail);
-            $ref = '#' . str_pad($commandeId, 6, '0', STR_PAD_LEFT);
-            $mail->Subject = "Confirmation de votre commande — ALTER {$ref}";
-            $mail->Body    = $this->buildCommandeEmailBody($ref, $toEmail, $items, $totalPrix);
-            $mail->send();
-        } catch (Exception $e) {
-            error_log("Erreur mail confirmation commande : " . $mail->ErrorInfo);
-        }
-    }
-
-    // =========================================================
-    //  Mail récapitulatif groupé (billets + produits)
-    //  Appelé par un endpoint dédié depuis Paiement.jsx
-    // =========================================================
-    public function sendGroupedConfirmationEmail($toEmail, $reservationData, $commandeData): array {
-        $mail = new PHPMailer(true);
-        try {
-            $this->configureMail($mail, $toEmail);
-            $mail->Subject = "Confirmation de votre commande — ALTER";
-            $mail->Body    = $this->buildGroupedEmailBody($toEmail, $reservationData, $commandeData);
-            $mail->send();
-            return ['ok' => true];
-        } catch (Exception $e) {
-            error_log("Erreur mail groupé DÉTAIL : " . $e->getMessage());
-            error_log("PHPMailer error : " . $mail->ErrorInfo);
-            return [
-                'ok' => false,
-                'error' => $e->getMessage(),
-                'mailer_error' => $mail->ErrorInfo,
-            ];
-        }
-    }
-
-    private function configureMail(PHPMailer $mail, string $toEmail): void {
-        $mailUser = trim($_ENV['MAIL_USER'] ?? '');
-        $mailPass = preg_replace('/\s+/', '', (string)($_ENV['MAIL_PASS'] ?? ''));
-
-        $mail->isSMTP();
-        $mail->Host       = 'smtp.gmail.com';
-        $mail->SMTPAuth   = true;
-        $mail->Username   = $mailUser;
-        $mail->Password   = $mailPass;
-        $mail->SMTPSecure = 'tls';
-        $mail->Port       = 587;
-        $mail->CharSet    = 'UTF-8';
-        $mail->setFrom($mailUser, 'ALTER Exposition');
-        $mail->addAddress($toEmail);
-        $mail->isHTML(true);
-    }
-
-    public function buildCommandeEmailBody($ref, $toEmail, $items, $totalPrix): string {
-        $lignesHtml = '';
-        foreach ($items as $i) {
-            $lignesHtml .= "
-            <tr>
-                <td style='padding:10px 12px; border-bottom:1px solid #eee;'>{$i['nom']}</td>
-                <td style='padding:10px 12px; border-bottom:1px solid #eee; text-align:center;'>{$i['quantite']}</td>
-                <td style='padding:10px 12px; border-bottom:1px solid #eee; text-align:right;'>" . number_format($i['prix_unitaire'], 2, ',', '') . " €</td>
-                <td style='padding:10px 12px; border-bottom:1px solid #eee; text-align:right;'>" . number_format($i['sous_total'], 2, ',', '') . " €</td>
-            </tr>";
-        }
-        $totalFormate = number_format($totalPrix, 2, ',', '') . ' €';
-
-        return $this->wrapEmailLayout("
-            <h2 style='margin-top:0; color:#131313;'>🛍 Commande confirmée !</h2>
-            <p style='color:#555; font-size:0.9rem;'>Merci pour votre commande. Vous recevrez vos articles sous 2–3 jours ouvrés.</p>
-
-            <table style='width:100%; border-collapse:collapse; margin:20px 0; font-size:0.88rem;'>
-                <tr style='background:#f5f5f5;'>
-                    <td style='padding:10px 12px; border-bottom:1px solid #eee; color:#888;'>Référence commande</td>
-                    <td style='padding:10px 12px; border-bottom:1px solid #eee; font-weight:bold;'>{$ref}</td>
-                </tr>
-                <tr>
-                    <td style='padding:10px 12px; color:#888;'>Email</td>
-                    <td style='padding:10px 12px;'>{$toEmail}</td>
-                </tr>
-            </table>
-
-            <table style='width:100%; border-collapse:collapse; margin:20px 0; font-size:0.88rem;'>
-                <thead>
-                    <tr style='background:#131313; color:#fff;'>
-                        <th style='padding:10px 12px; text-align:left; font-size:0.75rem; letter-spacing:1px;'>ARTICLE</th>
-                        <th style='padding:10px 12px; text-align:center; font-size:0.75rem; letter-spacing:1px;'>QTÉ</th>
-                        <th style='padding:10px 12px; text-align:right; font-size:0.75rem; letter-spacing:1px;'>PRIX UNIT.</th>
-                        <th style='padding:10px 12px; text-align:right; font-size:0.75rem; letter-spacing:1px;'>TOTAL</th>
-                    </tr>
-                </thead>
-                <tbody>{$lignesHtml}</tbody>
-                <tfoot>
-                    <tr style='background:#f5f5f5;'>
-                        <td colspan='3' style='padding:10px 12px; font-weight:bold;'>Total</td>
-                        <td style='padding:10px 12px; text-align:right; font-weight:bold;'>{$totalFormate}</td>
-                    </tr>
-                </tfoot>
-            </table>
-
-            <p style='font-size:0.8rem; color:#888; border-top:1px solid #eee; padding-top:16px; margin-bottom:0;'>
-                Livraison gratuite dès 50 € d'achat. Expédition sous 2–3 jours ouvrés.<br>
-                Retours gratuits sous 30 jours.
-            </p>");
-    }
-
-    private function buildGroupedEmailBody($toEmail, $reservationData, $commandeData): string {
-        $sections = '';
-
-        // ── Section billets ──
-        if (!empty($reservationData)) {
-            $resaCtrl = new ReservationController();
-            foreach ($reservationData as $resa) {
-                $ref = '#' . str_pad($resa['reservation_id'], 6, '0', STR_PAD_LEFT);
-                $sections .= $resaCtrl->buildReservationEmailBody(
-                    $ref, $toEmail,
-                    $resa['date'], $resa['time'],
-                    $resa['places'], $resa['billets'], $resa['total_prix']
-                );
-                $sections .= "<div style='height:16px'></div>";
-            }
-        }
-
-        // ── Section produits ──
-        if (!empty($commandeData)) {
-            foreach ($commandeData as $cmd) {
-                $ref = '#' . str_pad($cmd['commande_id'], 6, '0', STR_PAD_LEFT);
-                $sections .= $this->buildCommandeEmailBody($ref, $toEmail, $cmd['items'], $cmd['total']);
-                $sections .= "<div style='height:16px'></div>";
-            }
-        }
-
-        return $this->wrapEmailLayout($sections);
-    }
-
-    private function wrapEmailLayout(string $content): string {
-        return "
-        <div style='font-family:Arial,sans-serif; max-width:600px; margin:0 auto; border:1px solid #e0e0e0;'>
-            <div style='background:#131313; padding:24px 32px;'>
-                <p style='color:#fff; margin:0; font-size:1.5rem; font-weight:bold; letter-spacing:6px;'>ALTER</p>
-                <p style='color:#aaa; margin:4px 0 0; font-size:0.8rem;'>Exposition Akira — Paris</p>
-            </div>
-            <div style='padding:32px;'>
-                {$content}
-            </div>
-            <div style='background:#f5f5f5; padding:16px 32px; text-align:center;'>
-                <p style='color:#960502; font-weight:bold; margin:0; font-size:0.85rem;'>L'équipe ALTER</p>
-            </div>
-        </div>";
     }
 }

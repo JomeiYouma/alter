@@ -76,7 +76,6 @@ $router->post('/api/reservations/cancel','App\Controllers\ReservationController'
 // Routes commandes produits (token ou guest_email)
 $router->post('/api/commandes', 'App\Controllers\CommandeController', 'create');
 $router->get('/api/commandes',  'App\Controllers\CommandeController', 'index');
-$router->post('/api/email/confirmation', 'App\Controllers\EmailController', 'sendConfirmation');
 
 // Routes admin (JWT + rôle admin — vérifié dans chaque controller)
 $router->get('/api/users',         'App\Controllers\UserController', 'index');

@@ -31,11 +31,15 @@ export default function Confirmation() {
   const [reservations, setReservations] = useState([]);
   const [commandes,    setCommandes]    = useState([]);
   const [loading,      setLoading]      = useState(true);
+  const [emailSimule,  setEmailSimule]  = useState(false);
 
   const token   = localStorage.getItem("token");
   const isGuest = !token;
 
   useEffect(() => {
+    setEmailSimule(localStorage.getItem("email_confirmation_simulee") === "1");
+    localStorage.removeItem("email_confirmation_simulee");
+
     if (isGuest) { setLoading(false); return; }
     fetchAll();
   }, []);
@@ -95,7 +99,9 @@ export default function Confirmation() {
             <h2>Commande confirmée !</h2>
             <p className="confirmation-mail-info">
               <i className="bi bi-envelope"></i>{" "}
-              Un email de confirmation a été envoyé à votre adresse.
+              {emailSimule
+                ? "Email de confirmation simule (aucun envoi reel)."
+                : "Aucun email n'est envoye automatiquement."}
             </p>
           </div>
 
@@ -104,7 +110,7 @@ export default function Confirmation() {
             <div className="confirmation-guest">
               <i className="bi bi-person-circle"></i>
               <p>
-                Vous avez commandé en tant qu'invité. Votre confirmation vous a été envoyée par email.
+                Vous avez commande en tant qu'invite. La confirmation email est simulee sur cette interface.
               </p>
               <p className="confirmation-guest-sub">
                 Créez un compte pour retrouver vos réservations à tout moment.
