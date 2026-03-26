@@ -1,4 +1,8 @@
 {
+  "world": {
+    "world1_name": "Éliminez vos adversaires",
+    "world1_subtitle": "La traque commence"
+  },
   "navbar": {
     "exposition": "L'EXPOSITION",
     "jeu": "JEU",
@@ -168,7 +172,12 @@
     "confirm_remove": "Voulez-vous supprimer cet article du panier ?",
     "qty_label": "Quantité",
     "continue": "Continuer mes achats",
-    "view_cart": "Voir mon panier"
+    "view_cart": "Voir mon panier",
+    "auth_login_desc": "Accédez à votre historique et gérez vos réservations",
+    "auth_guest_desc": "Recevez votre confirmation par email sans créer de compte",
+    "cgv_subtitle": "Conditions générales de vente de billets en ligne",
+    "back": "Retour",
+    "or": "ou"
   },
   "paiement": {
     "title_doc": "Paiement - ALTER",
@@ -196,18 +205,42 @@
     "guest_create_account": "Créez un compte pour retrouver vos réservations à tout moment.",
     "cancel_ticket": "Annuler ce billet",
     "confirm_cancel": "Voulez-vous annuler cette réservation ?",
-    "error_cancel": "Erreur lors de l'annulation."
+    "error_cancel": "Erreur lors de l'annulation.",
+    "loading": "Chargement…",
+    "empty": "Aucune commande trouvée.",
+    "detail": "DÉTAIL",
+    "reference": "Référence :",
+    "date_label": "Date :",
+    "slot_label": "Créneau :",
+    "places_label": "Places :",
+    "amount_label": "Montant :",
+    "status_label": "Statut :",
+    "expo_name": "ALTER — Exposition Akira",
+    "shop_name": "Boutique ALTER",
+    "place": "place",
+    "places": "places",
+    "unit": "€/u"
   },
   "legal": {
     "title_doc": "Mentions Légales - ALTER",
     "title": "Mentions Légales",
-    "editor": "Éditeur du site :",
-    "editor_val": "Alter Exposition",
-    "hosting": "Hébergement :",
-    "hosting_val": "Ce site est hébergé de manière sécurisée (Let's Encrypt).",
-    "property": "Propriété intellectuelle :",
-    "property_val": "Tous les éléments liés à \"Akira\" sont la propriété de leurs créateurs respectifs. L'exposition étudiante est à but non lucratif.",
-    "animated_element": "(Élément animé via GSAP)"
+    "section1_title": "Identification de l'éditeur",
+    "section1_text1": "Le site www.impots.gouv.fr est géré par la Direction générale des Finances publiques :",
+    "section1_text2": "Direction générale des Finances publiques\nCommunication\n139, rue de Bercy\n75574 PARIS CEDEX 12\ntél : 01 40 04 04 04",
+    "section1_text3": "N° SIREN/SIRET : 130004955 / 130 004 955 00014\nCode APE : 8411Z (Administration publique générale)",
+    "section2_title": "Responsable de publication",
+    "section2_text": "Emmanuelle Perrier-Rosier",
+    "section3_title": "Développement, intégration, hébergement et diffusion",
+    "section3_text": "Direction générale des Finances publiques\n139, rue de Bercy\n75574 PARIS CEDEX 12\ntél : 01 40 04 04 04",
+    "section4_title": "Droits de reproduction",
+    "section4_subtitle1": "Réutilisation de l'information et des liens",
+    "section4_text1": "Sauf mention explicite de propriété intellectuelle détenue par des tiers, les informations de ce site sont proposés sous licence ouverte Etalab 2.0.",
+    "section4_text2": "Tout site public ou privé est autorisé à établir, sans autorisation préalable, un lien (y compris profond) vers les informations diffusées sur ce site.",
+    "section4_text3": "Les pages du site www.impots.gouv.fr ne devront pas être imbriquées à l’intérieur des pages d’un autre site (iframe). Elles devront être affichées dans une nouvelle fenêtre.",
+    "section5_title": "Identité visuelle",
+    "section5_text": "L’ensemble des éléments graphiques du site est la propriété de la DGFiP. Toute reproduction ou adaptation des pages du site qui en reprendrait les éléments graphiques est strictement interdite.",
+    "section6_title": "Attestation d'homologation",
+    "section6_text": "La DGFiP atteste formellement auprès des utilisateurs que les applications accessibles via ce portail sont homologuées conformément aux prescriptions définies par le RGS (Référentiel Général de Sécurité)."
   },
   "lexique": {
     "title_doc": "Lexique - ALTER",
@@ -335,17 +368,346 @@
     "real_time_notice": "Les disponibilités sont mises à jour en temps réel",
     "reserve": "Réserver",
     "selected": "sélectionné(s)",
-    "months": ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"],
-    "days": ["L", "M", "M", "J", "V", "S", "D"],
+    "months": [
+      "Janvier",
+      "Février",
+      "Mars",
+      "Avril",
+      "Mai",
+      "Juin",
+      "Juillet",
+      "Août",
+      "Septembre",
+      "Octobre",
+      "Novembre",
+      "Décembre"
+    ],
+    "days": [
+      "L",
+      "M",
+      "M",
+      "J",
+      "V",
+      "S",
+      "D"
+    ],
     "error_select_date": "Veuillez sélectionner une date et au moins 1 billet",
     "error_select_tickets": "Veuillez sélectionner au moins un type de billet",
     "error_format_date": "Vérifiez le format de la date",
-    "guest_booking": "Réserver en tant qu'invité"
+    "guest_booking": "Réserver en tant qu'invité",
+    "proof_required": "* Justificatif demandé sur place pour les tarifs réduits",
+    "slots_after_date": "Les créneaux s'afficheront après sélection d'une date",
+    "availability_for": "Disponibilités pour le",
+    "recap_date": "Date",
+    "recap_tickets": "Nombre de billets",
+    "recap_total": "Total",
+    "recap_at": "à",
+    "modal_close": "Fermer la fenêtre",
+    "dispo_unavailable": "Disponibilités en temps réel indisponibles — affichage indicatif.",
+    "free": "Gratuit",
+    "free_price_recap": "0,00 €"
+  },
+  "jeu_hud": {
+    "level": "Niv.",
+    "keyboard_hint": "Déplacer : Z/Q/S/D ou flèches | Tirer : Espace | Turbo : Shift | Pause : P",
+    "mouse_hint": "Déplacer : Souris | Tirer : Clic gauche | Turbo : Shift | Pause : P",
+    "fullscreen_hint": "Cliquez dans le jeu pour activer le plein écran",
+    "fullscreen_aria": "Cliquez pour passer en plein écran",
+    "loading": "Chargement des assets...",
+    "pause": "PAUSE",
+    "pause_resume": "Appuiez sur P pour reprendre",
+    "controls_title": "Commandes",
+    "controls_move_keyboard": "Déplacer :",
+    "controls_move_keyboard_val": "Z/Q/S/D ou flèches",
+    "controls_move_mouse_val": "Déplacement souris",
+    "controls_shoot": "Tirer :",
+    "controls_shoot_keyboard_val": "Espace",
+    "controls_shoot_mouse_val": "Maintenir clic gauche",
+    "controls_turbo": "Turbo :",
+    "controls_turbo_val": "Shift",
+    "controls_pause": "Pause :",
+    "controls_pause_val": "Touche P",
+    "controls_play": "Jouer"
+  },
+  "errors": {
+    "server": "Impossible de contacter le serveur.",
+    "invalid_credentials": "Identifiants incorrects.",
+    "email_exists": "Cet email est déjà utilisé.",
+    "token_missing": "Session expirée, veuillez vous reconnecter.",
+    "token_expired": "Session expirée, veuillez vous reconnecter.",
+    "token_invalid": "Token invalide.",
+    "access_denied": "Accès refusé.",
+    "not_found": "Ressource introuvable.",
+    "validation": "Données invalides, veuillez vérifier le formulaire.",
+    "unknown": "Une erreur est survenue."
   },
   "sitemap": {
     "title_doc": "Plan du site - ALTER",
     "title": "Plan du site",
     "intro": "Cette page presente la structure globale du site. Elle est generee automatiquement depuis un script dedie et peut exclure certains types de contenus.",
     "excluded_types": "Types exclus actuellement:"
+  },
+  "game": {
+    "items": {
+      "replaces_weapon": {
+        "desc": "Remplace votre arme"
+      },
+      "repair_kit": {
+        "name": "Kit de réparation",
+        "desc": "Restaure 3 PV"
+      },
+      "engine": {
+        "name": "Moteur forgé",
+        "desc": "Vitesse max +30"
+      },
+      "turbo_booster": {
+        "name": "Booster turbo",
+        "desc": "Temps de turbo +0.2s"
+      },
+      "nitro": {
+        "name": "Nitro",
+        "desc": "Restaure tout le turbo"
+      },
+      "armor_plate": {
+        "name": "Plaque de blindage",
+        "desc": "+1 bouclier (max 4)"
+      },
+      "reinforced_armor": {
+        "name": "Blindage renforcé",
+        "desc": "+3 PV max"
+      },
+      "double_cannon": {
+        "name": "Double Canon",
+        "desc": "Remplace votre arme"
+      },
+      "fire_cone": {
+        "name": "Cône de feu",
+        "desc": "Remplace votre arme"
+      },
+      "laser": {
+        "name": "Laser",
+        "desc": "Remplace votre arme"
+      },
+      "heavy_cannon": {
+        "name": "Gros canon",
+        "desc": "Remplace votre arme"
+      },
+      "machine_gun": {
+        "name": "Mitrailleuse",
+        "desc": "Remplace votre arme"
+      },
+      "fire_rate": {
+        "name": "Cadence améliorée",
+        "desc": "Temps de recharge -50ms"
+      },
+      "extra_burst": {
+        "name": "Salve supplémentaire",
+        "desc": "+1 tir par salve"
+      },
+      "heavy_ammo": {
+        "name": "Munitions lourdes",
+        "desc": "+1 dégât par balle"
+      },
+      "wide_bullets": {
+        "name": "Balles larges",
+        "desc": "+2 taille des balles"
+      },
+      "microchip": {
+        "name": "Microchip avancé",
+        "desc": "+0.5 accélération"
+      },
+      "retro_thruster": {
+        "name": "Rétro-propulseur",
+        "desc": "Vitesse de recul +30"
+      },
+      "side_fins": {
+        "name": "Ailerons latéraux",
+        "desc": "Vitesse latérale +30"
+      },
+      "star_cannon": {
+        "name": "Star-canon",
+        "desc": "Remplace votre arme"
+      },
+      "tri_cannon": {
+        "name": "Tri-canon",
+        "desc": "Remplace votre arme"
+      },
+      "super_double_cannon": {
+        "name": "Super double canon",
+        "desc": "Remplace votre arme"
+      },
+      "phase_waller": {
+        "name": "Phase Waller",
+        "desc": "Remplace votre arme"
+      },
+      "metal_spikes": {
+        "name": "Pointes métalliques",
+        "desc": "Dégâts de contact +2"
+      },
+      "random_weapon": {
+        "name": "Arme aléatoire",
+        "desc": "Remplace votre arme"
+      },
+      "extra_weapon": {
+        "name": "Arme supplémentaire",
+        "desc": "Ajoute une arme au hasard"
+      },
+      "talisman": {
+        "name": "Talisman",
+        "desc": "+10% chance d'items rares"
+      },
+      "large_caliber": {
+        "name": "Gros calibre",
+        "desc": "Remplace votre arme"
+      },
+      "repulsion_field": {
+        "name": "Champ de répulsion",
+        "desc": "Remplace votre arme"
+      },
+      "disintegrator": {
+        "name": "Désintégrateur",
+        "desc": "Remplace votre arme"
+      },
+      "bounce_launcher": {
+        "name": "Lance-grenades rebondissantes",
+        "desc": "Remplace votre arme"
+      },
+      "homing_rifle": {
+        "name": "Fusil à têtes chercheuses",
+        "desc": "Remplace votre arme"
+      },
+      "ricochet_module": {
+        "name": "Module de ricochet",
+        "desc": "+1 ricochet"
+      },
+      "guidance_module": {
+        "name": "Module de guidage",
+        "desc": "Tirs téléguidés"
+      },
+      "bazooka": {
+        "name": "Bazooka mitrailleur",
+        "desc": "Remplace votre arme"
+      }
+    },
+    "weapons": {
+      "basic_laser": {
+        "name": "Laser basique",
+        "desc": "Tir simple en ligne droite."
+      },
+      "double_cannon": {
+        "name": "Double canon",
+        "desc": "Tire deux balles en parallèle."
+      },
+      "fire_cone": {
+        "name": "Cône de feu",
+        "desc": "Tir en éventail (3 directions)."
+      },
+      "enemy_basic": {
+        "name": "Tir ennemi basique",
+        "desc": "Tir simple vers le bas."
+      },
+      "enemy_double": {
+        "name": "Double tir ennemi",
+        "desc": "Deux balles parallèles vers le bas."
+      },
+      "boss_cone": {
+        "name": "Cône du boss",
+        "desc": "Tir en éventail triple, rapide."
+      },
+      "rapid_burst": {
+        "name": "Rafale rapide",
+        "desc": "Tir très rapide mais faible."
+      },
+      "heavy_cannon": {
+        "name": "Canon lourd",
+        "desc": "Tir lent mais dévastateur."
+      },
+      "fan_5dir": {
+        "name": "Éventail large",
+        "desc": "Arrose en éventail large (5 directions)."
+      },
+      "fan_4dir": {
+        "name": "Éventail large",
+        "desc": "Arrose en éventail large (4 directions)."
+      },
+      "fan_3dir": {
+        "name": "Éventail large",
+        "desc": "Arrose en éventail large (3 directions)."
+      },
+      "enemy_scout": {
+        "name": "Tir éclaireur",
+        "desc": "Tir rapide vers le bas."
+      },
+      "enemy_bomber": {
+        "name": "Tir bombardier",
+        "desc": "Trois tirs étalés."
+      },
+      "enemy_sniper": {
+        "name": "Tir de précision",
+        "desc": "Un seul tir puissant et précis."
+      },
+      "enemy_turret": {
+        "name": "Tourelle rotative",
+        "desc": "Salve tournante en spirale."
+      },
+      "laser": {
+        "name": "Laser",
+        "desc": "Laser faible mais continu."
+      },
+      "big_cannon": {
+        "name": "Gros canon",
+        "desc": "Cadence faible et gros dégâts."
+      },
+      "machine_gun": {
+        "name": "Mitrailleuse",
+        "desc": "Cadence élevée et dégâts modérés."
+      },
+      "double_cannon_bis": {
+        "name": "Double canon bis",
+        "desc": "Tire deux balles en parallèle."
+      },
+      "proton_pulser": {
+        "name": "Pulseur de protons",
+        "desc": "Tire des murs de projectiles."
+      },
+      "large_caliber": {
+        "name": "Gros calibre",
+        "desc": "Meilleure version du laser de base."
+      },
+      "repulsion_field": {
+        "name": "Champ de répulsion",
+        "desc": "Inflige des dégâts aux ennemis autour de vous."
+      },
+      "disintegrator": {
+        "name": "Désintégrateur",
+        "desc": "Apporte le chaos sur le champ de bataille."
+      },
+      "bounce_shot": {
+        "name": "Rebond simple",
+        "desc": "Tir simple, rebondit 2 fois sur les ennemis."
+      },
+      "homing_shot": {
+        "name": "Guidage simple",
+        "desc": "Tir simple, balles téléguidées."
+      },
+      "bazooka": {
+        "name": "Bazooka mitrailleur",
+        "desc": "Tir lent et massif."
+      }
+    },
+    "enemies": {
+      "punkmoto": {
+        "name": "Punk Moto"
+      },
+      "armedcar": {
+        "name": "Véhicule armé"
+      },
+      "tank": {
+        "name": "Tank"
+      },
+      "helicopter": {
+        "name": "Hélicoptère"
+      }
+    }
   }
 }

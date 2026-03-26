@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
+﻿import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/ReservationBillets.css';
@@ -70,7 +70,7 @@ export default function ReservationBillets() {
   const dispoSelectionnee = selectedTime ? (dispos[selectedTime] ?? null) : null;
   const placesRestantes = dispoSelectionnee?.disponibles ?? null;
 
-  // ── Fetch disponibilités quand une date est choisie ───────────────────────
+  // â”€â”€ Fetch disponibilitÃ©s quand une date est choisie â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   useEffect(() => {
     if (!selectedDate) {
       setDispos({});
@@ -92,19 +92,19 @@ export default function ReservationBillets() {
         setDisposChargees(true);
       })
       .catch((err) => {
-        console.warn("Disponibilités non chargées :", err.message);
+        console.warn("DisponibilitÃ©s non chargÃ©es :", err.message);
         const fallback = {};
         HORAIRES_DEFAUT.forEach(h => {
           fallback[h] = { heure: h, capacite: 45, reservees: 0, disponibles: 45, complet: false };
         });
         setDispos(fallback);
         setDisposChargees(false);
-        setErrorDispos("Disponibilités en temps réel indisponibles — affichage indicatif.");
+        setErrorDispos(t('reservation_billets.dispo_unavailable'));
       })
       .finally(() => setLoadingDispos(false));
   }, [selectedDate, formatDate]);
 
-  // ── Navigation calendrier ─────────────────────────────────────────────────
+  // â”€â”€ Navigation calendrier â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const prevMonth = () => {
     if (month === 0) { setMonth(11); setYear(y => y - 1); }
     else setMonth(m => m - 1);
@@ -122,14 +122,14 @@ export default function ReservationBillets() {
     setDisposChargees(false);
   };
 
-  // ── Sélection horaire ────────────────────────────────────────────────────
+  // â”€â”€ SÃ©lection horaire â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const handleSelectTime = (h) => {
     const d = dispos[h];
     if (loadingDispos || !d || d.complet) return;
     setSelectedTime(h);
   };
 
-  // ── Compteur billets ──────────────────────────────────────────────────────
+  // â”€â”€ Compteur billets â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const handleSetQte = (type, delta) => {
     setQteBillets(prev => {
       const next = Math.max(0, Math.min(10, (prev[type] || 0) + delta));
@@ -190,7 +190,7 @@ export default function ReservationBillets() {
     setShowModal(true);
   };
 
-  // ── Helpers UI ────────────────────────────────────────────────────────────
+  // â”€â”€ Helpers UI â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const getSlotClass = (h) => {
     if (loadingDispos) return "disabled";
     const d = dispos[h];
@@ -201,20 +201,20 @@ export default function ReservationBillets() {
   };
 
   const getSlotLabel = (h) => {
-    if (loadingDispos) return "…";
+    if (loadingDispos) return "â€¦";
     const d = dispos[h];
-    if (!d) return "— places";
+    if (!d) return "â€” places";
     if (d.complet) return "Complet";
     if (!disposChargees) return `${d.capacite} places`;
     return `${d.disponibles} place${d.disponibles > 1 ? "s" : ""}`;
   };
 
-  // Les horaires affichés par défaut (sans date sélectionnée) = slots vides
+  // Les horaires affichÃ©s par dÃ©faut (sans date sÃ©lectionnÃ©e) = slots vides
   const horairesAffiches = Object.keys(dispos).length > 0
     ? Object.keys(dispos)
     : HORAIRES_DEFAUT;
 
-  // Un créneau est sélectionnable uniquement si une date est choisie et le slot disponible
+  // Un crÃ©neau est sÃ©lectionnable uniquement si une date est choisie et le slot disponible
   const slotSelectionnable = (h) => {
     if (!selectedDate) return false;
     if (Object.keys(dispos).length === 0) return false;
@@ -233,7 +233,7 @@ export default function ReservationBillets() {
         <h1 className="billets-title">{t('reservation_billets.title')}</h1>
         <p className="billets-subtitle">{t('reservation_billets.subtitle')}</p>
 
-        {/* ── Bannière ── */}
+        {/* â”€â”€ BanniÃ¨re â”€â”€ */}
         <div className="billets-banner" style={{ backgroundImage: `url(${bannerImg})` }}>
           <div className="billets-banner-text">
             <h2>ALTER</h2>
@@ -241,19 +241,19 @@ export default function ReservationBillets() {
           </div>
         </div>
 
-        {/* ── Rappel des tarifs ── */}
+        {/* â”€â”€ Rappel des tarifs â”€â”€ */}
         <div className="billets-tarifs-intro">
           <span className="tarifs-intro-label">{t('reservation_billets.pricing_title')}:</span>
           {TYPES_BILLETS.map((ticket, i) => (
             <span key={ticket.type} className="tarifs-intro-item">
-              {ticket.label} — <strong>{ticket.prix === 0 ? t('reservation_billets.free_price') : `${ticket.prix.toFixed(2)} €`}</strong>
-              {i < TYPES_BILLETS.length - 1 && <span className="tarifs-sep"> · </span>}
+              {ticket.label} â€” <strong>{ticket.prix === 0 ? t('reservation_billets.free_price') : `${ticket.prix.toFixed(2)} â‚¬`}</strong>
+              {i < TYPES_BILLETS.length - 1 && <span className="tarifs-sep"> Â· </span>}
             </span>
           ))}
-          <span className="tarifs-note">* Justificatif demandé sur place pour les tarifs réduits</span>
+          <span className="tarifs-note">{t('reservation_billets.proof_required')}</span>
         </div>
 
-        {/* ══ Étape 1 : Horaire + Date dans un seul bloc ══ */}
+        {/* â•â• Ã‰tape 1 : Horaire + Date dans un seul bloc â•â• */}
         <div className="billets-step" aria-current={!selectedTime ? "step" : undefined}>
           <div className="billets-step-header">
             <span className="billets-step-num">1</span>
@@ -262,7 +262,7 @@ export default function ReservationBillets() {
 
           <div className="billets-section">
 
-            {/* ── Sous-étape A : Calendrier ── */}
+            {/* â”€â”€ Sous-Ã©tape A : Calendrier â”€â”€ */}
             <div className="billets-substep">
               <h3 className="billets-substep-title">
                 <span className="billets-substep-num">A</span>
@@ -301,20 +301,20 @@ export default function ReservationBillets() {
               </div>
             </div>
 
-            {/* ── Séparateur ── */}
+            {/* â”€â”€ SÃ©parateur â”€â”€ */}
             <div className="billets-substep-divider" />
 
-            {/* ── Sous-étape B : Horaires — bloqués si pas de date ── */}
+            {/* â”€â”€ Sous-Ã©tape B : Horaires â€” bloquÃ©s si pas de date â”€â”€ */}
             <div className={`billets-substep ${!selectedDate ? "billets-substep--locked" : ""}`}>
               <h3 className="billets-substep-title">
                 <span className="billets-substep-num">B</span>
                 {t('reservation_billets.choose_date')}
-                {!selectedDate && <span className="billets-substep-lock-hint">— {t('reservation_billets.step1_desc')}</span>}
+                {!selectedDate && <span className="billets-substep-lock-hint">â€” {t('reservation_billets.step1_desc')}</span>}
               </h3>
               <p className="billets-section-sub">
                 {selectedDate
-                  ? `Disponibilités pour le ${selectedDate} ${MOIS[month].toLowerCase()} ${year}`
-                  : "Les créneaux s'afficheront après sélection d'une date"}
+                  ? `${t('reservation_billets.availability_for')} ${selectedDate} ${MOIS[month].toLowerCase()} ${year}`
+                  : t('reservation_billets.slots_after_date')}
               </p>
 
               {errorDispos && (
@@ -352,7 +352,7 @@ export default function ReservationBillets() {
           </div>
         </div>
 
-        {/* ══ Étape 2 : Sélection billets ══ */}
+        {/* â•â• Ã‰tape 2 : SÃ©lection billets â•â• */}
         {selectedDate && selectedTime && (
           <div className="billets-step" aria-current={selectedTime ? "step" : undefined}>
             <div className="billets-step-header">
@@ -377,22 +377,22 @@ export default function ReservationBillets() {
               )}
 
               <div className="finaliser-box">
-                {TYPES_BILLETS.map(t => (
-                  <div key={t.type} className="billet-type-row">
+                {TYPES_BILLETS.map(ticket => (
+                  <div key={ticket.type} className="billet-type-row">
                     <div className="billet-type-info">
-                      <span className="billet-type-label">{t.label}</span>
+                      <span className="billet-type-label">{ticket.label}</span>
                       <span className="billet-type-prix">
-                        {t.prix === 0 ? "Gratuit" : `${t.prix.toFixed(2)} €`}
+                        {ticket.prix === 0 ? t('reservation_billets.free') : `${ticket.prix.toFixed(2)} â‚¬`}
                       </span>
                     </div>
                     <div className="places-counter">
                       <button
-                        onClick={() => handleSetQte(t.type, -1)}
-                        disabled={qteBillets[t.type] === 0}
-                      >−</button>
-                      <span>{qteBillets[t.type]}</span>
+                        onClick={() => handleSetQte(ticket.type, -1)}
+                        disabled={qteBillets[ticket.type] === 0}
+                      >âˆ’</button>
+                      <span>{qteBillets[ticket.type]}</span>
                       <button
-                        onClick={() => handleSetQte(t.type, +1)}
+                        onClick={() => handleSetQte(ticket.type, +1)}
                         disabled={
                           disposChargees && placesRestantes !== null && totalBillets >= placesRestantes
                         }
@@ -403,18 +403,18 @@ export default function ReservationBillets() {
 
                 <div className="finaliser-recap">
                   <div className="recap-row">
-                    <span>Date</span>
+                    <span>{t('reservation_billets.recap_date')}</span>
                     <span>
-                      {selectedDate} {MOIS[month].toLowerCase()} {year} à {selectedTime}
+                      {selectedDate} {MOIS[month].toLowerCase()} {year} {t('reservation_billets.recap_at')} {selectedTime}
                     </span>
                   </div>
                   <div className="recap-row">
-                    <span>Nombre de billets</span>
+                    <span>{t('reservation_billets.recap_tickets')}</span>
                     <span>{totalBillets}</span>
                   </div>
                   <div className="recap-row total">
-                    <span>Total</span>
-                    <span>{totalPrix === 0 ? "0,00 €" : `${totalPrix.toFixed(2)} €`}</span>
+                    <span>{t('reservation_billets.recap_total')}</span>
+                    <span>{totalPrix === 0 ? t('reservation_billets.free_price_recap') : `${totalPrix.toFixed(2)} â‚¬`}</span>
                   </div>
                 </div>
 
@@ -434,20 +434,20 @@ export default function ReservationBillets() {
 
       </main>
 
-      {/* ── Modal confirmation ── */}
+      {/* â”€â”€ Modal confirmation â”€â”€ */}
       {showModal && (
         <div className="modal-overlay">
           <div className="modal">
-            <button className="modal-close-icon" onClick={() => setShowModal(false)} aria-label="Fermer la fenêtre" title="Fermer">✕</button>
+            <button className="modal-close-icon" onClick={() => setShowModal(false)} aria-label={t('reservation_billets.modal_close')} title={t('reservation_billets.modal_close')}>âœ•</button>
             <div className="modal-content">
               <div className="modal-img">
                 <img src={logoNoirFond} alt="ALTER" />
               </div>
               <div className="modal-text">
                 <h3>{t('panier.articles')}</h3>
-                <p className="modal-expo">ALTER — {totalBillets} {t('reservation_billets.selected')}</p>
+                <p className="modal-expo">ALTER â€” {totalBillets} {t('reservation_billets.selected')}</p>
                 <p className="modal-expo" style={{ fontSize: "0.8rem", color: "#555" }}>
-                  {selectedDate} {MOIS[month].toLowerCase()} {year} à {selectedTime}
+                  {selectedDate} {MOIS[month].toLowerCase()} {year} {t('reservation_billets.recap_at')} {selectedTime}
                 </p>
                 <div className="modal-actions">
                   <button className="btn-dark" onClick={() => setShowModal(false)}>

@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
-import { Helmet } from 'react-helmet';
+﻿import { useState, useEffect } from "react";
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Paiement.css';
 import { API_BASE_URL } from '../config/api';
+import { translateError } from '../utils/translateError';
 
 const API = API_BASE_URL;
 
@@ -54,7 +55,7 @@ export default function Paiement() {
     if (token) headers["Authorization"] = `Bearer ${token}`;
 
     try {
-      // ── 1. Billets ─────────────────────────────────────────────────────
+      // â”€â”€ 1. Billets â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
       const billetItems = panier.filter(item => item.type !== 'produit');
       for (const item of billetItems) {
         const res = await fetch(`${API}/api/reservations`, {
@@ -71,13 +72,13 @@ export default function Paiement() {
         });
         const data = await res.json();
         if (!res.ok) {
-          setErreur(data.error || t('paiement.error_reservation'));
+          setErreur(translateError(data.error, t) || t('paiement.error_reservation'));
           setLoading(false);
           return;
         }
       }
 
-      // ── 2. Produits ────────────────────────────────────────────────────
+      // â”€â”€ 2. Produits â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
       const produitItems = panier.filter(item => item.type === 'produit');
       if (produitItems.length > 0) {
         const res = await fetch(`${API}/api/commandes`, {
@@ -93,13 +94,13 @@ export default function Paiement() {
         });
         const data = await res.json();
         if (!res.ok) {
-          setErreur(data.error || t('paiement.error_order'));
+          setErreur(translateError(data.error, t) || t('paiement.error_order'));
           setLoading(false);
           return;
         }
       }
 
-      // ── 3. Nettoyage & redirection ─────────────────────────────────────
+      // â”€â”€ 3. Nettoyage & redirection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
       localStorage.removeItem("panier");
       localStorage.removeItem("guest_email");
       localStorage.setItem("email_confirmation_simulee", "1");
@@ -141,7 +142,7 @@ export default function Paiement() {
 
                       {item.type !== 'produit' && item.date && (
                         <p className="paiement-detail">
-                          <i className="bi bi-calendar3"></i> {item.date} à {item.time}
+                          <i className="bi bi-calendar3"></i> {item.date} Ã  {item.time}
                         </p>
                       )}
 
@@ -162,21 +163,21 @@ export default function Paiement() {
                             }, {})
                           ).map(([type, qte]) => (
                             <li key={type}>
-                              {qte}× {LABEL_BILLET[type] ?? type.replace(/_/g, " ").toLowerCase()}
+                              {qte}Ã— {LABEL_BILLET[type] ?? type.replace(/_/g, " ").toLowerCase()}
                             </li>
                           ))}
                         </ul>
                       )}
                     </div>
                   </div>
-                  <span className="paiement-prix">{itemTotal(item).toFixed(2)} €</span>
+                  <span className="paiement-prix">{itemTotal(item).toFixed(2)} â‚¬</span>
                 </div>
               ))
             )}
 
             <div className="paiement-total">
               <span>Total</span>
-              <span>{total.toFixed(2)} €</span>
+              <span>{total.toFixed(2)} â‚¬</span>
             </div>
           </div>
 
@@ -193,7 +194,7 @@ export default function Paiement() {
             >
               {loading
                 ? t('paiement.processing')
-                : `${t('paiement.confirm_button')} — ${total.toFixed(2)} €`}
+                : `${t('paiement.confirm_button')} â€” ${total.toFixed(2)} â‚¬`}
             </button>
           </div>
 

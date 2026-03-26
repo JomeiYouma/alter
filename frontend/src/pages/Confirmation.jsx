@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Helmet } from 'react-helmet';
+﻿import { useState, useEffect } from "react";
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -104,7 +104,7 @@ export default function Confirmation() {
       <main className="confirmation-main">
         <div className="confirmation-box">
 
-          {/* ── En-tête succès ── */}
+          {/* â”€â”€ En-tÃªte succÃ¨s â”€â”€ */}
           <div className="confirmation-success">
             <div className="confirmation-success-icon">
               <i className="bi bi-check-lg"></i>
@@ -118,7 +118,7 @@ export default function Confirmation() {
             </p>
           </div>
 
-          {/* ── Cas invité ── */}
+          {/* â”€â”€ Cas invitÃ© â”€â”€ */}
           {isGuest ? (
             <div className="confirmation-guest">
               <i className="bi bi-person-circle"></i>
@@ -135,12 +135,12 @@ export default function Confirmation() {
               </div>
             </div>
           ) : loading ? (
-            <p className="empty">Chargement…</p>
+            <p className="empty">{t('confirmation.loading')}</p>
           ) : !hasContent ? (
-            <p className="empty">Aucune commande trouvée.</p>
+            <p className="empty">{t('confirmation.empty')}</p>
           ) : (
             <>
-              {/* ── Billets ── */}
+              {/* â”€â”€ Billets â”€â”€ */}
               {reservations.length > 0 && (
                 <section className="confirmation-section">
                   <h3 className="confirmation-section-title">
@@ -153,22 +153,22 @@ export default function Confirmation() {
                         <div className="confirmation-produit">
                           <div className="confirmation-img"></div>
                           <div className="confirmation-details">
-                            <p className="confirmation-nom">ALTER — Exposition Akira</p>
+                            <p className="confirmation-nom">{t('confirmation.expo_name')}</p>
 
                             {billets ? (
                               <ul className="confirmation-billets-list">
                                 {Object.entries(billets).map(([type, qte]) => (
                                   <li key={type}>
-                                    {qte}× {LABEL_BILLET[type] ?? type.replace(/_/g, " ").toLowerCase()}
+                                    {qte}Ã— {LABEL_BILLET[type] ?? type.replace(/_/g, " ").toLowerCase()}
                                   </li>
                                 ))}
                               </ul>
                             ) : (
-                              <p className="confirmation-tarif">{r.places} place{r.places > 1 ? "s" : ""}</p>
+                              <p className="confirmation-tarif">{r.places} {r.places > 1 ? t('confirmation.places') : t('confirmation.place')}</p>
                             )}
 
                             <p className="confirmation-prix">
-                              {r.total_prix != null ? `${parseFloat(r.total_prix).toFixed(2)} €` : "0,00 €"}
+                              {r.total_prix != null ? `${parseFloat(r.total_prix).toFixed(2)} â‚¬` : "0,00 â‚¬"}
                             </p>
                             <p className="confirmation-date">
                               <i className="bi bi-calendar3"></i> {formatDate(r.reservation_date)}
@@ -177,7 +177,7 @@ export default function Confirmation() {
                               <i className="bi bi-clock"></i> {r.reservation_time}
                             </p>
                             <p className="confirmation-places">
-                              <i className="bi bi-people"></i> {r.places} place{r.places > 1 ? "s" : ""}
+                              <i className="bi bi-people"></i> {r.places} {r.places > 1 ? t('confirmation.places') : t('confirmation.place')}
                             </p>
 
                             <div className="confirmation-btns">
@@ -189,27 +189,27 @@ export default function Confirmation() {
                         </div>
 
                         <div className="confirmation-infos">
-                          <h4>DÉTAIL</h4>
+                          <h4>{t('confirmation.detail')}</h4>
                           <div className="infos-row">
-                            <span>Référence :</span>
+                            <span>{t('confirmation.reference')}</span>
                             <span className="infos-ref">#{String(r.id).padStart(6, "0")}</span>
                           </div>
                           <div className="infos-row">
-                            <span>Date :</span>
+                            <span>{t('confirmation.date_label')}</span>
                             <span>{formatDate(r.reservation_date)}</span>
                           </div>
                           <div className="infos-row">
-                            <span>Créneau :</span>
+                            <span>{t('confirmation.slot_label')}</span>
                             <span>{r.reservation_time}</span>
                           </div>
                           <div className="infos-row">
-                            <span>Places :</span>
+                            <span>{t('confirmation.places_label')}</span>
                             <span>{r.places}</span>
                           </div>
                           <div className="infos-row infos-row-total">
-                            <span>Montant :</span>
+                            <span>{t('confirmation.amount_label')}</span>
                             <span>
-                              {r.total_prix != null ? `${parseFloat(r.total_prix).toFixed(2)} €` : "0,00 €"}
+                              {r.total_prix != null ? `${parseFloat(r.total_prix).toFixed(2)} â‚¬` : "0,00 â‚¬"}
                             </span>
                           </div>
                         </div>
@@ -219,7 +219,7 @@ export default function Confirmation() {
                 </section>
               )}
 
-              {/* ── Commandes boutique ── */}
+              {/* â”€â”€ Commandes boutique â”€â”€ */}
               {commandes.length > 0 && (
                 <section className="confirmation-section">
                   <h3 className="confirmation-section-title">
@@ -230,38 +230,38 @@ export default function Confirmation() {
                       <div className="confirmation-produit">
                         <div className="confirmation-img"></div>
                         <div className="confirmation-details">
-                          <p className="confirmation-nom">Boutique ALTER</p>
+                          <p className="confirmation-nom">{t('confirmation.shop_name')}</p>
                           {c.items && c.items.length > 0 && (
                             <ul className="confirmation-billets-list">
                               {c.items.map((item) => (
                                 <li key={item.id}>
-                                  {item.quantite}× {item.nom}
+                                  {item.quantite}Ã— {item.nom}
                                   <span style={{ color: '#888', marginLeft: '6px' }}>
-                                    ({parseFloat(item.prix_unitaire).toFixed(2)} €/u)
+                                    ({parseFloat(item.prix_unitaire).toFixed(2)} {t('confirmation.unit')})
                                   </span>
                                 </li>
                               ))}
                             </ul>
                           )}
                           <p className="confirmation-prix">
-                            {parseFloat(c.total_prix).toFixed(2)} €
+                            {parseFloat(c.total_prix).toFixed(2)} â‚¬
                           </p>
                         </div>
                       </div>
 
                       <div className="confirmation-infos">
-                        <h4>DÉTAIL</h4>
+                        <h4>{t('confirmation.detail')}</h4>
                         <div className="infos-row">
-                          <span>Référence :</span>
+                          <span>{t('confirmation.reference')}</span>
                           <span className="infos-ref">#{String(c.id).padStart(6, "0")}</span>
                         </div>
                         <div className="infos-row">
-                          <span>Statut :</span>
+                          <span>{t('confirmation.status_label')}</span>
                           <span>{c.statut}</span>
                         </div>
                         <div className="infos-row infos-row-total">
-                          <span>Montant :</span>
-                          <span>{parseFloat(c.total_prix).toFixed(2)} €</span>
+                          <span>{t('confirmation.amount_label')}</span>
+                          <span>{parseFloat(c.total_prix).toFixed(2)} â‚¬</span>
                         </div>
                       </div>
                     </div>

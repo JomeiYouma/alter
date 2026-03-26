@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react";
-import { Helmet } from 'react-helmet';
+﻿import { useState, useEffect } from "react";
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Panier.css';
 
-// Regroupe les billets d'un item par type → [{ type, qte, prixUnit }]
+// Regroupe les billets d'un item par type â†’ [{ type, qte, prixUnit }]
 function groupBillets(billets) {
   const acc = {};
   for (const b of billets) {
@@ -46,7 +46,7 @@ export default function Panier() {
     window.dispatchEvent(new Event("panierUpdated"));
   };
 
-  // Supprime par id + type pour éviter toute collision entre produits et billets
+  // Supprime par id + type pour Ã©viter toute collision entre produits et billets
   const removeItem = (id, type) => {
     syncPanier(panier.filter(item => !(item.id === id && item.type === type)));
   };
@@ -75,7 +75,7 @@ export default function Panier() {
     return acc + parseFloat(item.prix);
   }, 0);
 
-  // Nombre total d'articles (unités, pas lignes)
+  // Nombre total d'articles (unitÃ©s, pas lignes)
   const totalArticles = panier.reduce((acc, item) => {
     if (item.type === 'produit') return acc + (item.quantite || 1);
     return acc + (item.places || 1);
@@ -131,7 +131,7 @@ export default function Panier() {
           {panier.length > 0 && (
             <div className="panier-total-row">
               <span>{t('panier.total')}</span>
-              <span>{total.toFixed(2)} €</span>
+              <span>{total.toFixed(2)} â‚¬</span>
             </div>
           )}
 
@@ -150,7 +150,7 @@ export default function Panier() {
         </div>
       </main>
 
-      {/* ── Modal auth / invité ── */}
+      {/* â”€â”€ Modal auth / invitÃ© â”€â”€ */}
       {showAuth && (
         <div className="modal-overlay">
           <div className="modal-auth">
@@ -169,7 +169,7 @@ export default function Panier() {
                 <i className="bi bi-person-circle"></i>
                 <div>
                   <p className="modal-auth-option-title">{t('auth.login_button')}</p>
-                  <p className="modal-auth-option-desc">Accédez à votre historique et gérez vos réservations</p>
+                  <p className="modal-auth-option-desc">{t('panier.auth_login_desc')}</p>
                 </div>
               </div>
               <div className="modal-auth-option-actions">
@@ -178,14 +178,14 @@ export default function Panier() {
               </div>
             </div>
 
-            <div className="modal-auth-separator"><span>ou</span></div>
+            <div className="modal-auth-separator"><span>{t('panier.or')}</span></div>
 
             <div className="modal-auth-option">
               <div className="modal-auth-option-header">
                 <i className="bi bi-envelope"></i>
                 <div>
                   <p className="modal-auth-option-title">{t('panier.guest_continue')}</p>
-                  <p className="modal-auth-option-desc">Recevez votre confirmation par email sans créer de compte</p>
+                  <p className="modal-auth-option-desc">{t('panier.auth_guest_desc')}</p>
                 </div>
               </div>
               <div className="modal-auth-guest-form">
@@ -215,17 +215,17 @@ export default function Panier() {
         </div>
       )}
 
-      {/* ── Modal CGV ── */}
+      {/* â”€â”€ Modal CGV â”€â”€ */}
       {showCGV && (
         <div className="modal-overlay">
           <div className="modal-cgv">
             <h3>{t('panier.cgv_title')}</h3>
-            <h4>Conditions générales de vente de billets en ligne</h4>
+            <h4>{t('panier.cgv_subtitle')}</h4>
             <div className="cgv-text">
               <p>Lorem ipsum dolor sit amet consectetur. Euismod sed diam tortor sollicitudin scelerisque turpis. Viverra tellus erat mi porttitor in id condimentum enim. Eu neque gravida quam laoreet enim dolor a habitant.</p>
             </div>
             <div className="cgv-actions">
-              <button className="btn-dark" onClick={() => setShowCGV(false)}>Retour</button>
+              <button className="btn-dark" onClick={() => setShowCGV(false)}>{t('panier.back')}</button>
               <button className="btn-green" onClick={() => {
                 setShowCGV(false);
                 window.location.href = "/paiement";
@@ -242,7 +242,7 @@ export default function Panier() {
   );
 }
 
-// ── Ligne PRODUIT ──────────────────────────────────────────────────────────
+// â”€â”€ Ligne PRODUIT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function RowProduit({ item, onUpdate, onRemove, t }) {
   const qty   = item.quantite || 1;
   const total = (parseFloat(item.prix) * qty).toFixed(2);
@@ -257,19 +257,19 @@ function RowProduit({ item, onUpdate, onRemove, t }) {
         </div>
       </div>
 
-      <div className="panier-date"><p>—</p></div>
+      <div className="panier-date"><p>â€”</p></div>
 
       <div className="panier-detail-col">
         <div className="panier-qty">
-          <button onClick={() => onUpdate(item.id, -1)}>−</button>
+          <button onClick={() => onUpdate(item.id, -1)}>âˆ’</button>
           <span>{qty}</span>
           <button onClick={() => onUpdate(item.id, +1)}>+</button>
         </div>
-        <span className="panier-prix-unit">{parseFloat(item.prix).toFixed(2)} € / unité</span>
+        <span className="panier-prix-unit">{parseFloat(item.prix).toFixed(2)} â‚¬ / unitÃ©</span>
       </div>
 
       <div className="panier-total-col">
-        <span className="panier-total">{total} €</span>
+        <span className="panier-total">{total} â‚¬</span>
         <button className="panier-remove" onClick={() => onRemove(item.id, 'produit')} title={t('panier.remove')}>
           <i className="bi bi-trash"></i>
         </button>
@@ -278,7 +278,7 @@ function RowProduit({ item, onUpdate, onRemove, t }) {
   );
 }
 
-// ── Ligne BILLET ───────────────────────────────────────────────────────────
+// â”€â”€ Ligne BILLET â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function RowBillet({ item, onRemove, t }) {
   const LABEL_BILLET = getLabelBillet(t);
   const grouped = item.billets && item.billets.length > 0
@@ -291,12 +291,12 @@ function RowBillet({ item, onRemove, t }) {
         <div className="panier-img"></div>
         <div>
           <p className="panier-nom">{item.nom}</p>
-          <p className="panier-tarif">Billet d'entrée</p>
+          <p className="panier-tarif">Billet d'entrÃ©e</p>
         </div>
       </div>
 
       <div className="panier-date">
-        <p>{item.date || '—'}</p>
+        <p>{item.date || 'â€”'}</p>
         <p>{item.time || ''}</p>
       </div>
 
@@ -305,7 +305,7 @@ function RowBillet({ item, onRemove, t }) {
           <ul className="panier-billets-list">
             {grouped.map(b => (
               <li key={b.type}>
-                <span className="billet-qte">{b.qte}×</span>
+                <span className="billet-qte">{b.qte}Ã—</span>
                 <span className="billet-label">
                   {LABEL_BILLET[b.type] ?? b.type.replace(/_/g, ' ').toLowerCase()}
                 </span>
@@ -327,12 +327,12 @@ function RowBillet({ item, onRemove, t }) {
               <li key={b.type}>
                 {parseFloat(b.prixUnit) === 0
                   ? <span className="billet-gratuit">Gratuit</span>
-                  : `${(parseFloat(b.prixUnit) * b.qte).toFixed(2)} €`}
+                  : `${(parseFloat(b.prixUnit) * b.qte).toFixed(2)} â‚¬`}
               </li>
             ))}
           </ul>
         )}
-        <span className="panier-total">{parseFloat(item.prix).toFixed(2)} €</span>
+        <span className="panier-total">{parseFloat(item.prix).toFixed(2)} â‚¬</span>
         <button className="panier-remove" onClick={() => onRemove(item.id, 'billet')} title={t('panier.remove')}>
           <i className="bi bi-trash"></i>
         </button>

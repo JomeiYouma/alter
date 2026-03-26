@@ -9,7 +9,8 @@ import Level from '../classes/Level.js'
 import World from '../classes/World.js'
 
 const world1 = new World({
-  name: 'Monde 1 - Fuite vers la base',
+  name: 'Monde 1 — Fuite vers la base',
+  nameKey: 'world.world1_name',
   levels: [
     // ── Niveau 1 : Échauffement ──────────────────────────────
     new Level({

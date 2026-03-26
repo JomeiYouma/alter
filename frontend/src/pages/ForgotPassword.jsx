@@ -1,10 +1,11 @@
-import { useState } from "react";
-import { Helmet } from 'react-helmet';
+﻿import { useState } from "react";
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Auth.css';
 import { API_BASE_URL } from '../config/api';
+import { translateError } from '../utils/translateError';
 
 const API = API_BASE_URL;
 
@@ -24,7 +25,7 @@ export default function ForgotPassword() {
         body: JSON.stringify({ email }),
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || t('auth.error')); return; }
+      if (!res.ok) { setError(translateError(data.error, t)); return; }
       setSuccess(t('auth.forgot_success'));
     } catch {
       setError(t('auth.error_server'));

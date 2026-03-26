@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Admin.css';
 import { API_BASE_URL } from '../config/api';
+import { translateError } from '../utils/translateError';
 
 const API = API_BASE_URL;
 
@@ -67,7 +68,7 @@ export default function Admin() {
         body: JSON.stringify({ id, role: newRole })
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || t('admin.error_role_update')); return; }
+      if (!res.ok) { setError(translateError(data.error, t) || t('admin.error_role_update')); return; }
       setSuccess(t('admin.success_role_updated'));
       fetchUsers();
     } catch { setError(t('admin.error_role_update')); }
@@ -83,7 +84,7 @@ export default function Admin() {
         body: JSON.stringify({ id })
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || t('admin.error_delete')); return; }
+      if (!res.ok) { setError(translateError(data.error, t) || t('admin.error_delete')); return; }
       setSuccess(t('admin.success_user_deleted'));
       fetchUsers();
     } catch { setError(t('admin.error_delete')); }
@@ -161,7 +162,7 @@ export default function Admin() {
               </div>
             )}
 
-            {/* Réservations */}
+            {/* RÃ©servations */}
             {activeTab === 'reservations' && (
               <div className="admin-section">
                 <h2>{t('admin.all_reservations')}</h2>

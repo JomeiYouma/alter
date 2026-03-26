@@ -18,11 +18,11 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: 'fr', // Base language
-    fallbackLng: 'fr', // Fallback language
+    lng: localStorage.getItem('lang') || 'fr', // Restored language or default FR
+    fallbackLng: 'fr',
 
     interpolation: {
-      escapeValue: false // React already escapes values to prevent XSS
+      escapeValue: false
     }
   });
 

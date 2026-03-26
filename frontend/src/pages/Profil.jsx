@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Profil.css';
 import { API_BASE_URL, APP_ORIGIN } from '../config/api';
+import { translateError } from '../utils/translateError';
 
 const API = API_BASE_URL;
 
@@ -23,7 +24,7 @@ export default function Profil() {
   const [photoPreview, setPhotoPreview] = useState(null);
   const [editMode, setEditMode] = useState(false);
 
-  const email = localStorage.getItem("email") || "—";
+  const email = localStorage.getItem("email") || "â€”";
   const role = localStorage.getItem("role") || "user";
   const token = localStorage.getItem("token");
 
@@ -106,7 +107,7 @@ export default function Profil() {
         body: formData
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || t('auth.error_server')); return; }
+      if (!res.ok) { setError(translateError(data.error, t)); return; }
       setSuccess(t('profil.success_profile_updated'));
       setEditMode(false);
       localStorage.setItem("nom", data.user.nom || "");
@@ -134,7 +135,7 @@ export default function Profil() {
         body: JSON.stringify({ password })
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || t('auth.error_server')); return; }
+      if (!res.ok) { setError(translateError(data.error, t)); return; }
       setSuccess(t('profil.success_password_updated'));
       setPassword("");
       setConfirm("");
@@ -155,7 +156,7 @@ export default function Profil() {
         handleLogout();
       } else {
         const data = await res.json();
-        setError(data.error || t('profil.error_deleting_account'));
+        setError(translateError(data.error, t));
       }
     } catch {
       setError(t('profil.error_server_contact'));
@@ -192,7 +193,7 @@ export default function Profil() {
                 </div>
               )}
             </div>
-            <p className="profil-nom">{nom && prenom ? `${prenom} ${nom}` : "—"}</p>
+            <p className="profil-nom">{nom && prenom ? `${prenom} ${nom}` : "â€”"}</p>
             <p className="profil-email">{email}</p>
             <span className={`profil-role ${role === 'admin' ? 'admin' : ''}`}>
               {role === 'admin' ? t('admin.admin') : t('admin.user')}
@@ -242,11 +243,11 @@ export default function Profil() {
                   <>
                     <div className="info-row">
                       <span className="info-label">{t('profil.lastname')}</span>
-                      <span className="info-value">{nom || "—"}</span>
+                      <span className="info-value">{nom || "â€”"}</span>
                     </div>
                     <div className="info-row">
                       <span className="info-label">{t('profil.firstname')}</span>
-                      <span className="info-value">{prenom || "—"}</span>
+                      <span className="info-value">{prenom || "â€”"}</span>
                     </div>
                     <div className="info-row">
                       <span className="info-label">{t('profil.email')}</span>
@@ -290,7 +291,7 @@ export default function Profil() {
                       <label>{t('profil.firstname')}</label>
                       <div className="photo-upload">
                         {photoPreview && (
-                          <img src={photoPreview} alt="Aperçu" className="photo-preview" />
+                          <img src={photoPreview} alt="AperÃ§u" className="photo-preview" />
                         )}
                         <label className="btn-upload" htmlFor="photo-input">
                           <i className="bi bi-camera"></i> {t('profil.modify')}
@@ -322,7 +323,7 @@ export default function Profil() {
               </div>
             )}
 
-            {/* Réservations */}
+            {/* RÃ©servations */}
             {activeTab === 'reservations' && (
               <div className="profil-section">
                 <h2>{t('profil.my_reservations_title')}</h2>

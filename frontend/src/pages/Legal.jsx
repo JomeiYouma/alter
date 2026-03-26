@@ -1,57 +1,70 @@
-import React, { useRef, useEffect } from 'react';
-import { Helmet } from 'react-helmet';
+﻿import React, { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
-import { gsap } from 'gsap';
+import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
+import './css/Legal.css';
 
 export default function Legal() {
   const { t } = useTranslation();
-  const boxRef = useRef(null);
 
   useEffect(() => {
     document.title = t('legal.title_doc');
   }, [t]);
 
-  useEffect(() => {
-    // Animation GSAP basique sur un élément "3D" CSS
-    gsap.to(boxRef.current, {
-      rotationX: 360,
-      rotationY: 360,
-      duration: 3,
-      repeat: -1,
-      ease: "power1.inOut",
-      yoyo: true
-    });
-  }, []);
-
   return (
-    <div style={{ padding: '50px', maxWidth: '800px', margin: '0 auto' }}>
+    <>
       <Helmet>
         <title>{t('legal.title_doc')}</title>
       </Helmet>
-      <h1>{t('legal.title')}</h1>
-      <p style={{ marginTop: '20px', lineHeight: '1.6' }}>
-        <strong>{t('legal.editor')}</strong> {t('legal.editor_val')}<br />
-        <strong>{t('legal.hosting')}</strong> {t('legal.hosting_val')}<br />
-        <strong>{t('legal.property')}</strong> {t('legal.property_val')}
-      </p>
 
-      <div style={{ marginTop: '50px', display: 'flex', justifyContent: 'center' }}>
-        <div style={{ perspective: '800px' }}>
-          <div 
-            ref={boxRef} 
-            style={{ 
-              width: '100px', 
-              height: '100px', 
-              backgroundColor: 'var(--accent-color)', 
-              boxShadow: '0 0 20px rgba(230, 57, 70, 0.5)',
-              transformStyle: 'preserve-3d'
-            }}
-          ></div>
-        </div>
+      <div className="dark-page">
+        <Navbar />
       </div>
-      <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '0.8rem', opacity: 0.7 }}>
-        {t('legal.animated_element')}
-      </p>
-    </div>
+
+      <main className="legal-main">
+        <div className="legal-container">
+          <h1 className="legal-title">{t('legal.title')}</h1>
+          
+          <section className="legal-section">
+            <h2>{t('legal.section1_title')}</h2>
+            <p>{t('legal.section1_text1')}</p>
+            <p className="legal-address">{t('legal.section1_text2')}</p>
+            <p className="legal-siret">{t('legal.section1_text3')}</p>
+          </section>
+
+          <section className="legal-section">
+            <h2>{t('legal.section2_title')}</h2>
+            <p>{t('legal.section2_text')}</p>
+          </section>
+
+          <section className="legal-section">
+            <h2>{t('legal.section3_title')}</h2>
+            <p className="legal-address">{t('legal.section3_text')}</p>
+          </section>
+
+          <section className="legal-section">
+            <h2>{t('legal.section4_title')}</h2>
+            <h3>{t('legal.section4_subtitle1')}</h3>
+            <p>{t('legal.section4_text1')}</p>
+            <p>{t('legal.section4_text2')}</p>
+            <p>{t('legal.section4_text3')}</p>
+          </section>
+
+          <section className="legal-section">
+            <h2>{t('legal.section5_title')}</h2>
+            <p>{t('legal.section5_text')}</p>
+          </section>
+
+          <section className="legal-section">
+            <h2>{t('legal.section6_title')}</h2>
+            <p>{t('legal.section6_text')}</p>
+          </section>
+
+        </div>
+      </main>
+
+      <Footer />
+    </>
   );
 }

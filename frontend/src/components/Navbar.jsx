@@ -29,6 +29,7 @@ export default function Navbar() {
   const toggleLanguage = () => {
     const newLang = i18n.language === 'fr' || i18n.language === 'fr-FR' ? 'en' : 'fr';
     i18n.changeLanguage(newLang);
+    localStorage.setItem('lang', newLang);
   };
 
   // Ferme le menu mobile si la route change

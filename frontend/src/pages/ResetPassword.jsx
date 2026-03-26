@@ -1,11 +1,12 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Auth.css';
 import { API_BASE_URL } from '../config/api';
+import { translateError } from '../utils/translateError';
 
 const API = API_BASE_URL;
 
@@ -31,7 +32,7 @@ export default function ResetPassword() {
         body: JSON.stringify({ token, password }),
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || t('auth.error')); return; }
+      if (!res.ok) { setError(translateError(data.error, t)); return; }
       setSuccess(t('auth.success_reset'));
       setTimeout(() => window.location.href = "/login", 2000);
     } catch {

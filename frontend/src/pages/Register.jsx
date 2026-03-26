@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
-import { Helmet } from 'react-helmet';
+﻿import { useEffect, useState } from "react";
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import './css/Auth.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { API_BASE_URL } from '../config/api';
+import { translateError } from '../utils/translateError';
 
 const API = API_BASE_URL;
 
@@ -40,7 +41,7 @@ export default function Register() {
         body: JSON.stringify({ email, password, nom: nom.toUpperCase(), prenom }),
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || t('auth.error_registration')); return; }
+      if (!res.ok) { setError(translateError(data.error, t)); return; }
       setSuccess(t('auth.success_account'));
       setTimeout(() => window.location.href = "/login", 2000);
     } catch {
@@ -56,7 +57,7 @@ export default function Register() {
       <Navbar />
       <div className="auth-container">
 
-                {/* Glows décoratifs */}
+                {/* Glows dÃ©coratifs */}
         <div className="glow glow-top-left"></div>
         <div className="glow glow-bottom-right"></div>
 

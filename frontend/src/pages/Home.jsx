@@ -1,4 +1,4 @@
-// ============================================================
+﻿// ============================================================
 // PAGE HOME
 // ============================================================
 
@@ -260,20 +260,20 @@ export default function Home() {
           {/* Tagline + infos expo en flux normal sous le logo */}
           <div className="home__text-block">
             <p className="home__tagline">
-              {t('home.tagline', "Comment décrire une société en observant sa technologie ?")}
+              {t('home.tagline', "Comment dÃ©crire une sociÃ©tÃ© en observant sa technologie ?")}
             </p>
             <p className="home__expo-info">
               <span className="home__expo-name">{t('home.expo_name', "Exposition Akira")}</span>
-              <span className="home__expo-sep">·</span>
-              {t('home.date', "À partir du 25 mars")}
-              <span className="home__expo-sep">·</span>
-              {t('home.time', "Tous les jours · 9h–19h")}
+              <span className="home__expo-sep">Â·</span>
+              {t('home.date', "Ã€ partir du 25 mars")}
+              <span className="home__expo-sep">Â·</span>
+              {t('home.time', "Tous les jours Â· 9hâ€“19h")}
             </p>
           </div>
 
           <div className="home__cta-buttons">
             <Link to="/reservation/billets" className="btn-reserve">
-              {t('home.reserver', "RÉSERVER MA VISITE")}
+              {t('home.reserver', "RÃ‰SERVER MA VISITE")}
             </Link>
           </div>
 
