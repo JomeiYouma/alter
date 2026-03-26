@@ -3,6 +3,7 @@
 // ============================================================
 
 import React, { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import './css/CartelOverlay.css';
 import NavButton from './NavButton';
 
@@ -10,6 +11,7 @@ import NavButton from './NavButton';
  * @param {{ cartel: object, visible: boolean, index: number, total: number }} props
  */
 export default function CartelOverlay({ cartel, visible, index, total, onPrev, onNext, isLast }) {
+  const { t } = useTranslation();
   const ref = useRef(null);
   const timerRef = useRef(null);
 
@@ -49,7 +51,7 @@ export default function CartelOverlay({ cartel, visible, index, total, onPrev, o
       {/* Header HUD */}
       <div className="co__header">
         <div className="co__play-icon" />
-        <p className="co__label">Transmission</p>
+        <p className="co__label">{t('cartel_overlay.transmission', "Transmission")}</p>
         <span className="co__index">
           {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
         </span>

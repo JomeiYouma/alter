@@ -1,17 +1,12 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { Helmet } from 'react-helmet';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Paiement.css';
 import { API_BASE_URL } from '../config/api';
 
 const API = API_BASE_URL;
-
-const LABEL_BILLET = {
-  PLEIN_TARIF:         "Plein tarif",
-  MOINS_18:            "Tarif -18 ans",
-  DIX_HUIT_VINGTCINQ:  "18–25 ans",
-  HANDICAP:            "Tarif handicap",
-};
 
 function itemTotal(item) {
   if (item.type === 'produit') return parseFloat(item.prix) * (item.quantite || 1);
@@ -24,8 +19,20 @@ function itemQte(item) {
 }
 
 export default function Paiement() {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [erreur,  setErreur]  = useState("");
+
+  useEffect(() => {
+    document.title = t('paiement.title_doc');
+  }, [t]);
+
+  const getLABEL_BILLET = () => ({
+    PLEIN_TARIF:         t('informations.plein_tarif'),
+    MOINS_18:            t('informations.tarif_mineur'),
+    DIX_HUIT_VINGTCINQ:  t('informations.tarif_25'),
+    HANDICAP:            t('informations.tarif_handicap'),
+  });
 
   const panier = JSON.parse(localStorage.getItem("panier") || "[]");
   const total  = panier.reduce((acc, item) => acc + itemTotal(item), 0);
@@ -38,7 +45,7 @@ export default function Paiement() {
       window.location.href = "/login";
       return;
     }
-    if (panier.length === 0) { setErreur("Votre panier est vide."); return; }
+    if (panier.length === 0) { setErreur(t('paiement.error_empty')); return; }
 
     setLoading(true);
     setErreur("");
@@ -64,7 +71,7 @@ export default function Paiement() {
         });
         const data = await res.json();
         if (!res.ok) {
-          setErreur(data.error || "Erreur lors de la réservation.");
+          setErreur(data.error || t('paiement.error_reservation'));
           setLoading(false);
           return;
         }
@@ -86,7 +93,7 @@ export default function Paiement() {
         });
         const data = await res.json();
         if (!res.ok) {
-          setErreur(data.error || "Erreur lors de la commande produits.");
+          setErreur(data.error || t('paiement.error_order'));
           setLoading(false);
           return;
         }
@@ -100,25 +107,30 @@ export default function Paiement() {
       window.location.href = "/confirmation";
 
     } catch {
-      setErreur("Impossible de contacter le serveur.");
+      setErreur(t('paiement.error_server'));
       setLoading(false);
     }
   };
 
+  const LABEL_BILLET = getLABEL_BILLET();
+
   return (
     <>
+      <Helmet>
+        <title>{t('paiement.title_doc')}</title>
+      </Helmet>
       <Navbar />
       <main className="paiement-main">
         <div className="paiement-box">
 
-          <h2>Récapitulatif de commande</h2>
+          <h2>{t('paiement.recap_title')}</h2>
           <p className="paiement-info-text">
-            Verifiez votre commande avant de confirmer. La confirmation email est simulee sur l'interface.
+            {t('paiement.info_text')}
           </p>
 
           <div className="paiement-recap">
             {panier.length === 0 ? (
-              <p className="empty">Votre panier est vide.</p>
+              <p className="empty">{t('paiement.error_empty')}</p>
             ) : (
               panier.map(item => (
                 <div key={item.id} className="paiement-row">
@@ -136,8 +148,8 @@ export default function Paiement() {
                       <p className="paiement-detail">
                         <i className={item.type === 'produit' ? "bi bi-box" : "bi bi-people"}></i>
                         {item.type === 'produit'
-                          ? ` ${itemQte(item)} article${itemQte(item) > 1 ? "s" : ""}`
-                          : ` ${itemQte(item)} place${itemQte(item) > 1 ? "s" : ""}`
+                          ? ` ${itemQte(item)} ${itemQte(item) > 1 ? t('panier.articles') : t('panier.article')}`
+                          : ` ${itemQte(item)} ${itemQte(item) > 1 ? t('panier.places') : t('panier.place')}`
                         }
                       </p>
 
@@ -172,7 +184,7 @@ export default function Paiement() {
 
           <div className="paiement-actions">
             <button className="btn-dark" onClick={() => window.location.href = "/panier"}>
-              <i className="bi bi-arrow-left"></i> Retour au panier
+              <i className="bi bi-arrow-left"></i> {t('paiement.recap_title')}
             </button>
             <button
               className="btn-green"
@@ -180,8 +192,8 @@ export default function Paiement() {
               disabled={loading || panier.length === 0}
             >
               {loading
-                ? "Traitement en cours…"
-                : `Confirmer ma commande — ${total.toFixed(2)} €`}
+                ? t('paiement.processing')
+                : `${t('paiement.confirm_button')} — ${total.toFixed(2)} €`}
             </button>
           </div>
 

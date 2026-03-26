@@ -1,14 +1,9 @@
 import { useState, useEffect } from "react";
+import { Helmet } from 'react-helmet';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Panier.css';
-
-const LABEL_BILLET = {
-  PLEIN_TARIF:         "Plein tarif",
-  MOINS_18:            "Tarif -18 ans",
-  DIX_HUIT_VINGTCINQ:  "18–25 ans",
-  HANDICAP:            "Tarif handicap",
-};
 
 // Regroupe les billets d'un item par type → [{ type, qte, prixUnit }]
 function groupBillets(billets) {
@@ -22,7 +17,17 @@ function groupBillets(billets) {
   return Object.values(acc);
 }
 
+function getLabelBillet(t) {
+  return {
+    PLEIN_TARIF:         t('informations.plein_tarif'),
+    MOINS_18:            t('informations.tarif_mineur'),
+    DIX_HUIT_VINGTCINQ:  t('informations.tarif_25'),
+    HANDICAP:            t('informations.tarif_handicap'),
+  };
+}
+
 export default function Panier() {
+  const { t } = useTranslation();
   const [panier, setPanier]             = useState([]);
   const [showCGV, setShowCGV]           = useState(false);
   const [showAuth, setShowAuth]         = useState(false);
@@ -30,9 +35,10 @@ export default function Panier() {
   const [guestEmailError, setGuestEmailError] = useState("");
 
   useEffect(() => {
+    document.title = t('panier.title_doc');
     const stored = JSON.parse(localStorage.getItem("panier") || "[]");
     setPanier(stored);
-  }, []);
+  }, [t]);
 
   const syncPanier = (updated) => {
     setPanier(updated);
@@ -51,7 +57,7 @@ export default function Panier() {
     const currentQty = item.quantite || 1;
 
     if (currentQty <= 1 && delta === -1) {
-      if (window.confirm("Voulez-vous supprimer cet article du panier ?")) {
+      if (window.confirm(t('panier.confirm_remove'))) {
         removeItem(id, 'produit');
       }
       return;
@@ -83,23 +89,26 @@ export default function Panier() {
 
   return (
     <>
+      <Helmet>
+        <title>{t('panier.title_doc')}</title>
+      </Helmet>
       <Navbar />
       <main className="panier-main">
         <div className="panier-box">
 
           <div className="panier-header">
-            <h2>Mon panier <span className="panier-count">{totalArticles}</span></h2>
+            <h2>{t('panier.title')} <span className="panier-count">{totalArticles}</span></h2>
           </div>
 
           <div className="panier-table-header">
-            <span>Produit</span>
-            <span>Date</span>
-            <span>Détail</span>
-            <span>Total</span>
+            <span>{t('panier.product')}</span>
+            <span>{t('panier.date')}</span>
+            <span>{t('panier.detail')}</span>
+            <span>{t('panier.total')}</span>
           </div>
 
           {panier.length === 0 ? (
-            <p className="panier-empty">Votre panier est vide.</p>
+            <p className="panier-empty">{t('panier.empty')}</p>
           ) : (
             panier.map(item =>
               item.type === 'produit'
@@ -108,32 +117,34 @@ export default function Panier() {
                     item={item}
                     onUpdate={updateQuantite}
                     onRemove={removeItem}
+                    t={t}
                   />
                 : <RowBillet
                     key={`billet-${item.id}`}
                     item={item}
                     onRemove={removeItem}
+                    t={t}
                   />
             )
           )}
 
           {panier.length > 0 && (
             <div className="panier-total-row">
-              <span>Total</span>
+              <span>{t('panier.total')}</span>
               <span>{total.toFixed(2)} €</span>
             </div>
           )}
 
           <div className="panier-footer">
             <button className="btn-dark" onClick={() => window.location.href = '/reservation/billets'}>
-              Continuer mes achats
+              {t('panier.confirm')}
             </button>
             <button
               className="btn-green"
               onClick={handleValider}
               disabled={panier.length === 0}
             >
-              Valider mon panier
+              {t('panier.confirm')}
             </button>
           </div>
         </div>
@@ -150,20 +161,20 @@ export default function Panier() {
               <i className="bi bi-x-lg"></i>
             </button>
 
-            <h3>Finaliser ma commande</h3>
-            <p className="modal-auth-sub">Choisissez comment continuer</p>
+            <h3>{t('auth_required_title')}</h3>
+            <p className="modal-auth-sub">{t('panier.auth_required_desc')}</p>
 
             <div className="modal-auth-option">
               <div className="modal-auth-option-header">
                 <i className="bi bi-person-circle"></i>
                 <div>
-                  <p className="modal-auth-option-title">Se connecter ou créer un compte</p>
+                  <p className="modal-auth-option-title">{t('auth.login_button')}</p>
                   <p className="modal-auth-option-desc">Accédez à votre historique et gérez vos réservations</p>
                 </div>
               </div>
               <div className="modal-auth-option-actions">
-                <button className="btn-dark"    onClick={() => window.location.href = '/login'}>Se connecter</button>
-                <button className="btn-outline" onClick={() => window.location.href = '/register'}>Créer un compte</button>
+                <button className="btn-dark"    onClick={() => window.location.href = '/login'}>{t('auth.login_button')}</button>
+                <button className="btn-outline" onClick={() => window.location.href = '/register'}>{t('auth.register_button')}</button>
               </div>
             </div>
 
@@ -173,14 +184,14 @@ export default function Panier() {
               <div className="modal-auth-option-header">
                 <i className="bi bi-envelope"></i>
                 <div>
-                  <p className="modal-auth-option-title">Continuer en tant qu'invité</p>
+                  <p className="modal-auth-option-title">{t('panier.guest_continue')}</p>
                   <p className="modal-auth-option-desc">Recevez votre confirmation par email sans créer de compte</p>
                 </div>
               </div>
               <div className="modal-auth-guest-form">
                 <input
                   type="email"
-                  placeholder="Votre adresse email"
+                  placeholder={t('panier.guest_email')}
                   value={guestEmail}
                   onChange={(e) => { setGuestEmail(e.target.value); setGuestEmailError(""); }}
                   className={guestEmailError ? "input-error" : ""}
@@ -189,14 +200,14 @@ export default function Panier() {
                 <button className="btn-green" onClick={() => {
                   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
                   if (!emailRegex.test(guestEmail)) {
-                    setGuestEmailError("Veuillez saisir un email valide.");
+                    setGuestEmailError(t('panier.guest_email_error'));
                     return;
                   }
                   localStorage.setItem("guest_email", guestEmail);
                   setShowAuth(false);
                   setShowCGV(true);
                 }}>
-                  Continuer <i className="bi bi-arrow-right"></i>
+                  {t('panier.confirm')} <i className="bi bi-arrow-right"></i>
                 </button>
               </div>
             </div>
@@ -208,7 +219,7 @@ export default function Panier() {
       {showCGV && (
         <div className="modal-overlay">
           <div className="modal-cgv">
-            <h3>CGV</h3>
+            <h3>{t('panier.cgv_title')}</h3>
             <h4>Conditions générales de vente de billets en ligne</h4>
             <div className="cgv-text">
               <p>Lorem ipsum dolor sit amet consectetur. Euismod sed diam tortor sollicitudin scelerisque turpis. Viverra tellus erat mi porttitor in id condimentum enim. Eu neque gravida quam laoreet enim dolor a habitant.</p>
@@ -219,7 +230,7 @@ export default function Panier() {
                 setShowCGV(false);
                 window.location.href = "/paiement";
               }}>
-                Accepter les conditions
+                {t('panier.cgv_accept')}
               </button>
             </div>
           </div>
@@ -232,7 +243,7 @@ export default function Panier() {
 }
 
 // ── Ligne PRODUIT ──────────────────────────────────────────────────────────
-function RowProduit({ item, onUpdate, onRemove }) {
+function RowProduit({ item, onUpdate, onRemove, t }) {
   const qty   = item.quantite || 1;
   const total = (parseFloat(item.prix) * qty).toFixed(2);
 
@@ -259,7 +270,7 @@ function RowProduit({ item, onUpdate, onRemove }) {
 
       <div className="panier-total-col">
         <span className="panier-total">{total} €</span>
-        <button className="panier-remove" onClick={() => onRemove(item.id, 'produit')} title="Supprimer">
+        <button className="panier-remove" onClick={() => onRemove(item.id, 'produit')} title={t('panier.remove')}>
           <i className="bi bi-trash"></i>
         </button>
       </div>
@@ -268,7 +279,8 @@ function RowProduit({ item, onUpdate, onRemove }) {
 }
 
 // ── Ligne BILLET ───────────────────────────────────────────────────────────
-function RowBillet({ item, onRemove }) {
+function RowBillet({ item, onRemove, t }) {
+  const LABEL_BILLET = getLabelBillet(t);
   const grouped = item.billets && item.billets.length > 0
     ? groupBillets(item.billets)
     : null;
@@ -321,7 +333,7 @@ function RowBillet({ item, onRemove }) {
           </ul>
         )}
         <span className="panier-total">{parseFloat(item.prix).toFixed(2)} €</span>
-        <button className="panier-remove" onClick={() => onRemove(item.id, 'billet')} title="Supprimer">
+        <button className="panier-remove" onClick={() => onRemove(item.id, 'billet')} title={t('panier.remove')}>
           <i className="bi bi-trash"></i>
         </button>
       </div>

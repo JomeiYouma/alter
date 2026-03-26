@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from 'react-i18next';
+import { Helmet } from 'react-helmet';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Profil.css';
@@ -7,6 +9,7 @@ import { API_BASE_URL, APP_ORIGIN } from '../config/api';
 const API = API_BASE_URL;
 
 export default function Profil() {
+  const { t } = useTranslation();
   const [reservations, setReservations] = useState([]);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -25,7 +28,6 @@ export default function Profil() {
   const token = localStorage.getItem("token");
 
   useEffect(() => {
-    document.title = "Profil - ALTER";
     if (!token) { window.location.href = "/login"; return; }
     fetchProfil();
     fetchReservations();
@@ -46,7 +48,7 @@ export default function Profil() {
         if (data.user.photo) localStorage.setItem("photo", data.user.photo);
       }
     } catch {
-      setError("Impossible de charger le profil");
+      setError(t('profil.error_loading_profile'));
     }
   };
 
@@ -58,12 +60,12 @@ export default function Profil() {
       const data = await res.json();
       if (res.ok) setReservations(data.reservations);
     } catch {
-      setError("Impossible de charger les réservations");
+      setError(t('profil.error_loading_profile'));
     }
   };
 
   const handleCancelReservation = async (id) => {
-    if (!window.confirm("Annuler cette réservation ?")) return;
+    if (!window.confirm(t('admin.confirm_cancel_reservation'))) return;
     try {
       const res = await fetch(`${API}/api/reservations/cancel`, {
         method: "POST",
@@ -75,7 +77,7 @@ export default function Profil() {
       });
       if (res.ok) fetchReservations();
     } catch {
-      setError("Erreur lors de l'annulation");
+      setError(t('admin.error_cancel'));
     }
   };
 
@@ -104,23 +106,23 @@ export default function Profil() {
         body: formData
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || "Erreur"); return; }
-      setSuccess("Profil mis à jour !");
+      if (!res.ok) { setError(data.error || t('auth.error_server')); return; }
+      setSuccess(t('profil.success_profile_updated'));
       setEditMode(false);
       localStorage.setItem("nom", data.user.nom || "");
       localStorage.setItem("prenom", data.user.prenom || "");
       if (data.user.photo) localStorage.setItem("photo", data.user.photo);
       else localStorage.removeItem("photo");
     } catch {
-      setError("Impossible de contacter le serveur");
+      setError(t('profil.error_server_contact'));
     }
   };
 
   const handleChangePassword = async (e) => {
     e.preventDefault();
     setError(""); setSuccess("");
-    if (password !== confirm) { setError("Les mots de passe ne correspondent pas"); return; }
-    if (password.length < 6) { setError("Minimum 6 caractères"); return; }
+    if (password !== confirm) { setError(t('profil.error_passwords_match')); return; }
+    if (password.length < 6) { setError(t('profil.error_min_password')); return; }
 
     try {
       const res = await fetch(`${API}/api/change-password`, {
@@ -132,17 +134,17 @@ export default function Profil() {
         body: JSON.stringify({ password })
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || "Erreur"); return; }
-      setSuccess("Mot de passe mis à jour !");
+      if (!res.ok) { setError(data.error || t('auth.error_server')); return; }
+      setSuccess(t('profil.success_password_updated'));
       setPassword("");
       setConfirm("");
     } catch {
-      setError("Impossible de contacter le serveur");
+      setError(t('profil.error_server_contact'));
     }
   };
 
   const handleDeleteAccount = async () => {
-    if (!window.confirm("Êtes-vous sûr de vouloir supprimer définitivement votre compte ALTER ? Cette action est irréversible et annulera toutes vos réservations en cours.")) return;
+    if (!window.confirm(t('profil.confirm_delete_account'))) return;
     
     try {
       const res = await fetch(`${API}/api/users/delete`, {
@@ -153,10 +155,10 @@ export default function Profil() {
         handleLogout();
       } else {
         const data = await res.json();
-        setError(data.error || "Erreur lors de la suppression du compte");
+        setError(data.error || t('profil.error_deleting_account'));
       }
     } catch {
-      setError("Impossible de contacter le serveur");
+      setError(t('profil.error_server_contact'));
     }
   };
 
@@ -172,6 +174,9 @@ export default function Profil() {
 
   return (
     <>
+      <Helmet>
+        <title>{t('profil.title_doc')}</title>
+      </Helmet>
       <Navbar />
       <main className="profil-main">
         <div className="profil-container">
@@ -190,28 +195,28 @@ export default function Profil() {
             <p className="profil-nom">{nom && prenom ? `${prenom} ${nom}` : "—"}</p>
             <p className="profil-email">{email}</p>
             <span className={`profil-role ${role === 'admin' ? 'admin' : ''}`}>
-              {role === 'admin' ? 'Administrateur' : 'Utilisateur'}
+              {role === 'admin' ? t('admin.admin') : t('admin.user')}
             </span>
             <nav className="profil-nav">
               <button className={activeTab === 'infos' ? 'active' : ''} onClick={() => { setActiveTab('infos'); setEditMode(false); setError(""); setSuccess(""); }}>
-                <i className="bi bi-person"></i> Mon compte
+                <i className="bi bi-person"></i> {t('profil.my_account')}
               </button>
               {role !== 'admin' && (
                 <button className={activeTab === 'reservations' ? 'active' : ''} onClick={() => { setActiveTab('reservations'); setError(""); setSuccess(""); }}>
-                  <i className="bi bi-calendar3"></i> Mes réservations
+                  <i className="bi bi-calendar3"></i> {t('profil.my_reservations')}
                 </button>
               )}
               <button className={activeTab === 'password' ? 'active' : ''} onClick={() => { setActiveTab('password'); setError(""); setSuccess(""); }}>
-                <i className="bi bi-lock"></i> Mot de passe
+                <i className="bi bi-lock"></i> {t('profil.change_password')}
               </button>
             </nav>
             {role === 'admin' && (
               <button className="btn-admin" onClick={() => window.location.href = '/admin'}>
-                <i className="bi bi-gear"></i> Back Office
+                <i className="bi bi-gear"></i> {t('profil.back_office')}
               </button>
             )}
             <button className="btn-logout" onClick={handleLogout}>
-              <i className="bi bi-box-arrow-right"></i> Déconnexion
+              <i className="bi bi-box-arrow-right"></i> {t('profil.logout')}
             </button>
           </div>
 
@@ -222,10 +227,10 @@ export default function Profil() {
             {activeTab === 'infos' && (
               <div className="profil-section">
                 <div className="profil-section-header">
-                  <h2>Mon compte</h2>
+                  <h2>{t('profil.my_account_title')}</h2>
                   {!editMode && (
                     <button className="btn-edit" onClick={() => setEditMode(true)}>
-                      <i className="bi bi-pencil"></i> Modifier
+                      <i className="bi bi-pencil"></i> {t('profil.modify')}
                     </button>
                   )}
                 </div>
@@ -236,59 +241,59 @@ export default function Profil() {
                 {!editMode ? (
                   <>
                     <div className="info-row">
-                      <span className="info-label">Nom</span>
+                      <span className="info-label">{t('profil.lastname')}</span>
                       <span className="info-value">{nom || "—"}</span>
                     </div>
                     <div className="info-row">
-                      <span className="info-label">Prénom</span>
+                      <span className="info-label">{t('profil.firstname')}</span>
                       <span className="info-value">{prenom || "—"}</span>
                     </div>
                     <div className="info-row">
-                      <span className="info-label">Email</span>
+                      <span className="info-label">{t('profil.email')}</span>
                       <span className="info-value">{email}</span>
                     </div>
                     <div className="info-row">
-                      <span className="info-label">Rôle</span>
-                      <span className="info-value">{role === 'admin' ? 'Administrateur' : 'Utilisateur'}</span>
+                      <span className="info-label">{t('profil.role')}</span>
+                      <span className="info-value">{role === 'admin' ? t('admin.admin') : t('admin.user')}</span>
                     </div>
                     <div className="danger-zone" style={{ marginTop: '40px', paddingTop: '24px', borderTop: '1px solid var(--border-dark)' }}>
-                      <h3 style={{ color: 'var(--color-red)', fontSize: '1.1rem', marginBottom: '8px' }}>Zone de danger</h3>
+                      <h3 style={{ color: 'var(--color-red)', fontSize: '1.1rem', marginBottom: '8px' }}>{t('profil.danger_zone')}</h3>
                       <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '16px', lineHeight: '1.4' }}>
-                        La suppression de votre compte est définitive. Cette action effacera toutes vos données personnelles ainsi que vos réservations de billets.
+                        {t('profil.delete_account_warning')}
                       </p>
                       <button className="btn-cancel" onClick={handleDeleteAccount}>
-                        <i className="bi bi-trash"></i> Supprimer mon compte ALTER
+                        <i className="bi bi-trash"></i> {t('profil.delete_account')}
                       </button>
                     </div>
                   </>
                 ) : (
                   <div className="edit-form">
                     <div className="form-group">
-                      <label>Nom</label>
+                      <label>{t('profil.lastname')}</label>
                       <input
                         type="text"
                         value={nom}
                         onChange={(e) => setNom(e.target.value.toUpperCase())}
-                        placeholder="NOM"
+                        placeholder={t('profil.lastname')}
                       />
                     </div>
                     <div className="form-group">
-                      <label>Prénom</label>
+                      <label>{t('profil.firstname')}</label>
                       <input
                         type="text"
                         value={prenom}
                         onChange={(e) => setPrenom(e.target.value)}
-                        placeholder="Prénom"
+                        placeholder={t('profil.firstname')}
                       />
                     </div>
                     <div className="form-group">
-                      <label>Photo de profil</label>
+                      <label>{t('profil.firstname')}</label>
                       <div className="photo-upload">
                         {photoPreview && (
                           <img src={photoPreview} alt="Aperçu" className="photo-preview" />
                         )}
                         <label className="btn-upload" htmlFor="photo-input">
-                          <i className="bi bi-camera"></i> Changer la photo
+                          <i className="bi bi-camera"></i> {t('profil.modify')}
                         </label>
                         <input
                           id="photo-input"
@@ -299,17 +304,17 @@ export default function Profil() {
                         />
                         {photoPreview && (
                           <button className="btn-remove-photo" onClick={() => { setPhoto(null); setPhotoPreview(null); }}>
-                            <i className="bi bi-trash"></i> Supprimer
+                            <i className="bi bi-trash"></i> {t('admin.delete')}
                           </button>
                         )}
                       </div>
                     </div>
                     <div className="edit-actions">
                       <button className="btn-dark" onClick={() => { setEditMode(false); setError(""); setSuccess(""); }}>
-                        Annuler
+                        {t('profil.cancel')}
                       </button>
                       <button className="btn-save" onClick={handleUpdateProfil}>
-                        Enregistrer
+                        {t('profil.save')}
                       </button>
                     </div>
                   </div>
@@ -320,19 +325,19 @@ export default function Profil() {
             {/* Réservations */}
             {activeTab === 'reservations' && (
               <div className="profil-section">
-                <h2>Mes réservations</h2>
+                <h2>{t('profil.my_reservations_title')}</h2>
                 {error && <p className="error">{error}</p>}
                 {reservations.length === 0 ? (
-                  <p className="empty">Aucune réservation trouvée.</p>
+                  <p className="empty">{t('admin.no_reservations')}</p>
                 ) : (
                   <table className="resa-table">
                     <thead>
                       <tr>
-                        <th>Date</th>
-                        <th>Heure</th>
-                        <th>Places</th>
-                        <th>Statut</th>
-                        <th>Action</th>
+                        <th>{t('admin.date')}</th>
+                        <th>{t('admin.time')}</th>
+                        <th>{t('admin.places')}</th>
+                        <th>{t('admin.status')}</th>
+                        <th>{t('admin.action')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -343,13 +348,13 @@ export default function Profil() {
                           <td>{r.places}</td>
                           <td>
                             <span className={`status ${r.annulation ? 'annule' : 'actif'}`}>
-                              {r.annulation ? 'Annulé' : 'Actif'}
+                              {r.annulation ? t('admin.cancelled') : t('admin.active')}
                             </span>
                           </td>
                           <td>
                             {!r.annulation && (
                               <button className="btn-cancel" onClick={() => handleCancelReservation(r.id)}>
-                                Annuler
+                                {t('admin.cancel')}
                               </button>
                             )}
                           </td>
@@ -364,23 +369,23 @@ export default function Profil() {
             {/* Mot de passe */}
             {activeTab === 'password' && (
               <div className="profil-section">
-                <h2>Changer le mot de passe</h2>
+                <h2>{t('profil.change_password_title')}</h2>
                 {error && <p className="error">{error}</p>}
                 {success && <p className="success">{success}</p>}
                 <input
                   type="password"
-                  placeholder="Nouveau mot de passe"
+                  placeholder={t('profil.new_password')}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />
                 <input
                   type="password"
-                  placeholder="Confirmer le mot de passe"
+                  placeholder={t('profil.confirm_password')}
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
                 />
                 <button className="btn-save" onClick={handleChangePassword}>
-                  Enregistrer
+                  {t('profil.save')}
                 </button>
               </div>
             )}

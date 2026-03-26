@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Informations.css';
 
 export default function Informations() {
-  useEffect(() => { document.title = "Informations - ALTER"; }, []);
+  const { t } = useTranslation();
+  useEffect(() => { document.title = t('informations.title_doc', "Informations - ALTER"); }, [t]);
 
   return (
     <>
@@ -16,11 +18,11 @@ export default function Informations() {
       {/* ── Hero ── */}
       <section className="info-hero">
         <h1 className="info-hero-title">ALTER</h1>
-        <p className="info-hero-expo">EXPOSITION ALTER : Akira</p>
+        <p className="info-hero-expo">{t('informations.hero_subtitle', "EXPOSITION ALTER : Akira")}</p>
         <p className="info-hero-desc">
-          Explorez l'univers cyberpunk à travers des expositions d'art contemporain.
+          {t('informations.hero_desc', "Explorez l'univers cyberpunk à travers des expositions d'art contemporain.")}
         </p>
-        <a href="/reservation" className="info-hero-btn">DÉCOUVRIR</a>
+        <a href="/reservation" className="info-hero-btn">{t('informations.decouvrir', "DÉCOUVRIR")}</a>
       </section>
 
       {/* ── Contenu principal ── */}
@@ -31,20 +33,16 @@ export default function Informations() {
         <div className="glow glow-bottom-right"></div>
 
         <h2 className="info-section-title">
-          <span className="red">INFORMATIONS</span> PRATIQUES
+          <span className="red">{t('informations.section_title_1', "INFORMATIONS")}</span> {t('informations.section_title_2', "PRATIQUES")}
         </h2>
 
         {/* À propos */}
         <div className="info-card">
           <h3 className="info-card-title">
-            <i className="bi bi-info-circle-fill red"></i> À PROPOS DE L'EXPOSITION
+            <i className="bi bi-info-circle-fill red"></i> {t('informations.about_title', "À PROPOS DE L'EXPOSITION")}
           </h3>
           <p className="info-card-body">
-            Plongez au cœur d'un univers cyberpunk dystopique où l'art contemporain rencontre la vision futuriste d'Akira. Cette
-            exposition immersive vous transporte dans un Néo-Tokyo alternatif, explorant les thèmes de la rébellion, de la
-            technologie et de l'humanité à travers les œuvres d'artistes audacieux. Découvrez comment les artistes
-            contemporains réinterprètent l'esthétique iconique du manga culte, créant un dialogue unique entre passé, présent et
-            futur. Une expérience visuelle intense qui questionne notre rapport à la modernité et aux mutations urbaines.
+            {t('informations.about_desc', "Plongez au cœur d'un univers cyberpunk dystopique où l'art contemporain rencontre la vision futuriste d'Akira. Cette exposition immersive vous transporte dans un Néo-Tokyo alternatif, explorant les thèmes de la rébellion, de la technologie et de l'humanité à travers les œuvres d'artistes audacieux. Découvrez comment les artistes contemporains réinterprètent l'esthétique iconique du manga culte, créant un dialogue unique entre passé, présent et futur. Une expérience visuelle intense qui questionne notre rapport à la modernité et aux mutations urbaines.")}
           </p>
         </div>
 
@@ -52,35 +50,35 @@ export default function Informations() {
         <div className="info-grid-2">
           <div className="info-card">
             <h3 className="info-card-title">
-              <i className="bi bi-gear-fill red"></i> INFORMATIONS PRATIQUES
+              <i className="bi bi-gear-fill red"></i> {t('informations.pratiques_title', "INFORMATIONS PRATIQUES")}
             </h3>
             <ul className="info-list">
               <li>
                 <i className="bi bi-translate"></i>
                 <div>
-                  <span className="info-list-label">LANGUE</span>
-                  <span className="info-list-val">Français / Anglais</span>
+                  <span className="info-list-label">{t('informations.lang_label', "LANGUE")}</span>
+                  <span className="info-list-val">{t('informations.lang_val', "Français / Anglais")}</span>
                 </div>
               </li>
               <li>
                 <i className="bi bi-clock"></i>
                 <div>
-                  <span className="info-list-label">DURÉE MOYENNE</span>
-                  <span className="info-list-val">60 minutes</span>
+                  <span className="info-list-label">{t('informations.duree_label', "DURÉE MOYENNE")}</span>
+                  <span className="info-list-val">{t('informations.duree_val', "60 minutes")}</span>
                 </div>
               </li>
               <li>
                 <i className="bi bi-wifi"></i>
                 <div>
-                  <span className="info-list-label">WIFI</span>
-                  <span className="info-list-val">Disponible</span>
+                  <span className="info-list-label">{t('informations.wifi_label', "WIFI")}</span>
+                  <span className="info-list-val">{t('informations.wifi_val', "Disponible")}</span>
                 </div>
               </li>
               <li>
                 <i className="bi bi-person-wheelchair"></i>
                 <div>
-                  <span className="info-list-label">ACCESSIBILITÉ</span>
-                  <span className="info-list-val">Entrée aux personnes en situation de handicap</span>
+                  <span className="info-list-label">{t('informations.acc_label', "ACCESSIBILITÉ")}</span>
+                  <span className="info-list-val">{t('informations.acc_val', "Entrée aux personnes en situation de handicap")}</span>
                 </div>
               </li>
             </ul>
@@ -88,19 +86,19 @@ export default function Informations() {
 
           <div className="info-card">
             <h3 className="info-card-title">
-              <i className="bi bi-calendar3 red"></i> HORAIRES D'OUVERTURE
+              <i className="bi bi-calendar3 red"></i> {t('informations.horaires_title', "HORAIRES D'OUVERTURE")}
             </h3>
             <div className="info-horaires">
               <div className="info-horaire-row">
-                <span className="info-horaire-jour">DU LUNDI AU SAMEDI</span>
-                <span className="info-horaire-heure">10:00 à 18:00</span>
+                <span className="info-horaire-jour">{t('informations.semaine', "DU LUNDI AU SAMEDI")}</span>
+                <span className="info-horaire-heure">{t('informations.semaine_heures', "10:00 à 18:00")}</span>
               </div>
               <div className="info-horaire-row">
-                <span className="info-horaire-jour">DIMANCHE</span>
-                <span className="info-horaire-heure">10:00 à 17:00</span>
+                <span className="info-horaire-jour">{t('informations.dimanche', "DIMANCHE")}</span>
+                <span className="info-horaire-heure">{t('informations.dimanche_heures', "10:00 à 17:00")}</span>
               </div>
               <p className="info-horaire-note red-text">
-                Dernière entrée 30 minutes avant la fermeture
+                {t('informations.horaires_note', "Dernière entrée 30 minutes avant la fermeture")}
               </p>
             </div>
           </div>
@@ -109,62 +107,60 @@ export default function Informations() {
         {/* Tarifs */}
         <div className="info-card">
           <h3 className="info-card-title">
-            <i className="bi bi-tag-fill red"></i> TARIFS
+            <i className="bi bi-tag-fill red"></i> {t('informations.tarifs_title', "TARIFS")}
           </h3>
           <div className="info-tarifs-grid">
             <div className="info-tarif-row">
-              <span>Plein tarif</span>
-              <span className="red">15,00 €</span>
+              <span>{t('informations.plein_tarif', "Plein tarif")}</span>
+              <span className="red">{t('informations.prix_plein', "15,00 €")}</span>
             </div>
             <div className="info-tarif-row">
-              <span>Tarif -18 ans*</span>
-              <span className="red">0,00 €</span>
+              <span>{t('informations.tarif_mineur', "Tarif -18 ans*")}</span>
+              <span className="red">{t('informations.gratuit', "0,00 €")}</span>
             </div>
             <div className="info-tarif-row">
-              <span>Tarif 18-25 ans*</span>
-              <span className="red">0,00 €</span>
+              <span>{t('informations.tarif_25', "Tarif 18-25 ans*")}</span>
+              <span className="red">{t('informations.gratuit', "0,00 €")}</span>
             </div>
             <div className="info-tarif-row">
-              <span>Tarif handicap*</span>
-              <span className="red">0,00 €</span>
+              <span>{t('informations.tarif_handicap', "Tarif handicap*")}</span>
+              <span className="red">{t('informations.gratuit', "0,00 €")}</span>
             </div>
           </div>
           <p className="info-tarif-note">
-            * Le tarif réduit est accordé sur présentation d'un justificatif en cours de validité.
+            {t('informations.tarif_note', "* Le tarif réduit est accordé sur présentation d'un justificatif en cours de validité.")}
           </p>
         </div>
 
         {/* Accès */}
         <div className="info-card">
           <h3 className="info-card-title">
-            <i className="bi bi-geo-alt-fill red"></i> ACCÈS À L'EXPOSITION
+            <i className="bi bi-geo-alt-fill red"></i> {t('informations.acces_title', "ACCÈS À L'EXPOSITION")}
           </h3>
           <div className="info-acces">
             <div className="info-acces-adresse">
-              <p className="info-acces-nom">AKIRA EXPO Gallery</p>
-              <p className="info-acces-rue">42 Rue des Arts, Paris 75000 Paris</p>
+              <p className="info-acces-nom">{t('informations.acces_nom', "AKIRA EXPO Gallery")}</p>
+              <p className="info-acces-rue">{t('informations.acces_rue', "42 Rue des Arts, Paris 75000 Paris")}</p>
             </div>
             <div className="info-transports">
-              <p className="info-transport-label">TRANSPORTS</p>
+              <p className="info-transport-label">{t('informations.transports_label', "TRANSPORTS")}</p>
               <div className="info-transport-grid">
                 <div className="info-transport-item">
                   <span className="transport-badge rer">RER A</span>
-                  <span>Arrêt "Néo-Tokyo Station"</span>
+                  <span>{t('informations.rer', 'Arrêt "Néo-Tokyo Station"')}</span>
                 </div>
                 <div className="info-transport-item">
                   <span className="transport-badge bus">BUS</span>
-                  <span>Lignes 111 · 222 · 555, arrêt "Akira Gallery"</span>
+                  <span>{t('informations.bus', 'Lignes 111 · 222 · 555, arrêt "Akira Gallery"')}</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-
-
         {/* CTA */}
         <div className="info-cta">
-          <a href="/reservation" className="info-cta-btn">RÉSERVER MA VISITE</a>
+          <a href="/reservation" className="info-cta-btn">{t('informations.reserver', "RÉSERVER MA VISITE")}</a>
         </div>
 
       </main>

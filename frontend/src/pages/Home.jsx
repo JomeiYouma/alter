@@ -4,6 +4,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 import MotorcycleScene from '../components/3d/MotorcycleScene';
 import Navbar from '../components/Navbar';
@@ -32,6 +33,7 @@ const SEQ = {
 };
 
 export default function Home() {
+  const { t } = useTranslation();
   const [seq, setSeq] = useState(SEQ.IDLE);
   const [cartelIndex, setCartelIndex] = useState(0);
   const [cartelVisible, setCartelVisible] = useState(false);
@@ -54,8 +56,8 @@ export default function Home() {
 
   useEffect(() => {
     SceneEvents.reset();
-    document.title = "L'Exposition - ALTER";
-  }, []);
+    document.title = t('home.title_doc', "L'Exposition - ALTER");
+  }, [t]);
 
   const startRide = useCallback((targetIndex) => {
     clearTimeout(rideTimerRef.current);
@@ -258,20 +260,20 @@ export default function Home() {
           {/* Tagline + infos expo en flux normal sous le logo */}
           <div className="home__text-block">
             <p className="home__tagline">
-              Comment décrire une société en observant sa technologie ?
+              {t('home.tagline', "Comment décrire une société en observant sa technologie ?")}
             </p>
             <p className="home__expo-info">
-              <span className="home__expo-name">Exposition Akira</span>
+              <span className="home__expo-name">{t('home.expo_name', "Exposition Akira")}</span>
               <span className="home__expo-sep">·</span>
-              À partir du 25 mars
+              {t('home.date', "À partir du 25 mars")}
               <span className="home__expo-sep">·</span>
-              Tous les jours · 9h–19h
+              {t('home.time', "Tous les jours · 9h–19h")}
             </p>
           </div>
 
           <div className="home__cta-buttons">
             <Link to="/reservation/billets" className="btn-reserve">
-              RÉSERVER MA VISITE
+              {t('home.reserver', "RÉSERVER MA VISITE")}
             </Link>
           </div>
 

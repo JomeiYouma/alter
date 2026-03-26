@@ -1,32 +1,39 @@
 import { useState, useEffect } from 'react';
+import { Helmet } from 'react-helmet';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Boutique.css';
 import { API_BASE_URL } from '../config/api';
 
 const API = API_BASE_URL;
-const categories = ["TOUS LES PRODUITS", "AFFICHES", "VÊTEMENTS", "LIVRES", "ACCESSOIRES"];
 
 export default function Boutique() {
+  const { t } = useTranslation();
   const [produits, setProduits] = useState([]);
   const [search, setSearch] = useState("");
-  const [categorie, setCategorie] = useState("TOUS LES PRODUITS");
+  const [categorie, setCategorie] = useState(null);
   const [notification, setNotification] = useState(null);
   const [panierCount, setPanierCount] = useState(0);
 
+  const categories = [t('boutique.all_products'), t('boutique.posters'), t('boutique.clothes'), t('boutique.books'), t('boutique.accessories')];
+
   useEffect(() => {
+    document.title = t('boutique.title_doc');
     fetch(`${API}/api/produits`)
       .then(res => res.json())
       .then(data => setProduits(data.produits || []))
-      .catch(() => console.error("Erreur chargement produits"));
+      .catch(() => console.error(t('boutique.error_loading')));
+
+    setCategorie(t('boutique.all_products'));
 
     // Charger le count du panier
     const panier = JSON.parse(localStorage.getItem("panier") || "[]");
     setPanierCount(panier.length);
-  }, []);
+  }, [t]);
 
   const filtered = produits.filter(p => {
-    const matchCat = categorie === "TOUS LES PRODUITS" || p.categorie === categorie;
+    const matchCat = categorie === t('boutique.all_products') || p.categorie === categorie;
     const matchSearch = p.nom.toLowerCase().includes(search.toLowerCase());
     return matchCat && matchSearch;
   });
@@ -56,12 +63,15 @@ export default function Boutique() {
     setPanierCount(panier.length);
 
     // Notification
-    setNotification(`"${produit.nom}" ajouté au panier !`);
+    setNotification(`"${produit.nom}" ${t('boutique.added_notification')}`);
     setTimeout(() => setNotification(null), 3000);
   };
 
   return (
     <>
+      <Helmet>
+        <title>{t('boutique.title_doc')}</title>
+      </Helmet>
       <div className="dark-page">
         <Navbar />
       </div>
@@ -81,9 +91,9 @@ export default function Boutique() {
 
         {/* ========== HEADER ========== */}
         <div className="boutique-header">
-          <h1><span className="red">LA </span>BOUTIQUE</h1>
+          <h1><span className="red">{t('boutique.title').split(' ')[0]} </span>{t('boutique.title').split(' ').slice(1).join(' ')}</h1>
           <div className="boutique-redline"></div>
-          <p className="boutique-desc">Emportez un morceau de l'exposition ALTER avec vous. Découvrez notre sélection exclusive de produits dérivés inspirés par l'univers d'AKIRA.</p>
+          <p className="boutique-desc">{t('boutique.description')}</p>
         </div>
 
         {/* ========== RECHERCHE ========== */}
@@ -91,7 +101,7 @@ export default function Boutique() {
           <i className="bi bi-search"></i>
           <input
             type="text"
-            placeholder="Rechercher un produit..."
+            placeholder={t('boutique.search_placeholder')}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -99,7 +109,7 @@ export default function Boutique() {
 
         {/* ========== FILTRES ========== */}
         <div className="boutique-filters">
-          <span className="filter-label"><i className="bi bi-funnel"></i> CATÉGORIES:</span>
+          <span className="filter-label"><i className="bi bi-funnel"></i> {t('boutique.categories_label')}</span>
           {categories.map(cat => (
             <button
               key={cat}
@@ -113,9 +123,9 @@ export default function Boutique() {
 
         {/* ========== META ========== */}
         <div className="boutique-meta">
-          <span style={{ color: '#ffffff' }}>{filtered.length} produits trouvés</span>
+          <span style={{ color: '#ffffff' }}>{filtered.length} {t('boutique.products_found')}</span>
           <button className="btn-panier-boutique" onClick={() => window.location.href = '/panier'}>
-            <i className="bi bi-bag"></i> PANIER ({panierCount})
+            <i className="bi bi-bag"></i> {t('boutique.cart_button')} ({panierCount})
           </button>
         </div>
 
@@ -131,7 +141,7 @@ export default function Boutique() {
                 <p className="boutique-nom">{produit.nom}</p>
                 <div className="boutique-footer">
                   <p className="boutique-prix">{parseFloat(produit.prix).toFixed(2)}€</p>
-                  <button className="boutique-add" onClick={() => ajouterAuPanier(produit)}>
+                  <button className="boutique-add" onClick={() => ajouterAuPanier(produit)} title={t('boutique.add_to_cart')}>
                     <i className="bi bi-cart"></i>
                   </button>
                 </div>
@@ -142,19 +152,19 @@ export default function Boutique() {
 
         {/* ========== INFOS BOUTIQUE ========== */}
         <div className="boutique-infos">
-          <h4>INFORMATIONS BOUTIQUE</h4>
+          <h4>{t('boutique.info_title')}</h4>
           <div className="boutique-infos-grid">
             <div>
-              <p className="info-title">LIVRAISON</p>
-              <p>Livraison gratuite dès 50€ d'achat. Expédition sous 2-3 jours ouvrés.</p>
+              <p className="info-title">{t('boutique.shipping')}</p>
+              <p>{t('boutique.shipping_desc')}</p>
             </div>
             <div>
-              <p className="info-title">RETOURS</p>
-              <p>Retours gratuits sous 30 jours. Satisfaction garantie.</p>
+              <p className="info-title">{t('boutique.returns')}</p>
+              <p>{t('boutique.returns_desc')}</p>
             </div>
             <div>
-              <p className="info-title">PAIEMENT SÉCURISÉ</p>
-              <p>Paiement 100% sécurisé par carte bancaire ou PayPal.</p>
+              <p className="info-title">{t('boutique.payment')}</p>
+              <p>{t('boutique.payment_desc')}</p>
             </div>
           </div>
         </div>

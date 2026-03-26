@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import logoDark from "../assets/img/logo-trans-white.png";
 import "./css/Navbar.css";
 
@@ -20,9 +21,15 @@ const NavItem = ({ to, onClick, active, children }) => (
 );
 
 export default function Navbar() {
+  const { t, i18n } = useTranslation();
   const [panierCount, setPanierCount] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+
+  const toggleLanguage = () => {
+    const newLang = i18n.language === 'fr' || i18n.language === 'fr-FR' ? 'en' : 'fr';
+    i18n.changeLanguage(newLang);
+  };
 
   // Ferme le menu mobile si la route change
   useEffect(() => {
@@ -76,30 +83,38 @@ export default function Navbar() {
           onClick={handleHomeClick}
           active={isHome}
         >
-          L'EXPOSITION
+          {t('navbar.exposition', "L'EXPOSITION")}
         </NavItem>
         <NavItem to="/jeu" active={isJeu}>
-          JEU
+          {t('navbar.jeu', "JEU")}
         </NavItem>
         <NavItem
           to="/informations"
           active={location.pathname === "/informations"}
         >
-          INFORMATIONS
+          {t('navbar.informations', "INFORMATIONS")}
         </NavItem>
         <NavItem
           to="/boutique"
           active={location.pathname === "/boutique"}
         >
-          BOUTIQUE
+          {t('navbar.boutique', "BOUTIQUE")}
         </NavItem>
-        <span className="nav-lang" title="Changer de langue" aria-label="Langue sélectionnée : Français">FR &gt;</span>
+        <span 
+          className="nav-lang" 
+          title={t('navbar.changelang_title', "Changer de langue")} 
+          aria-label={t('navbar.changelang_aria', `Langue sélectionnée : ${i18n.language.startsWith('fr') ? 'Français' : 'English'}`)}
+          onClick={toggleLanguage}
+          style={{ cursor: 'pointer' }}
+        >
+          {i18n.language.startsWith('fr') ? 'FR >' : 'EN >'}
+        </span>
       </div>
 
       {/* ── Actions desktop ── */}
       <div className="nav-actions">
         <Link to="/reservation/billets" className="btn-reserve">
-          RÉSERVER
+          {t('navbar.reserver', "RÉSERVER")}
         </Link>
         <Link to="/profil" className="nav-icon">
           <i className="bi bi-person-circle"></i>
@@ -127,32 +142,40 @@ export default function Navbar() {
       {/* ── Menu mobile ── */}
       <div className={`nav-mobile ${menuOpen ? "open" : ""}`}>
         <NavItem to="/" active={isHome} onClick={handleHomeClick}>
-          L'EXPOSITION
+          {t('navbar.exposition', "L'EXPOSITION")}
         </NavItem>
         <NavItem to="/jeu" active={isJeu} onClick={() => setMenuOpen(false)}>
-          JEU
+          {t('navbar.jeu', "JEU")}
         </NavItem>
         <NavItem
           to="/informations"
           active={location.pathname === "/informations"}
           onClick={() => setMenuOpen(false)}
         >
-          INFORMATIONS
+          {t('navbar.informations', "INFORMATIONS")}
         </NavItem>
         <NavItem
           to="/boutique"
           active={location.pathname === "/boutique"}
           onClick={() => setMenuOpen(false)}
         >
-          BOUTIQUE
+          {t('navbar.boutique', "BOUTIQUE")}
         </NavItem>
-        <span className="nav-lang" title="Changer de langue" aria-label="Langue sélectionnée : Français">FR &gt;</span>
+        <span 
+          className="nav-lang" 
+          title={t('navbar.changelang_title', "Changer de langue")} 
+          aria-label={t('navbar.changelang_aria', `Langue sélectionnée : ${i18n.language.startsWith('fr') ? 'Français' : 'English'}`)}
+          onClick={toggleLanguage}
+          style={{ cursor: 'pointer' }}
+        >
+          {i18n.language.startsWith('fr') ? 'FR >' : 'EN >'}
+        </span>
         <Link
           to="/reservation"
           className="btn-reserve"
           onClick={() => setMenuOpen(false)}
         >
-          RÉSERVER
+          {t('navbar.reserver', "RÉSERVER")}
         </Link>
         <div className="nav-mobile-icons">
           <Link

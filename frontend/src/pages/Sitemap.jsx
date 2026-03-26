@@ -1,11 +1,19 @@
-import { useMemo } from 'react';
+import { useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { generateSitemapTree, DEFAULT_SITEMAP_EXCLUDED_TYPES } from '../config/routes';
 import './css/Sitemap.css';
 
 export default function Sitemap() {
+  const { t } = useTranslation();
+
+  useEffect(() => {
+    document.title = t('sitemap.title_doc');
+  }, [t]);
+
   // The sitemap is recalculated on every page load from current route metadata.
   const sitemapTree = useMemo(
     () => generateSitemapTree(DEFAULT_SITEMAP_EXCLUDED_TYPES),
@@ -16,15 +24,17 @@ export default function Sitemap() {
 
   return (
     <>
+      <Helmet>
+        <title>{t('sitemap.title_doc')}</title>
+      </Helmet>
       <div className="dark-page">
         <Navbar />
       </div>
 
       <section className="sitemap-hero">
-        <h1 className="sitemap-title">Plan du site</h1>
+        <h1 className="sitemap-title">{t('sitemap.title')}</h1>
         <p className="sitemap-intro">
-          Cette page presente la structure globale du site. Elle est generee automatiquement
-          depuis un script dedie et peut exclure certains types de contenus.
+          {t('sitemap.intro')}
         </p>
       </section>
 
@@ -34,7 +44,7 @@ export default function Sitemap() {
 
         <div className="sitemap-meta">
           <p>
-            Types exclus actuellement: <strong>{DEFAULT_SITEMAP_EXCLUDED_TYPES.join(', ') || 'aucun'}</strong>
+            {t('sitemap.excluded_types')} <strong>{DEFAULT_SITEMAP_EXCLUDED_TYPES.join(', ') || 'aucun'}</strong>
           </p>
         </div>
 

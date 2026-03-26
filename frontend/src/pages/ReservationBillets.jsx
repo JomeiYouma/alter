@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
+import { useTranslation } from 'react-i18next';
+import { Helmet } from 'react-helmet';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/ReservationBillets.css';
@@ -10,27 +12,29 @@ const API_BASE = API_BASE_URL;
 
 const HORAIRES_DEFAUT = ["09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"];
 
-const TYPES_BILLETS = [
-  { type: "PLEIN_TARIF", label: "Plein tarif", prix: 15.00 },
-  { type: "MOINS_18", label: "Tarif -18 ans", prix: 0.00 },
-  { type: "DIX_HUIT_VINGTCINQ", label: "18–25 ans", prix: 0.00 },
-  { type: "HANDICAP", label: "Tarif handicap", prix: 0.00 },
-];
-
 function getMonthDays(year, month) {
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   return { firstDay: firstDay === 0 ? 6 : firstDay - 1, daysInMonth };
 }
 
-const MOIS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet",
-  "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
-
 function genNumeroBillet(date, index) {
   return `ALT-${date.replace(/-/g, "")}-${String(index).padStart(3, "0")}`;
 }
 
 export default function ReservationBillets() {
+  const { t } = useTranslation();
+  
+  const MOIS = t('reservation_billets.months', { returnObjects: true });
+  const JOURS = ["L", "M", "M", "J", "V", "S", "D"];
+  
+  const TYPES_BILLETS = [
+    { type: "PLEIN_TARIF", label: t('reservation_billets.full_price'), prix: 15.00 },
+    { type: "MOINS_18", label: t('reservation_billets.under_18'), prix: 0.00 },
+    { type: "DIX_HUIT_VINGTCINQ", label: t('reservation_billets.eighteen_25'), prix: 0.00 },
+    { type: "HANDICAP", label: t('reservation_billets.disability'), prix: 0.00 },
+  ];
+  
   const today = new Date();
   const [year, setYear] = useState(today.getFullYear());
   const [month, setMonth] = useState(today.getMonth());
@@ -49,7 +53,6 @@ export default function ReservationBillets() {
   );
 
   useEffect(() => {
-    document.title = "Réservation - ALTER";
   }, []);
 
   const { firstDay, daysInMonth } = getMonthDays(year, month);
@@ -153,16 +156,16 @@ export default function ReservationBillets() {
 
   const validate = () => {
     if (!selectedTime) {
-      setError("Veuillez choisir un créneau horaire."); return false;
+      setError(t('reservation_billets.error_select_date')); return false;
     }
     if (!selectedDate) {
-      setError("Veuillez choisir une date."); return false;
+      setError(t('reservation_billets.error_select_date')); return false;
     }
     if (totalBillets === 0) {
-      setError("Veuillez sélectionner au moins un billet."); return false;
+      setError(t('reservation_billets.error_select_tickets')); return false;
     }
     if (disposChargees && placesRestantes !== null && totalBillets > placesRestantes) {
-      setError(`Il ne reste que ${placesRestantes} place(s) sur ce créneau.`); return false;
+      setError(`${t('reservation_billets.error_select_tickets')} ${placesRestantes} ${t('reservation_billets.last_notice')}.`); return false;
     }
     setError(""); return true;
   };
@@ -221,11 +224,14 @@ export default function ReservationBillets() {
 
   return (
     <>
+      <Helmet>
+        <title>{t('reservation_billets.title_doc')}</title>
+      </Helmet>
       <Navbar />
       <main className="billets-main">
 
-        <h1 className="billets-title">Réservation Exposition</h1>
-        <p className="billets-subtitle">Sélectionnez votre date, votre horaire et vos billets</p>
+        <h1 className="billets-title">{t('reservation_billets.title')}</h1>
+        <p className="billets-subtitle">{t('reservation_billets.subtitle')}</p>
 
         {/* ── Bannière ── */}
         <div className="billets-banner" style={{ backgroundImage: `url(${bannerImg})` }}>
@@ -237,10 +243,10 @@ export default function ReservationBillets() {
 
         {/* ── Rappel des tarifs ── */}
         <div className="billets-tarifs-intro">
-          <span className="tarifs-intro-label">Tarifs :</span>
-          {TYPES_BILLETS.map((t, i) => (
-            <span key={t.type} className="tarifs-intro-item">
-              {t.label} — <strong>{t.prix === 0 ? "Gratuit" : `${t.prix.toFixed(2)} €`}</strong>
+          <span className="tarifs-intro-label">{t('reservation_billets.pricing_title')}:</span>
+          {TYPES_BILLETS.map((ticket, i) => (
+            <span key={ticket.type} className="tarifs-intro-item">
+              {ticket.label} — <strong>{ticket.prix === 0 ? t('reservation_billets.free_price') : `${ticket.prix.toFixed(2)} €`}</strong>
               {i < TYPES_BILLETS.length - 1 && <span className="tarifs-sep"> · </span>}
             </span>
           ))}
@@ -251,7 +257,7 @@ export default function ReservationBillets() {
         <div className="billets-step" aria-current={!selectedTime ? "step" : undefined}>
           <div className="billets-step-header">
             <span className="billets-step-num">1</span>
-            <h2>Choisissez votre créneau</h2>
+            <h2>{t('reservation_billets.step1_title')}</h2>
           </div>
 
           <div className="billets-section">
@@ -260,9 +266,9 @@ export default function ReservationBillets() {
             <div className="billets-substep">
               <h3 className="billets-substep-title">
                 <span className="billets-substep-num">A</span>
-                Choisissez une date
+                {t('reservation_billets.step1_desc')}
               </h3>
-              <p className="billets-section-sub">Sélectionnez le jour de votre visite</p>
+              <p className="billets-section-sub">{t('reservation_billets.step1_desc')}</p>
 
               <div className="calendar">
                 <div className="calendar-header">
@@ -271,7 +277,7 @@ export default function ReservationBillets() {
                   <button onClick={nextMonth}>&#8250;</button>
                 </div>
                 <div className="calendar-grid">
-                  {["L", "M", "M", "J", "V", "S", "D"].map((d, i) => (
+                  {JOURS.map((d, i) => (
                     <div key={i} className="calendar-day-label">{d}</div>
                   ))}
                   {Array(firstDay).fill(null).map((_, i) => <div key={`e-${i}`} />)}
@@ -302,8 +308,8 @@ export default function ReservationBillets() {
             <div className={`billets-substep ${!selectedDate ? "billets-substep--locked" : ""}`}>
               <h3 className="billets-substep-title">
                 <span className="billets-substep-num">B</span>
-                Choisissez un horaire
-                {!selectedDate && <span className="billets-substep-lock-hint">— choisissez d'abord une date</span>}
+                {t('reservation_billets.choose_date')}
+                {!selectedDate && <span className="billets-substep-lock-hint">— {t('reservation_billets.step1_desc')}</span>}
               </h3>
               <p className="billets-section-sub">
                 {selectedDate
@@ -333,7 +339,7 @@ export default function ReservationBillets() {
                         <>
                           <span className="horaire-places">{getSlotLabel(h)}</span>
                           {disposChargees && dispos[h]?.disponibles > 0 && dispos[h]?.disponibles <= 5 && (
-                            <span className="horaire-urgence">Presque complet !</span>
+                            <span className="horaire-urgence">{t('reservation_billets.nearly_full')}</span>
                           )}
                         </>
                       )}
@@ -351,13 +357,13 @@ export default function ReservationBillets() {
           <div className="billets-step" aria-current={selectedTime ? "step" : undefined}>
             <div className="billets-step-header">
               <span className="billets-step-num">2</span>
-              <h2>Sélectionnez vos billets</h2>
+              <h2>{t('reservation_billets.step2_title')}</h2>
             </div>
             <div className="billets-section">
               {placesRestantes !== null && disposChargees && (
                 <div className="places-jauge" style={{ marginBottom: "16px" }}>
                   <span>
-                    {placesRestantes} place{placesRestantes > 1 ? "s" : ""} disponible{placesRestantes > 1 ? "s" : ""}
+                    {placesRestantes} {t('reservation_billets.step2_desc')}
                   </span>
                   <div className="jauge-bar">
                     <div
@@ -419,7 +425,7 @@ export default function ReservationBillets() {
                   onClick={handleAjouterPanier}
                   disabled={totalBillets === 0}
                 >
-                  <i className="bi bi-bag"></i> Ajouter au panier
+                  <i className="bi bi-bag"></i> {t('reservation_billets.add_cart')}
                 </button>
               </div>
             </div>
@@ -438,17 +444,17 @@ export default function ReservationBillets() {
                 <img src={logoNoirFond} alt="ALTER" />
               </div>
               <div className="modal-text">
-                <h3>Ajouté au panier</h3>
-                <p className="modal-expo">ALTER — {totalBillets} billet{totalBillets > 1 ? "s" : ""}</p>
+                <h3>{t('panier.articles')}</h3>
+                <p className="modal-expo">ALTER — {totalBillets} {t('reservation_billets.selected')}</p>
                 <p className="modal-expo" style={{ fontSize: "0.8rem", color: "#555" }}>
                   {selectedDate} {MOIS[month].toLowerCase()} {year} à {selectedTime}
                 </p>
                 <div className="modal-actions">
                   <button className="btn-dark" onClick={() => setShowModal(false)}>
-                    Continuer mes achats
+                    {t('panier.continue')}
                   </button>
                   <button className="btn-green" onClick={() => window.location.href = "/panier"}>
-                    Voir mon panier
+                    {t('panier.view_cart')}
                   </button>
                 </div>
               </div>

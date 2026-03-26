@@ -1,17 +1,12 @@
 import { useState, useEffect } from "react";
+import { Helmet } from 'react-helmet';
+import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Confirmation.css';
 import { API_BASE_URL } from '../config/api';
 
 const API = API_BASE_URL;
-
-const LABEL_BILLET = {
-  PLEIN_TARIF:         "Plein tarif",
-  MOINS_18:            "Tarif -18 ans",
-  DIX_HUIT_VINGTCINQ: "18–25 ans",
-  HANDICAP:            "Tarif handicap",
-};
 
 function formatDate(str) {
   if (!str) return str;
@@ -27,11 +22,25 @@ function groupBillets(billets) {
   }, {});
 }
 
+function getLabelBillet(t) {
+  return {
+    PLEIN_TARIF:         t('informations.plein_tarif'),
+    MOINS_18:            t('informations.tarif_mineur'),
+    DIX_HUIT_VINGTCINQ:  t('informations.tarif_25'),
+    HANDICAP:            t('informations.tarif_handicap'),
+  };
+}
+
 export default function Confirmation() {
+  const { t } = useTranslation();
   const [reservations, setReservations] = useState([]);
   const [commandes,    setCommandes]    = useState([]);
   const [loading,      setLoading]      = useState(true);
   const [emailSimule,  setEmailSimule]  = useState(false);
+
+  useEffect(() => {
+    document.title = t('confirmation.title_doc');
+  }, [t]);
 
   const token   = localStorage.getItem("token");
   const isGuest = !token;
@@ -70,7 +79,7 @@ export default function Confirmation() {
   };
 
   const handleAnnuler = async (id) => {
-    if (!window.confirm("Voulez-vous annuler cette réservation ?")) return;
+    if (!window.confirm(t('confirmation.confirm_cancel'))) return;
     try {
       const res = await fetch(`${API}/api/reservations/cancel`, {
         method: "POST",
@@ -79,14 +88,18 @@ export default function Confirmation() {
       });
       if (res.ok) fetchAll();
     } catch {
-      alert("Erreur lors de l'annulation.");
+      alert(t('confirmation.error_cancel'));
     }
   };
 
   const hasContent = reservations.length > 0 || commandes.length > 0;
+  const LABEL_BILLET = getLabelBillet(t);
 
   return (
     <>
+      <Helmet>
+        <title>{t('confirmation.title_doc')}</title>
+      </Helmet>
       <Navbar />
       <main className="confirmation-main">
         <div className="confirmation-box">
@@ -96,12 +109,12 @@ export default function Confirmation() {
             <div className="confirmation-success-icon">
               <i className="bi bi-check-lg"></i>
             </div>
-            <h2>Commande confirmée !</h2>
+            <h2>{t('confirmation.success_title')}</h2>
             <p className="confirmation-mail-info">
               <i className="bi bi-envelope"></i>{" "}
               {emailSimule
-                ? "Email de confirmation simule (aucun envoi reel)."
-                : "Aucun email n'est envoye automatiquement."}
+                ? t('confirmation.email_simulated')
+                : t('confirmation.no_email_sent')}
             </p>
           </div>
 
@@ -110,14 +123,14 @@ export default function Confirmation() {
             <div className="confirmation-guest">
               <i className="bi bi-person-circle"></i>
               <p>
-                Vous avez commande en tant qu'invite. La confirmation email est simulee sur cette interface.
+                {t('confirmation.guest_order_notice')}
               </p>
               <p className="confirmation-guest-sub">
-                Créez un compte pour retrouver vos réservations à tout moment.
+                {t('confirmation.guest_create_account')}
               </p>
               <div className="confirmation-guest-actions">
                 <button className="btn-dark" onClick={() => window.location.href = '/register'}>
-                  Créer un compte
+                  {t('auth.register_button')}
                 </button>
               </div>
             </div>
@@ -131,7 +144,7 @@ export default function Confirmation() {
               {reservations.length > 0 && (
                 <section className="confirmation-section">
                   <h3 className="confirmation-section-title">
-                    <i className="bi bi-ticket-perforated"></i> Billets d'exposition
+                    <i className="bi bi-ticket-perforated"></i> {t('confirmation.tickets')}
                   </h3>
                   {reservations.map((r) => {
                     const billets = r.billets ? groupBillets(r.billets) : null;
@@ -169,7 +182,7 @@ export default function Confirmation() {
 
                             <div className="confirmation-btns">
                               <button className="btn-annuler" onClick={() => handleAnnuler(r.id)}>
-                                <i className="bi bi-x-circle"></i> Annuler ce billet
+                                <i className="bi bi-x-circle"></i> {t('confirmation.cancel_ticket')}
                               </button>
                             </div>
                           </div>
@@ -210,7 +223,7 @@ export default function Confirmation() {
               {commandes.length > 0 && (
                 <section className="confirmation-section">
                   <h3 className="confirmation-section-title">
-                    <i className="bi bi-bag"></i> Commandes boutique
+                    <i className="bi bi-bag"></i> {t('confirmation.orders')}
                   </h3>
                   {commandes.map((c) => (
                     <div key={c.id} className="confirmation-row">
@@ -260,11 +273,11 @@ export default function Confirmation() {
 
           <div className="confirmation-footer-actions">
             <button className="btn-dark" onClick={() => window.location.href = "/"}>
-              Retour à l'accueil
+              {t('confirmation.back_home')}
             </button>
             {!isGuest && (
               <button className="btn-dark" onClick={() => window.location.href = "/reservation/billets"}>
-                <i className="bi bi-plus"></i> Nouvelle réservation
+                <i className="bi bi-plus"></i> {t('confirmation.new_reservation')}
               </button>
             )}
           </div>

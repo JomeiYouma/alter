@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from 'react-i18next';
+import { Helmet } from 'react-helmet';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Admin.css';
@@ -7,6 +9,7 @@ import { API_BASE_URL } from '../config/api';
 const API = API_BASE_URL;
 
 export default function Admin() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("stats");
   const [reservations, setReservations] = useState([]);
   const [users, setUsers] = useState([]);
@@ -30,7 +33,7 @@ export default function Admin() {
       });
       const data = await res.json();
       if (res.ok) setReservations(data.reservations);
-    } catch { setError("Erreur chargement réservations"); }
+    } catch { setError(t('admin.error_loading_reservations')); }
   };
 
   const fetchUsers = async () => {
@@ -40,11 +43,11 @@ export default function Admin() {
       });
       const data = await res.json();
       if (res.ok) setUsers(data.users);
-    } catch { setError("Erreur chargement utilisateurs"); }
+    } catch { setError(t('admin.error_loading_users')); }
   };
 
   const handleCancel = async (id) => {
-    if (!window.confirm("Annuler cette réservation ?")) return;
+    if (!window.confirm(t('admin.confirm_cancel_reservation'))) return;
     try {
       const res = await fetch(`${API}/api/reservations/cancel`, {
         method: "POST",
@@ -52,7 +55,7 @@ export default function Admin() {
         body: JSON.stringify({ id })
       });
       if (res.ok) fetchReservations();
-    } catch { setError("Erreur annulation"); }
+    } catch { setError(t('admin.error_cancel')); }
   };
 
   const handleUpdateRole = async (id, newRole) => {
@@ -64,14 +67,14 @@ export default function Admin() {
         body: JSON.stringify({ id, role: newRole })
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || "Erreur"); return; }
-      setSuccess("Rôle mis à jour !");
+      if (!res.ok) { setError(data.error || t('admin.error_role_update')); return; }
+      setSuccess(t('admin.success_role_updated'));
       fetchUsers();
-    } catch { setError("Erreur mise à jour rôle"); }
+    } catch { setError(t('admin.error_role_update')); }
   };
 
   const handleDeleteUser = async (id) => {
-    if (!window.confirm("Supprimer cet utilisateur ? Cette action est irréversible.")) return;
+    if (!window.confirm(t('admin.confirm_delete_user'))) return;
     setError(""); setSuccess("");
     try {
       const res = await fetch(`${API}/api/users/delete`, {
@@ -80,10 +83,10 @@ export default function Admin() {
         body: JSON.stringify({ id })
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || "Erreur"); return; }
-      setSuccess("Utilisateur supprimé.");
+      if (!res.ok) { setError(data.error || t('admin.error_delete')); return; }
+      setSuccess(t('admin.success_user_deleted'));
       fetchUsers();
-    } catch { setError("Erreur suppression"); }
+    } catch { setError(t('admin.error_delete')); }
   };
 
   const totalResas = reservations.length;
@@ -93,21 +96,24 @@ export default function Admin() {
 
   return (
     <>
+      <Helmet>
+        <title>{t('admin.title_doc')}</title>
+      </Helmet>
       <Navbar />
       <main className="admin-main">
         <div className="admin-container">
 
           <div className="admin-sidebar">
-            <h3 className="admin-sidebar-title">Back Office</h3>
+            <h3 className="admin-sidebar-title">{t('admin.title')}</h3>
             <nav className="admin-nav">
               <button className={activeTab === 'stats' ? 'active' : ''} onClick={() => { setActiveTab('stats'); setError(""); setSuccess(""); }}>
-                <i className="bi bi-bar-chart"></i> Statistiques
+                <i className="bi bi-bar-chart"></i> {t('admin.stats_nav')}
               </button>
               <button className={activeTab === 'reservations' ? 'active' : ''} onClick={() => { setActiveTab('reservations'); setError(""); setSuccess(""); }}>
-                <i className="bi bi-calendar3"></i> Réservations
+                <i className="bi bi-calendar3"></i> {t('admin.reservations_nav')}
               </button>
               <button className={activeTab === 'users' ? 'active' : ''} onClick={() => { setActiveTab('users'); setError(""); setSuccess(""); }}>
-                <i className="bi bi-people"></i> Utilisateurs
+                <i className="bi bi-people"></i> {t('admin.users_nav')}
               </button>
             </nav>
           </div>
@@ -117,39 +123,39 @@ export default function Admin() {
             {/* Stats */}
             {activeTab === 'stats' && (
               <div className="admin-section">
-                <h2>Statistiques</h2>
+                <h2>{t('admin.stats_heading')}</h2>
                 <div className="stats-grid">
                   <div className="stat-card">
                     <i className="bi bi-calendar-check"></i>
                     <p className="stat-value">{totalResas}</p>
-                    <p className="stat-label">Total réservations</p>
+                    <p className="stat-label">{t('admin.total_reservations')}</p>
                   </div>
                   <div className="stat-card green">
                     <i className="bi bi-check-circle"></i>
                     <p className="stat-value">{resasActives}</p>
-                    <p className="stat-label">Réservations actives</p>
+                    <p className="stat-label">{t('admin.active_reservations')}</p>
                   </div>
                   <div className="stat-card red">
                     <i className="bi bi-x-circle"></i>
                     <p className="stat-value">{resasAnnulees}</p>
-                    <p className="stat-label">Annulations</p>
+                    <p className="stat-label">{t('admin.cancellations')}</p>
                   </div>
                   <div className="stat-card blue">
                     <i className="bi bi-people"></i>
                     <p className="stat-value">{totalPlaces}</p>
-                    <p className="stat-label">Places réservées</p>
+                    <p className="stat-label">{t('admin.reserved_places')}</p>
                   </div>
                 </div>
                 <div className="stats-extra">
                   <div className="stat-card">
                     <i className="bi bi-person-check"></i>
                     <p className="stat-value">{users.length}</p>
-                    <p className="stat-label">Utilisateurs inscrits</p>
+                    <p className="stat-label">{t('admin.registered_users')}</p>
                   </div>
                   <div className="stat-card">
                     <i className="bi bi-shield-check"></i>
                     <p className="stat-value">{users.filter(u => u.role === 'admin').length}</p>
-                    <p className="stat-label">Administrateurs</p>
+                    <p className="stat-label">{t('admin.admins')}</p>
                   </div>
                 </div>
               </div>
@@ -158,21 +164,21 @@ export default function Admin() {
             {/* Réservations */}
             {activeTab === 'reservations' && (
               <div className="admin-section">
-                <h2>Toutes les réservations</h2>
+                <h2>{t('admin.all_reservations')}</h2>
                 {error && <p className="error">{error}</p>}
                 {reservations.length === 0 ? (
-                  <p className="empty">Aucune réservation.</p>
+                  <p className="empty">{t('admin.no_reservations')}</p>
                 ) : (
                   <table className="admin-table">
                     <thead>
                       <tr>
-                        <th>ID</th>
-                        <th>Email</th>
-                        <th>Date</th>
-                        <th>Heure</th>
-                        <th>Places</th>
-                        <th>Statut</th>
-                        <th>Action</th>
+                        <th>{t('admin.id')}</th>
+                        <th>{t('admin.email')}</th>
+                        <th>{t('admin.date')}</th>
+                        <th>{t('admin.time')}</th>
+                        <th>{t('admin.places')}</th>
+                        <th>{t('admin.status')}</th>
+                        <th>{t('admin.action')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -185,13 +191,13 @@ export default function Admin() {
                           <td>{r.places}</td>
                           <td>
                             <span className={`status ${r.annulation ? 'annule' : 'actif'}`}>
-                              {r.annulation ? 'Annulé' : 'Actif'}
+                              {r.annulation ? t('admin.cancelled') : t('admin.active')}
                             </span>
                           </td>
                           <td>
                             {!r.annulation && (
                               <button className="btn-cancel" onClick={() => handleCancel(r.id)}>
-                                Annuler
+                                {t('admin.cancel')}
                               </button>
                             )}
                           </td>
@@ -206,28 +212,28 @@ export default function Admin() {
             {/* Utilisateurs */}
             {activeTab === 'users' && (
               <div className="admin-section">
-                <h2>Utilisateurs</h2>
+                <h2>{t('admin.all_users')}</h2>
                 {error && <p className="error">{error}</p>}
                 {success && <p className="success">{success}</p>}
                 {users.length === 0 ? (
-                  <p className="empty">Aucun utilisateur.</p>
+                  <p className="empty">{t('admin.no_users')}</p>
                 ) : (
                   <table className="admin-table">
                     <thead>
                       <tr>
-                        <th>ID</th>
-                        <th>Nom</th>
-                        <th>Email</th>
-                        <th>Rôle</th>
-                        <th>Inscription</th>
-                        <th>Actions</th>
+                        <th>{t('admin.id')}</th>
+                        <th>{t('admin.name')}</th>
+                        <th>{t('admin.email')}</th>
+                        <th>{t('admin.role')}</th>
+                        <th>{t('admin.registration')}</th>
+                        <th>{t('admin.action')}</th>
                       </tr>
                     </thead>
                     <tbody>
                       {users.map(u => (
                         <tr key={u.id} className={u.email === currentEmail ? 'current-user' : ''}>
                           <td>#{u.id}</td>
-                          <td>{u.prenom && u.nom ? `${u.prenom} ${u.nom}` : "—"}</td>
+                          <td>{u.prenom && u.nom ? `${u.prenom} ${u.nom}` : t('admin.empty_state')}</td>
                           <td>{u.email}</td>
                           <td>
                             <select
@@ -236,18 +242,18 @@ export default function Admin() {
                               onChange={(e) => handleUpdateRole(u.id, e.target.value)}
                               disabled={u.email === currentEmail}
                             >
-                              <option value="user">Utilisateur</option>
-                              <option value="admin">Admin</option>
+                              <option value="user">{t('admin.user')}</option>
+                              <option value="admin">{t('admin.admin')}</option>
                             </select>
                           </td>
-                          <td>{u.created_at ? new Date(u.created_at).toLocaleDateString('fr-FR') : "—"}</td>
+                          <td>{u.created_at ? new Date(u.created_at).toLocaleDateString('fr-FR') : t('admin.empty_state')}</td>
                           <td>
                             {u.email !== currentEmail ? (
                               <button className="btn-delete" onClick={() => handleDeleteUser(u.id)}>
-                                <i className="bi bi-trash"></i> Supprimer
+                                <i className="bi bi-trash"></i> {t('admin.delete')}
                               </button>
                             ) : (
-                              <span className="current-label">Vous</span>
+                              <span className="current-label">{t('admin.you')}</span>
                             )}
                           </td>
                         </tr>

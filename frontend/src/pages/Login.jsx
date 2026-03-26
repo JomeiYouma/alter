@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Helmet } from 'react-helmet';
+import { useTranslation } from 'react-i18next';
 import './css/Auth.css';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -7,6 +9,7 @@ import { API_BASE_URL } from '../config/api';
 const API = API_BASE_URL;
 
 export default function Login() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -29,7 +32,7 @@ export default function Login() {
         body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
-      if (!res.ok) { setError(data.error || "Identifiants incorrects"); return; }
+      if (!res.ok) { setError(data.error || t('auth.error_login')); return; }
       localStorage.setItem("token", data.token);
       localStorage.setItem("role", data.role ?? "user");
       localStorage.setItem("email", email);
@@ -43,12 +46,15 @@ export default function Login() {
         window.location.href = "/profil";
       }
     } catch {
-      setError("Impossible de contacter le serveur");
+      setError(t('auth.error_server'));
     }
   };
 
   return (
     <>
+      <Helmet>
+        <title>{t('auth.title_doc_login')}</title>
+      </Helmet>
       <Navbar />
       <div className="auth-container">
 
@@ -56,15 +62,15 @@ export default function Login() {
         <div className="glow glow-top-left"></div>
         <div className="glow glow-bottom-right"></div>
         
-        <h2>Connexion</h2>
+        <h2>{t('auth.login_title')}</h2>
         <div className="auth-box">
           {error && <p className="error">{error}</p>}
-          <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <input type="password" placeholder="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <a href="/mot-de-passe-oublie" className="forgot-password">Mot de passe oublié ?</a>
-          <button onClick={handleSubmit}>Se connecter</button>
+          <input type="email" placeholder={t('auth.email')} value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input type="password" placeholder={t('auth.password')} value={password} onChange={(e) => setPassword(e.target.value)} />
+          <a href="/mot-de-passe-oublie" className="forgot-password">{t('auth.forgot_password')}</a>
+          <button onClick={handleSubmit}>{t('auth.login_button')}</button>
         </div>
-        <p>Pas de compte ? <a href="/register">S'inscrire</a></p>
+        <p>{t('auth.no_account')} <a href="/register">{t('auth.register_link')}</a></p>
       </div>
       <Footer />
     </>

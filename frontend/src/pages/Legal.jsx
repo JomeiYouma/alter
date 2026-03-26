@@ -1,8 +1,15 @@
 import React, { useRef, useEffect } from 'react';
+import { Helmet } from 'react-helmet';
+import { useTranslation } from 'react-i18next';
 import { gsap } from 'gsap';
 
 export default function Legal() {
+  const { t } = useTranslation();
   const boxRef = useRef(null);
+
+  useEffect(() => {
+    document.title = t('legal.title_doc');
+  }, [t]);
 
   useEffect(() => {
     // Animation GSAP basique sur un élément "3D" CSS
@@ -18,11 +25,14 @@ export default function Legal() {
 
   return (
     <div style={{ padding: '50px', maxWidth: '800px', margin: '0 auto' }}>
-      <h1>Mentions Légales</h1>
+      <Helmet>
+        <title>{t('legal.title_doc')}</title>
+      </Helmet>
+      <h1>{t('legal.title')}</h1>
       <p style={{ marginTop: '20px', lineHeight: '1.6' }}>
-        <strong>Éditeur du site :</strong> Alter Exposition<br />
-        <strong>Hébergement :</strong> Ce site est hébergé de manière sécurisée (Let's Encrypt).<br />
-        <strong>Propriété intellectuelle :</strong> Tous les éléments liés à "Akira" sont la propriété de leurs créateurs respectifs. L'exposition étudiante est à but non lucratif.
+        <strong>{t('legal.editor')}</strong> {t('legal.editor_val')}<br />
+        <strong>{t('legal.hosting')}</strong> {t('legal.hosting_val')}<br />
+        <strong>{t('legal.property')}</strong> {t('legal.property_val')}
       </p>
 
       <div style={{ marginTop: '50px', display: 'flex', justifyContent: 'center' }}>
@@ -40,7 +50,7 @@ export default function Legal() {
         </div>
       </div>
       <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '0.8rem', opacity: 0.7 }}>
-        (Élément animé via GSAP)
+        {t('legal.animated_element')}
       </p>
     </div>
   );
