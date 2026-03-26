@@ -61,6 +61,22 @@ export default function Navbar() {
     };
   }, []);
 
+  const LangToggle = ({ isMobile }) => {
+    const isFr = i18n.language.startsWith('fr');
+    return (
+      <button 
+        className={`lang-toggle ${isMobile ? 'mobile' : ''}`} 
+        title={t('navbar.changelang_title', "Changer de langue")} 
+        aria-label={t('navbar.changelang_aria', `Langue sélectionnée : ${isFr ? 'Français' : 'English'}`)}
+        onClick={toggleLanguage}
+      >
+        <span className={isFr ? "active" : ""}>FR</span>
+        <span className="separator">|</span>
+        <span className={!isFr ? "active" : ""}>EN</span>
+      </button>
+    );
+  };
+
   // Sur la home, évite un rechargement inutile si déjà sur "/"
   const handleHomeClick = (e) => {
     if (location.pathname === "/") e.preventDefault();
@@ -101,15 +117,13 @@ export default function Navbar() {
         >
           {t('navbar.boutique', "BOUTIQUE")}
         </NavItem>
-        <span 
-          className="nav-lang" 
-          title={t('navbar.changelang_title', "Changer de langue")} 
-          aria-label={t('navbar.changelang_aria', `Langue sélectionnée : ${i18n.language.startsWith('fr') ? 'Français' : 'English'}`)}
-          onClick={toggleLanguage}
-          style={{ cursor: 'pointer' }}
+        <NavItem
+          to="/boutique"
+          active={location.pathname === "/boutique"}
         >
-          {i18n.language.startsWith('fr') ? 'FR >' : 'EN >'}
-        </span>
+          {t('navbar.boutique', "BOUTIQUE")}
+        </NavItem>
+        <LangToggle />
       </div>
 
       {/* ── Actions desktop ── */}
@@ -162,15 +176,14 @@ export default function Navbar() {
         >
           {t('navbar.boutique', "BOUTIQUE")}
         </NavItem>
-        <span 
-          className="nav-lang" 
-          title={t('navbar.changelang_title', "Changer de langue")} 
-          aria-label={t('navbar.changelang_aria', `Langue sélectionnée : ${i18n.language.startsWith('fr') ? 'Français' : 'English'}`)}
-          onClick={toggleLanguage}
-          style={{ cursor: 'pointer' }}
+        <NavItem
+          to="/boutique"
+          active={location.pathname === "/boutique"}
+          onClick={() => setMenuOpen(false)}
         >
-          {i18n.language.startsWith('fr') ? 'FR >' : 'EN >'}
-        </span>
+          {t('navbar.boutique', "BOUTIQUE")}
+        </NavItem>
+        <LangToggle isMobile />
         <Link
           to="/reservation"
           className="btn-reserve"

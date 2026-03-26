@@ -26,8 +26,7 @@
   gap: 16px;
 }
 
-.nav-links a,
-.nav-lang {
+.nav-links a {
   position: relative;
   padding: 8px 12px;
   font-family: var(--font-secondary);
@@ -138,9 +137,50 @@
 }
 
 /* ── SÉLECTEUR DE LANGUE ── */
-.nav-lang {
-  user-select: none;
-  color: var(--text-muted);
+.lang-toggle {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 4px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-light);
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+  margin-left: 8px;
+}
+
+.lang-toggle:hover {
+  border-color: rgba(230, 57, 70, 0.6);
+  background: rgba(230, 57, 70, 0.08);
+}
+
+.lang-toggle:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.lang-toggle span {
+  opacity: 0.3;
+  transition: opacity 0.3s, color 0.3s;
+}
+
+.lang-toggle span.active {
+  opacity: 1;
+  color: var(--color-red);
+}
+
+.lang-toggle .separator {
+  opacity: 0.2;
+}
+
+.lang-toggle.mobile {
+  margin: 10px 12px;
+  align-self: flex-start;
 }
 
 /* ── BURGER MENU ── */
@@ -187,8 +227,7 @@
 
 .nav-mobile.open { display: flex; }
 
-.nav-mobile a,
-.nav-mobile .nav-lang {
+.nav-mobile a {
   position: relative;
   font-family: var(--font-secondary);
   font-size: 0.9rem;
