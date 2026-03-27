@@ -56,7 +56,7 @@ const items = [
 
   // [1] Turbo Engine - vitesse
   new Item({
-    name: 'Moteur forgÃ©',
+    name: 'Moteur forgé',
     nameKey: 'game.items.engine.name',
     description: 'Vitesse max +30',
     descriptionKey: 'game.items.engine.desc',
@@ -186,7 +186,7 @@ const items = [
 
   // [11] Cadence amelioree
   new Item({
-    name: 'Cadence amÃ©liorÃ©e',
+    name: 'Cadence améliorée',
     nameKey: 'game.items.fire_rate.name',
     description: 'Temps de recharge -50ms',
     descriptionKey: 'game.items.fire_rate.desc',
@@ -238,9 +238,9 @@ const items = [
 
   // [15] Microchip avance
   new Item({
-    name: 'Microchip avancÃ©',
+    name: 'Microchip avancé',
     nameKey: 'game.items.microchip.name',
-    description: '+0.5 accÃ©lÃ©ration',
+    description: '+0.5 accélération',
     descriptionKey: 'game.items.microchip.desc',
     type: 'add',
     usedVar: 'acceleration',
@@ -266,7 +266,7 @@ const items = [
   new Item({
     name: 'Ailerons lateraux',
     nameKey: 'game.items.side_fins.name',
-    description: 'Vitesse latÃ©rale +30',
+    description: 'Vitesse latérale +30',
     descriptionKey: 'game.items.side_fins.desc',
     type: 'add',
     usedVar: 'maxSideSpeed',
@@ -329,7 +329,7 @@ const items = [
 
   // [22] Pointes metalliques
   new Item({
-    name: 'Pointes mÃ©talliques',
+    name: 'Pointes métalliques',
     nameKey: 'game.items.metal_spikes.name',
     description: 'Degats de contact +2',
     descriptionKey: 'game.items.metal_spikes.desc',
@@ -407,7 +407,7 @@ const items = [
 
   // [28] Champ de repulsion
   new Item({
-    name: 'Champ de rÃ©pulsion',
+    name: 'Champ de répulsion',
     nameKey: 'game.items.repulsion_field.name',
     description: 'Remplace votre arme',
     descriptionKey: 'game.items.replaces_weapon.desc',
@@ -420,7 +420,7 @@ const items = [
 
   // [29] Desintegrator
   new Item({
-    name: 'DÃ©sintÃ©grateur',
+    name: 'Désintégrateur',
     nameKey: 'game.items.disintegrator.name',
     description: 'Remplace votre arme',
     descriptionKey: 'game.items.replaces_weapon.desc',
@@ -446,7 +446,7 @@ const items = [
 
   // [31] Fusil a tetes chercheuses
   new Item({
-    name: 'Fusil Ã  tÃªtes chercheuses',
+    name: 'Fusil à têtes chercheuses',
     nameKey: 'game.items.homing_rifle.name',
     description: 'Remplace votre arme',
     descriptionKey: 'game.items.replaces_weapon.desc',
@@ -474,7 +474,7 @@ const items = [
   new Item({
     name: 'Module de guidage',
     nameKey: 'game.items.guidance_module.name',
-    description: 'Tirs tÃ©lÃ©guidÃ©s',
+    description: 'Tirs téléguidés',
     descriptionKey: 'game.items.guidance_module.desc',
     type: 'weaponStat',
     usedVar: 'headed',

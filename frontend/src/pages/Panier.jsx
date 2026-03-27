@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
@@ -46,7 +46,7 @@ export default function Panier() {
     window.dispatchEvent(new Event("panierUpdated"));
   };
 
-  // Supprime par id + type pour Ã©viter toute collision entre produits et billets
+  // Supprime par id + type pour éviter toute collision entre produits et billets
   const removeItem = (id, type) => {
     syncPanier(panier.filter(item => !(item.id === id && item.type === type)));
   };
@@ -75,7 +75,7 @@ export default function Panier() {
     return acc + parseFloat(item.prix);
   }, 0);
 
-  // Nombre total d'articles (unitÃ©s, pas lignes)
+  // Nombre total d'articles (unités, pas lignes)
   const totalArticles = panier.reduce((acc, item) => {
     if (item.type === 'produit') return acc + (item.quantite || 1);
     return acc + (item.places || 1);
@@ -131,13 +131,13 @@ export default function Panier() {
           {panier.length > 0 && (
             <div className="panier-total-row">
               <span>{t('panier.total')}</span>
-              <span>{total.toFixed(2)} â‚¬</span>
+              <span>{total.toFixed(2)} €</span>
             </div>
           )}
 
           <div className="panier-footer">
             <button className="btn-dark" onClick={() => window.location.href = '/reservation/billets'}>
-              {t('panier.confirm')}
+              {t('panier.continue')}
             </button>
             <button
               className="btn-green"
@@ -150,7 +150,7 @@ export default function Panier() {
         </div>
       </main>
 
-      {/* â”€â”€ Modal auth / invitÃ© â”€â”€ */}
+      {/* â”€â”€ Modal auth / invité â”€â”€ */}
       {showAuth && (
         <div className="modal-overlay">
           <div className="modal-auth">
@@ -257,19 +257,19 @@ function RowProduit({ item, onUpdate, onRemove, t }) {
         </div>
       </div>
 
-      <div className="panier-date"><p>â€”</p></div>
+      <div className="panier-date"><p>—</p></div>
 
       <div className="panier-detail-col">
         <div className="panier-qty">
-          <button onClick={() => onUpdate(item.id, -1)}>âˆ’</button>
+          <button onClick={() => onUpdate(item.id, -1)}>&minus;</button>
           <span>{qty}</span>
           <button onClick={() => onUpdate(item.id, +1)}>+</button>
         </div>
-        <span className="panier-prix-unit">{parseFloat(item.prix).toFixed(2)} â‚¬ / unitÃ©</span>
+        <span className="panier-prix-unit">{parseFloat(item.prix).toFixed(2)} € / unité</span>
       </div>
 
       <div className="panier-total-col">
-        <span className="panier-total">{total} â‚¬</span>
+        <span className="panier-total">{total} €</span>
         <button className="panier-remove" onClick={() => onRemove(item.id, 'produit')} title={t('panier.remove')}>
           <i className="bi bi-trash"></i>
         </button>
@@ -291,12 +291,12 @@ function RowBillet({ item, onRemove, t }) {
         <div className="panier-img"></div>
         <div>
           <p className="panier-nom">{item.nom}</p>
-          <p className="panier-tarif">Billet d'entrÃ©e</p>
+          <p className="panier-tarif">Billet d'entrée</p>
         </div>
       </div>
 
       <div className="panier-date">
-        <p>{item.date || 'â€”'}</p>
+        <p>{item.date || '—'}</p>
         <p>{item.time || ''}</p>
       </div>
 
@@ -305,7 +305,7 @@ function RowBillet({ item, onRemove, t }) {
           <ul className="panier-billets-list">
             {grouped.map(b => (
               <li key={b.type}>
-                <span className="billet-qte">{b.qte}Ã—</span>
+                <span className="billet-qte">{b.qte}&times;</span>
                 <span className="billet-label">
                   {LABEL_BILLET[b.type] ?? b.type.replace(/_/g, ' ').toLowerCase()}
                 </span>
@@ -327,12 +327,12 @@ function RowBillet({ item, onRemove, t }) {
               <li key={b.type}>
                 {parseFloat(b.prixUnit) === 0
                   ? <span className="billet-gratuit">Gratuit</span>
-                  : `${(parseFloat(b.prixUnit) * b.qte).toFixed(2)} â‚¬`}
+                  : `${(parseFloat(b.prixUnit) * b.qte).toFixed(2)} €`}
               </li>
             ))}
           </ul>
         )}
-        <span className="panier-total">{parseFloat(item.prix).toFixed(2)} â‚¬</span>
+        <span className="panier-total">{parseFloat(item.prix).toFixed(2)} €</span>
         <button className="panier-remove" onClick={() => onRemove(item.id, 'billet')} title={t('panier.remove')}>
           <i className="bi bi-trash"></i>
         </button>

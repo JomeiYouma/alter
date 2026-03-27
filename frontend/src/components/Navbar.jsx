@@ -117,12 +117,6 @@ export default function Navbar() {
         >
           {t('navbar.boutique', "BOUTIQUE")}
         </NavItem>
-        <NavItem
-          to="/boutique"
-          active={location.pathname === "/boutique"}
-        >
-          {t('navbar.boutique', "BOUTIQUE")}
-        </NavItem>
         <LangToggle />
       </div>
 

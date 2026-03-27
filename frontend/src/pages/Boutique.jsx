@@ -42,7 +42,7 @@ export default function Boutique() {
   const ajouterAuPanier = (produit) => {
     const panier = JSON.parse(localStorage.getItem("panier") || "[]");
 
-    // VÃ©rifier si le produit est dÃ©jÃ  dans le panier
+    // Vérifier si le produit est déjà dans le panier
     const existant = panier.find(item => item.id === produit.id && item.type === 'produit');
 
     if (existant) {
@@ -85,7 +85,7 @@ export default function Boutique() {
 
       <main className="boutique-main">
 
-        {/* Glows dÃ©coratifs */}
+        {/* Glows décoratifs */}
         <div className="glow glow-top-left"></div>
         <div className="glow glow-bottom-right"></div>
 
@@ -135,12 +135,12 @@ export default function Boutique() {
             <div key={produit.id} className="boutique-card">
               <div className="boutique-img"></div>
               <div className="boutique-info">
-                <span className={`boutique-cat cat-${produit.categorie.toLowerCase().replace('Ãª', 'e').replace('Ã®', 'i')}`}>
+                <span className={`boutique-cat cat-${produit.categorie.toLowerCase().replace('ê', 'e').replace('î', 'i')}`}>
                   {produit.categorie}
                 </span>
                 <p className="boutique-nom">{produit.nom}</p>
                 <div className="boutique-footer">
-                  <p className="boutique-prix">{parseFloat(produit.prix).toFixed(2)}â‚¬</p>
+                  <p className="boutique-prix">{parseFloat(produit.prix).toFixed(2)}€</p>
                   <button className="boutique-add" onClick={() => ajouterAuPanier(produit)} title={t('boutique.add_to_cart')}>
                     <i className="bi bi-cart"></i>
                   </button>

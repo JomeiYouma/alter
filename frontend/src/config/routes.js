@@ -141,9 +141,9 @@ export const APP_ROUTES = [
     path: '/plan-du-site',
     component: Sitemap,
     label: 'Plan du site',
-    section: 'Informations legales',
+    section: 'Informations',
     contentType: 'legal',
-    includeInSitemap: false,
+    includeInSitemap: true,
   },
   {
     path: '/admin',

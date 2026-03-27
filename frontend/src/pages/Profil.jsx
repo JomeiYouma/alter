@@ -24,7 +24,7 @@ export default function Profil() {
   const [photoPreview, setPhotoPreview] = useState(null);
   const [editMode, setEditMode] = useState(false);
 
-  const email = localStorage.getItem("email") || "â€”";
+  const email = localStorage.getItem("email") || "—";
   const role = localStorage.getItem("role") || "user";
   const token = localStorage.getItem("token");
 
@@ -193,7 +193,7 @@ export default function Profil() {
                 </div>
               )}
             </div>
-            <p className="profil-nom">{nom && prenom ? `${prenom} ${nom}` : "â€”"}</p>
+            <p className="profil-nom">{nom && prenom ? `${prenom} ${nom}` : "—"}</p>
             <p className="profil-email">{email}</p>
             <span className={`profil-role ${role === 'admin' ? 'admin' : ''}`}>
               {role === 'admin' ? t('admin.admin') : t('admin.user')}
@@ -243,11 +243,11 @@ export default function Profil() {
                   <>
                     <div className="info-row">
                       <span className="info-label">{t('profil.lastname')}</span>
-                      <span className="info-value">{nom || "â€”"}</span>
+                      <span className="info-value">{nom || "—"}</span>
                     </div>
                     <div className="info-row">
                       <span className="info-label">{t('profil.firstname')}</span>
-                      <span className="info-value">{prenom || "â€”"}</span>
+                      <span className="info-value">{prenom || "—"}</span>
                     </div>
                     <div className="info-row">
                       <span className="info-label">{t('profil.email')}</span>
@@ -291,7 +291,7 @@ export default function Profil() {
                       <label>{t('profil.firstname')}</label>
                       <div className="photo-upload">
                         {photoPreview && (
-                          <img src={photoPreview} alt="AperÃ§u" className="photo-preview" />
+                          <img src={photoPreview} alt="Aperçu" className="photo-preview" />
                         )}
                         <label className="btn-upload" htmlFor="photo-input">
                           <i className="bi bi-camera"></i> {t('profil.modify')}
@@ -323,7 +323,7 @@ export default function Profil() {
               </div>
             )}
 
-            {/* RÃ©servations */}
+            {/* Réservations */}
             {activeTab === 'reservations' && (
               <div className="profil-section">
                 <h2>{t('profil.my_reservations_title')}</h2>

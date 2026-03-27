@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
@@ -142,7 +142,7 @@ export default function Paiement() {
 
                       {item.type !== 'produit' && item.date && (
                         <p className="paiement-detail">
-                          <i className="bi bi-calendar3"></i> {item.date} Ã  {item.time}
+                          <i className="bi bi-calendar3"></i> {item.date} à {item.time}
                         </p>
                       )}
 
@@ -163,21 +163,21 @@ export default function Paiement() {
                             }, {})
                           ).map(([type, qte]) => (
                             <li key={type}>
-                              {qte}Ã— {LABEL_BILLET[type] ?? type.replace(/_/g, " ").toLowerCase()}
+                              {qte}&times; {LABEL_BILLET[type] ?? type.replace(/_/g, " ").toLowerCase()}
                             </li>
                           ))}
                         </ul>
                       )}
                     </div>
                   </div>
-                  <span className="paiement-prix">{itemTotal(item).toFixed(2)} â‚¬</span>
+                  <span className="paiement-prix">{itemTotal(item).toFixed(2)} €</span>
                 </div>
               ))
             )}
 
             <div className="paiement-total">
               <span>Total</span>
-              <span>{total.toFixed(2)} â‚¬</span>
+              <span>{total.toFixed(2)} €</span>
             </div>
           </div>
 
@@ -194,7 +194,7 @@ export default function Paiement() {
             >
               {loading
                 ? t('paiement.processing')
-                : `${t('paiement.confirm_button')} â€” ${total.toFixed(2)} â‚¬`}
+                : `${t('paiement.confirm_button')} — ${total.toFixed(2)} €`}
             </button>
           </div>
 

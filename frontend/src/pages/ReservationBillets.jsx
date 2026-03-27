@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
@@ -70,7 +70,7 @@ export default function ReservationBillets() {
   const dispoSelectionnee = selectedTime ? (dispos[selectedTime] ?? null) : null;
   const placesRestantes = dispoSelectionnee?.disponibles ?? null;
 
-  // â”€â”€ Fetch disponibilitÃ©s quand une date est choisie â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // â”€â”€ Fetch disponibilités quand une date est choisie â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   useEffect(() => {
     if (!selectedDate) {
       setDispos({});
@@ -92,7 +92,7 @@ export default function ReservationBillets() {
         setDisposChargees(true);
       })
       .catch((err) => {
-        console.warn("DisponibilitÃ©s non chargÃ©es :", err.message);
+        console.warn("Disponibilités non chargées :", err.message);
         const fallback = {};
         HORAIRES_DEFAUT.forEach(h => {
           fallback[h] = { heure: h, capacite: 45, reservees: 0, disponibles: 45, complet: false };
@@ -122,7 +122,7 @@ export default function ReservationBillets() {
     setDisposChargees(false);
   };
 
-  // â”€â”€ SÃ©lection horaire â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // â”€â”€ Sélection horaire â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   const handleSelectTime = (h) => {
     const d = dispos[h];
     if (loadingDispos || !d || d.complet) return;
@@ -201,20 +201,20 @@ export default function ReservationBillets() {
   };
 
   const getSlotLabel = (h) => {
-    if (loadingDispos) return "â€¦";
+    if (loadingDispos) return "…";
     const d = dispos[h];
-    if (!d) return "â€” places";
+    if (!d) return "— places";
     if (d.complet) return "Complet";
     if (!disposChargees) return `${d.capacite} places`;
     return `${d.disponibles} place${d.disponibles > 1 ? "s" : ""}`;
   };
 
-  // Les horaires affichÃ©s par dÃ©faut (sans date sÃ©lectionnÃ©e) = slots vides
+  // Les horaires affichés par défaut (sans date sélectionnée) = slots vides
   const horairesAffiches = Object.keys(dispos).length > 0
     ? Object.keys(dispos)
     : HORAIRES_DEFAUT;
 
-  // Un crÃ©neau est sÃ©lectionnable uniquement si une date est choisie et le slot disponible
+  // Un créneau est sélectionnable uniquement si une date est choisie et le slot disponible
   const slotSelectionnable = (h) => {
     if (!selectedDate) return false;
     if (Object.keys(dispos).length === 0) return false;
@@ -233,7 +233,7 @@ export default function ReservationBillets() {
         <h1 className="billets-title">{t('reservation_billets.title')}</h1>
         <p className="billets-subtitle">{t('reservation_billets.subtitle')}</p>
 
-        {/* â”€â”€ BanniÃ¨re â”€â”€ */}
+        {/* â”€â”€ Bannière â”€â”€ */}
         <div className="billets-banner" style={{ backgroundImage: `url(${bannerImg})` }}>
           <div className="billets-banner-text">
             <h2>ALTER</h2>
@@ -246,14 +246,14 @@ export default function ReservationBillets() {
           <span className="tarifs-intro-label">{t('reservation_billets.pricing_title')}:</span>
           {TYPES_BILLETS.map((ticket, i) => (
             <span key={ticket.type} className="tarifs-intro-item">
-              {ticket.label} â€” <strong>{ticket.prix === 0 ? t('reservation_billets.free_price') : `${ticket.prix.toFixed(2)} â‚¬`}</strong>
-              {i < TYPES_BILLETS.length - 1 && <span className="tarifs-sep"> Â· </span>}
+              {ticket.label} — <strong>{ticket.prix === 0 ? t('reservation_billets.free_price') : `${ticket.prix.toFixed(2)} €`}</strong>
+              {i < TYPES_BILLETS.length - 1 && <span className="tarifs-sep"> · </span>}
             </span>
           ))}
           <span className="tarifs-note">{t('reservation_billets.proof_required')}</span>
         </div>
 
-        {/* â•â• Ã‰tape 1 : Horaire + Date dans un seul bloc â•â• */}
+        {/* â•â• Étape 1 : Horaire + Date dans un seul bloc â•â• */}
         <div className="billets-step" aria-current={!selectedTime ? "step" : undefined}>
           <div className="billets-step-header">
             <span className="billets-step-num">1</span>
@@ -262,7 +262,7 @@ export default function ReservationBillets() {
 
           <div className="billets-section">
 
-            {/* â”€â”€ Sous-Ã©tape A : Calendrier â”€â”€ */}
+            {/* â”€â”€ Sous-étape A : Calendrier â”€â”€ */}
             <div className="billets-substep">
               <h3 className="billets-substep-title">
                 <span className="billets-substep-num">A</span>
@@ -301,15 +301,15 @@ export default function ReservationBillets() {
               </div>
             </div>
 
-            {/* â”€â”€ SÃ©parateur â”€â”€ */}
+            {/* â”€â”€ Séparateur â”€â”€ */}
             <div className="billets-substep-divider" />
 
-            {/* â”€â”€ Sous-Ã©tape B : Horaires â€” bloquÃ©s si pas de date â”€â”€ */}
+            {/* â”€â”€ Sous-étape B : Horaires — bloqués si pas de date â”€â”€ */}
             <div className={`billets-substep ${!selectedDate ? "billets-substep--locked" : ""}`}>
               <h3 className="billets-substep-title">
                 <span className="billets-substep-num">B</span>
                 {t('reservation_billets.choose_date')}
-                {!selectedDate && <span className="billets-substep-lock-hint">â€” {t('reservation_billets.step1_desc')}</span>}
+                {!selectedDate && <span className="billets-substep-lock-hint">— {t('reservation_billets.step1_desc')}</span>}
               </h3>
               <p className="billets-section-sub">
                 {selectedDate
@@ -352,7 +352,7 @@ export default function ReservationBillets() {
           </div>
         </div>
 
-        {/* â•â• Ã‰tape 2 : SÃ©lection billets â•â• */}
+        {/* â•â• Étape 2 : Sélection billets â•â• */}
         {selectedDate && selectedTime && (
           <div className="billets-step" aria-current={selectedTime ? "step" : undefined}>
             <div className="billets-step-header">
@@ -382,14 +382,14 @@ export default function ReservationBillets() {
                     <div className="billet-type-info">
                       <span className="billet-type-label">{ticket.label}</span>
                       <span className="billet-type-prix">
-                        {ticket.prix === 0 ? t('reservation_billets.free') : `${ticket.prix.toFixed(2)} â‚¬`}
+                        {ticket.prix === 0 ? t('reservation_billets.free') : `${ticket.prix.toFixed(2)} €`}
                       </span>
                     </div>
                     <div className="places-counter">
                       <button
                         onClick={() => handleSetQte(ticket.type, -1)}
                         disabled={qteBillets[ticket.type] === 0}
-                      >âˆ’</button>
+                      >&minus;</button>
                       <span>{qteBillets[ticket.type]}</span>
                       <button
                         onClick={() => handleSetQte(ticket.type, +1)}
@@ -414,7 +414,7 @@ export default function ReservationBillets() {
                   </div>
                   <div className="recap-row total">
                     <span>{t('reservation_billets.recap_total')}</span>
-                    <span>{totalPrix === 0 ? t('reservation_billets.free_price_recap') : `${totalPrix.toFixed(2)} â‚¬`}</span>
+                    <span>{totalPrix === 0 ? t('reservation_billets.free_price_recap') : `${totalPrix.toFixed(2)} €`}</span>
                   </div>
                 </div>
 
@@ -438,14 +438,14 @@ export default function ReservationBillets() {
       {showModal && (
         <div className="modal-overlay">
           <div className="modal">
-            <button className="modal-close-icon" onClick={() => setShowModal(false)} aria-label={t('reservation_billets.modal_close')} title={t('reservation_billets.modal_close')}>âœ•</button>
+            <button className="modal-close-icon" onClick={() => setShowModal(false)} aria-label={t('reservation_billets.modal_close')} title={t('reservation_billets.modal_close')}>&times;</button>
             <div className="modal-content">
               <div className="modal-img">
                 <img src={logoNoirFond} alt="ALTER" />
               </div>
               <div className="modal-text">
                 <h3>{t('panier.articles')}</h3>
-                <p className="modal-expo">ALTER â€” {totalBillets} {t('reservation_billets.selected')}</p>
+                <p className="modal-expo">ALTER — {totalBillets} {t('reservation_billets.selected')}</p>
                 <p className="modal-expo" style={{ fontSize: "0.8rem", color: "#555" }}>
                   {selectedDate} {MOIS[month].toLowerCase()} {year} {t('reservation_billets.recap_at')} {selectedTime}
                 </p>

@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
@@ -104,7 +104,7 @@ export default function Confirmation() {
       <main className="confirmation-main">
         <div className="confirmation-box">
 
-          {/* â”€â”€ En-tÃªte succÃ¨s â”€â”€ */}
+          {/* â”€â”€ En-tête succès â”€â”€ */}
           <div className="confirmation-success">
             <div className="confirmation-success-icon">
               <i className="bi bi-check-lg"></i>
@@ -118,7 +118,7 @@ export default function Confirmation() {
             </p>
           </div>
 
-          {/* â”€â”€ Cas invitÃ© â”€â”€ */}
+          {/* â”€â”€ Cas invité â”€â”€ */}
           {isGuest ? (
             <div className="confirmation-guest">
               <i className="bi bi-person-circle"></i>
@@ -159,7 +159,7 @@ export default function Confirmation() {
                               <ul className="confirmation-billets-list">
                                 {Object.entries(billets).map(([type, qte]) => (
                                   <li key={type}>
-                                    {qte}Ã— {LABEL_BILLET[type] ?? type.replace(/_/g, " ").toLowerCase()}
+                                    {qte}&times; {LABEL_BILLET[type] ?? type.replace(/_/g, " ").toLowerCase()}
                                   </li>
                                 ))}
                               </ul>
@@ -168,7 +168,7 @@ export default function Confirmation() {
                             )}
 
                             <p className="confirmation-prix">
-                              {r.total_prix != null ? `${parseFloat(r.total_prix).toFixed(2)} â‚¬` : "0,00 â‚¬"}
+                              {r.total_prix != null ? `${parseFloat(r.total_prix).toFixed(2)} €` : "0,00 €"}
                             </p>
                             <p className="confirmation-date">
                               <i className="bi bi-calendar3"></i> {formatDate(r.reservation_date)}
@@ -209,7 +209,7 @@ export default function Confirmation() {
                           <div className="infos-row infos-row-total">
                             <span>{t('confirmation.amount_label')}</span>
                             <span>
-                              {r.total_prix != null ? `${parseFloat(r.total_prix).toFixed(2)} â‚¬` : "0,00 â‚¬"}
+                              {r.total_prix != null ? `${parseFloat(r.total_prix).toFixed(2)} €` : "0,00 €"}
                             </span>
                           </div>
                         </div>
@@ -235,7 +235,7 @@ export default function Confirmation() {
                             <ul className="confirmation-billets-list">
                               {c.items.map((item) => (
                                 <li key={item.id}>
-                                  {item.quantite}Ã— {item.nom}
+                                  {item.quantite}&times; {item.nom}
                                   <span style={{ color: '#888', marginLeft: '6px' }}>
                                     ({parseFloat(item.prix_unitaire).toFixed(2)} {t('confirmation.unit')})
                                   </span>
@@ -244,7 +244,7 @@ export default function Confirmation() {
                             </ul>
                           )}
                           <p className="confirmation-prix">
-                            {parseFloat(c.total_prix).toFixed(2)} â‚¬
+                            {parseFloat(c.total_prix).toFixed(2)} €
                           </p>
                         </div>
                       </div>
@@ -261,7 +261,7 @@ export default function Confirmation() {
                         </div>
                         <div className="infos-row infos-row-total">
                           <span>{t('confirmation.amount_label')}</span>
-                          <span>{parseFloat(c.total_prix).toFixed(2)} â‚¬</span>
+                          <span>{parseFloat(c.total_prix).toFixed(2)} €</span>
                         </div>
                       </div>
                     </div>

@@ -162,7 +162,7 @@ export default function Admin() {
               </div>
             )}
 
-            {/* RÃ©servations */}
+            {/* Réservations */}
             {activeTab === 'reservations' && (
               <div className="admin-section">
                 <h2>{t('admin.all_reservations')}</h2>

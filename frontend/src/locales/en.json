@@ -230,8 +230,8 @@
     "section1_text3": "SIREN/SIRET No: 130004955 / 130 004 955 00014\nAPE Code: 8411Z (General Public Administration)",
     "section2_title": "Publication Director",
     "section2_text": "Emmanuelle Perrier-Rosier",
-    "section3_title": "Development, Integration, Hosting and Distribution",
-    "section3_text": "General Directorate of Public Finances\n139, rue de Bercy\n75574 PARIS CEDEX 12\nTel: +33 (0)1 40 04 04 04",
+    "section3_title": "Hosting",
+    "section3_text": "O2switch\n222-224 Boulevard Gustave Flaubert\n63000 Clermont-Ferrand, France\nPhone: +33 (0)4 44 44 60 40\nwww.o2switch.fr",
     "section4_title": "Reproduction Rights",
     "section4_subtitle1": "Reuse of Information and Links",
     "section4_text1": "Unless explicitly stated as intellectual property held by third parties, the information on this site is offered under the Etalab 2.0 open license.",
@@ -457,7 +457,14 @@
     "title_doc": "Sitemap - ALTER",
     "title": "Sitemap",
     "intro": "This page presents the overall structure of the site. It is automatically generated from a dedicated script and may exclude certain content types.",
-    "excluded_types": "Currently excluded types:"
+    "excluded_types": "Currently excluded types:",
+    "section": {
+      "Exposition": "Exhibition",
+      "Informations": "Information",
+      "Visite": "Visit",
+      "Compte et achat": "Account & Purchases",
+      "Informations legales": "Legal"
+    }
   },
   "game": {
     "items": {

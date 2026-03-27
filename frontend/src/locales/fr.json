@@ -230,8 +230,8 @@
     "section1_text3": "N° SIREN/SIRET : 130004955 / 130 004 955 00014\nCode APE : 8411Z (Administration publique générale)",
     "section2_title": "Responsable de publication",
     "section2_text": "Emmanuelle Perrier-Rosier",
-    "section3_title": "Développement, intégration, hébergement et diffusion",
-    "section3_text": "Direction générale des Finances publiques\n139, rue de Bercy\n75574 PARIS CEDEX 12\ntél : 01 40 04 04 04",
+    "section3_title": "Hébergement",
+    "section3_text": "O2switch\n222-224 Boulevard Gustave Flaubert\n63000 Clermont-Ferrand, France\nTél. : +33 (0)4 44 44 60 40\nwww.o2switch.fr",
     "section4_title": "Droits de reproduction",
     "section4_subtitle1": "Réutilisation de l'information et des liens",
     "section4_text1": "Sauf mention explicite de propriété intellectuelle détenue par des tiers, les informations de ce site sont proposés sous licence ouverte Etalab 2.0.",
@@ -427,7 +427,19 @@
     "controls_turbo_val": "Shift",
     "controls_pause": "Pause :",
     "controls_pause_val": "Touche P",
-    "controls_play": "Jouer"
+    "controls_play": "Jouer",
+    "click_to_start": "Cliquez pour commencer",
+    "click_to_restart": "Cliquez pour recommencer",
+    "levels_count": "niveaux",
+    "next_in": "Suite dans {{secs}}s...",
+    "victory": "VICTOIRE !",
+    "promo_code": "Code Promo : AlterGift",
+    "promo_desc": "Présente ce code pour obtenir un cadeau gratuit lors de ta visite !",
+    "game_over": "GAME OVER",
+    "transition_level": "Niveau {{n}}",
+    "transition_boss": "Niveau {{n}} BOSS",
+    "transition_bonus": "Niveau {{n}} BONUS",
+    "transition_final": "Dernier niveau terminé !"
   },
   "errors": {
     "server": "Impossible de contacter le serveur.",
@@ -445,7 +457,14 @@
     "title_doc": "Plan du site - ALTER",
     "title": "Plan du site",
     "intro": "Cette page presente la structure globale du site. Elle est generee automatiquement depuis un script dedie et peut exclure certains types de contenus.",
-    "excluded_types": "Types exclus actuellement:"
+    "excluded_types": "Types exclus actuellement:",
+    "section": {
+      "Exposition": "Exposition",
+      "Informations": "Informations",
+      "Visite": "Visite",
+      "Compte et achat": "Compte et achat",
+      "Informations legales": "Informations légales"
+    }
   },
   "game": {
     "items": {

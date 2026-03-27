@@ -138,11 +138,11 @@ const weapons = [
     bulletGif: bulletG,
   }),
 
-  // [6] Rafale rapide - cadence Ã©levÃ©e, faible dÃ©gÃ¢t
+  // [6] Rafale rapide - cadence élevée, faible dégât
   new Weapon({
     name: 'Rafale rapide',
     nameKey: 'game.weapons.rapid_burst',
-    description: 'Tir trÃ¨s rapide mais faible.',
+    description: 'Tir très rapide mais faible.',
     descriptionKey: 'game.weapons.rapid_burst.desc',
     damage: 1,
     bulletShootRotation: [0],
@@ -174,7 +174,7 @@ const weapons = [
     bulletGif: bulletE,
   }),
 
-  // [8] Ã‰ventail large - 5 directions
+  // [8] Éventail large - 5 directions
   new Weapon({
     name: 'Eventail large',
     nameKey: 'game.weapons.fan_5dir',
@@ -192,9 +192,9 @@ const weapons = [
     bulletGif: bulletH,
   }),
 
-  // â”€â”€ Armes ennemies supplÃ©mentaires â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // â”€â”€ Armes ennemies supplémentaires â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
-  // [9] Ã‰claireur rapide ennemi
+  // [9] Éclaireur rapide ennemi
   new Weapon({
     name: 'Tir eclaireur',
     nameKey: 'game.weapons.enemy_scout',
@@ -212,11 +212,11 @@ const weapons = [
     bulletGif: bulletL,
   }),
 
-  // [10] Bombardier ennemi - tir en cÃ´ne vers le bas
+  // [10] Bombardier ennemi - tir en cône vers le bas
   new Weapon({
     name: 'Tir bombardier',
     nameKey: 'game.weapons.enemy_bomber',
-    description: 'Trois tirs Ã©talÃ©s.',
+    description: 'Trois tirs étalés.',
     descriptionKey: 'game.weapons.enemy_bomber.desc',
     damage: 1,
     bulletShootRotation: [-15, 0, 15],
@@ -230,11 +230,11 @@ const weapons = [
     bulletGif: bulletJ,
   }),
 
-  // [11] Tireur d'Ã©lite ennemi - un gros tir prÃ©cis
+  // [11] Tireur d'élite ennemi - un gros tir précis
   new Weapon({
     name: 'Tir de precision',
     nameKey: 'game.weapons.enemy_sniper',
-    description: 'Un seul tir puissant et prÃ©cis.',
+    description: 'Un seul tir puissant et précis.',
     descriptionKey: 'game.weapons.enemy_sniper.desc',
     damage: 3,
     bulletShootRotation: [0],
@@ -285,7 +285,7 @@ const weapons = [
   new Weapon({
     name: 'Gros canon',
     nameKey: 'game.weapons.big_cannon',
-    description: 'Cadence faible et gros dÃ©gats',
+    description: 'Cadence faible et gros dégats',
     descriptionKey: 'game.weapons.big_cannon.desc',
     damage: 5,
     bulletShootRotation: [0],
@@ -301,7 +301,7 @@ const weapons = [
   new Weapon({
     name: 'Machine',
     nameKey: 'game.weapons.machine_gun',
-    description: 'Cadence Ã©levÃ©e et dÃ©gÃ¢ts modÃ©rÃ©s',
+    description: 'Cadence élevée et dégâts modérés',
     descriptionKey: 'game.weapons.machine_gun.desc',
     damage: 0.45,
     bulletShootRotation: [0],
@@ -314,7 +314,7 @@ const weapons = [
     png: null,
     bulletGif: bulletN,
   }),
-  // [16] Ã‰ventail large - 5 directions
+  // [16] Éventail large - 5 directions
   new Weapon({
     name: 'Eventail large',
     nameKey: 'game.weapons.fan_4dir',
@@ -331,7 +331,7 @@ const weapons = [
     png: null,
     bulletGif: bulletO,
   }),
-    // [17] Ã‰ventail large - 5 directions
+    // [17] Éventail large - 5 directions
   new Weapon({
     name: 'Eventail large',
     nameKey: 'game.weapons.fan_3dir',
@@ -386,7 +386,7 @@ const weapons = [
   new Weapon({
     name: 'Gros calibre',
     nameKey: 'game.weapons.large_caliber',
-    description: 'Meilleure version de la premiÃ¨re arme.',
+    description: 'Meilleure version de la première arme.',
     descriptionKey: 'game.weapons.large_caliber.desc',
    damage: 2,
     bulletShootRotation: [0],
@@ -399,11 +399,11 @@ const weapons = [
     png: null,
     bulletGif: bulletBig,
   }),
-   // [21] Champ de rÃ©pulsion
+   // [21] Champ de répulsion
   new Weapon({
-    name: 'Champ de rÃ©pulsion',
+    name: 'Champ de répulsion',
     nameKey: 'game.weapons.repulsion_field',
-    description: 'Inflige des dÃ©gats modÃ©rÃ©s aux ennemis autour de vous.',
+    description: 'Inflige des dégats modérés aux ennemis autour de vous.',
     descriptionKey: 'game.weapons.repulsion_field.desc',
    damage: 0.35,
     bulletShootRotation: [0],
@@ -418,7 +418,7 @@ const weapons = [
   }),
   // [22] Desintegrator
   new Weapon({
-    name: 'DÃ©sintÃ©grateur',
+    name: 'Désintégrateur',
     nameKey: 'game.weapons.disintegrator',
     description: 'Apporte le chaos sur le champs de bataille.',
     descriptionKey: 'game.weapons.disintegrator.desc',
@@ -455,7 +455,7 @@ const weapons = [
     new Weapon({
       name: 'Guidage simple',
       nameKey: 'game.weapons.homing_shot',
-      description: 'Tir simple, balles tÃ©lÃ©guidÃ©es.',
+      description: 'Tir simple, balles téléguidées.',
       descriptionKey: 'game.weapons.homing_shot.desc',
       damage: 1,
       bulletShootRotation: [0],
@@ -473,7 +473,7 @@ const weapons = [
     new Weapon({
       name: 'Bazooka mitrailleeur',
       nameKey: 'game.weapons.bazooka',
-      description: 'Tir simple, balles tÃ©lÃ©guidÃ©es.',
+      description: 'Tir simple, balles téléguidées.',
       descriptionKey: 'game.weapons.bazooka.desc',
       damage: 2.7,
       bulletShootRotation: [0],

@@ -1,4 +1,4 @@
-﻿import { useMemo, useEffect } from 'react';
+import { useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
@@ -51,7 +51,7 @@ export default function Sitemap() {
         <div className="sitemap-grid">
           {sections.map(([sectionName, routes]) => (
             <section key={sectionName} className="sitemap-card">
-              <h2>{sectionName}</h2>
+              <h2>{t(`sitemap.section.${sectionName}`, sectionName)}</h2>
               <ul>
                 {routes.map((route) => (
                   <li key={route.path}>

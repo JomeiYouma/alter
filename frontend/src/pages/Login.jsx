@@ -59,7 +59,7 @@ export default function Login() {
       <Navbar />
       <div className="auth-container">
 
-                {/* Glows dÃ©coratifs */}
+                {/* Glows décoratifs */}
         <div className="glow glow-top-left"></div>
         <div className="glow glow-bottom-right"></div>
         
