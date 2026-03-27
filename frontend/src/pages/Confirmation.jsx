@@ -24,25 +24,25 @@ function groupBillets(billets) {
 
 function getLabelBillet(t) {
   return {
-    PLEIN_TARIF:         t('informations.plein_tarif'),
-    MOINS_18:            t('informations.tarif_mineur'),
-    DIX_HUIT_VINGTCINQ:  t('informations.tarif_25'),
-    HANDICAP:            t('informations.tarif_handicap'),
+    PLEIN_TARIF: t('informations.plein_tarif'),
+    MOINS_18: t('informations.tarif_mineur'),
+    DIX_HUIT_VINGTCINQ: t('informations.tarif_25'),
+    HANDICAP: t('informations.tarif_handicap'),
   };
 }
 
 export default function Confirmation() {
   const { t } = useTranslation();
   const [reservations, setReservations] = useState([]);
-  const [commandes,    setCommandes]    = useState([]);
-  const [loading,      setLoading]      = useState(true);
-  const [emailSimule,  setEmailSimule]  = useState(false);
+  const [commandes, setCommandes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [emailSimule, setEmailSimule] = useState(false);
 
   useEffect(() => {
     document.title = t('confirmation.title_doc');
   }, [t]);
 
-  const token   = localStorage.getItem("token");
+  const token = localStorage.getItem("token");
   const isGuest = !token;
 
   useEffect(() => {
@@ -57,7 +57,7 @@ export default function Confirmation() {
     try {
       const [resaRes, cmdRes] = await Promise.all([
         fetch(`${API}/api/reservations`, { headers: { Authorization: `Bearer ${token}` } }),
-        fetch(`${API}/api/commandes`,    { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(`${API}/api/commandes`, { headers: { Authorization: `Bearer ${token}` } }),
       ]);
 
       if (resaRes.ok) {
@@ -106,9 +106,6 @@ export default function Confirmation() {
 
           {/* â”€â”€ En-tête succès â”€â”€ */}
           <div className="confirmation-success">
-            <div className="confirmation-success-icon">
-              <i className="bi bi-check-lg"></i>
-            </div>
             <h2>{t('confirmation.success_title')}</h2>
             <p className="confirmation-mail-info">
               <i className="bi bi-envelope"></i>{" "}

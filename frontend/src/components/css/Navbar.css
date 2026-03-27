@@ -165,17 +165,19 @@
 }
 
 .lang-toggle span {
-  opacity: 0.3;
+  opacity: 1;
+  color: var(--light-grey-aa);
   transition: opacity 0.3s, color 0.3s;
 }
 
 .lang-toggle span.active {
   opacity: 1;
-  color: var(--color-red);
+  color: var(--red-aa);
 }
 
 .lang-toggle .separator {
-  opacity: 0.2;
+  opacity: 1;
+  color: var(--light-grey-aa);
 }
 
 .lang-toggle.mobile {

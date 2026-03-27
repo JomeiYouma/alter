@@ -107,7 +107,7 @@
 }
 
 .stat-card.green i { color: #22c55e; }
-.stat-card.red i { color: #960502; }
+.stat-card.red i { color: var(--color-red); }
 .stat-card.blue i { color: #4A6B8E; }
 
 .stat-value {
@@ -171,8 +171,8 @@
 .btn-cancel {
   padding: 6px 12px;
   background: none;
-  border: 1px solid #960502;
-  color: #960502;
+  border: 1px solid var(--color-red);
+  color: var(--color-red);
   font-size: 0.8rem;
   cursor: pointer;
   font-family: 'Space Grotesk', sans-serif;
@@ -180,8 +180,8 @@
 }
 
 .btn-cancel:hover {
-  background: #960502;
-  color: #fff;
+  background: var(--color-red);
+  color: var(--color-white);
 }
 
 .empty {
@@ -191,7 +191,7 @@
 }
 
 .error {
-  color: #960502;
+  color: var(--color-red);
   font-size: 0.85rem;
   margin-bottom: 12px;
 }
@@ -227,8 +227,8 @@ code {
 .btn-delete {
   padding: 6px 12px;
   background: none;
-  border: 1px solid #960502;
-  color: #960502;
+  border: 1px solid var(--color-red);
+  color: var(--color-red);
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.82rem;
   cursor: pointer;
@@ -239,8 +239,8 @@ code {
 }
 
 .btn-delete:hover {
-  background: #960502;
-  color: #fff;
+  background: var(--color-red);
+  color: var(--color-white);
 }
 
 .current-user {

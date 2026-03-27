@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useTranslation } from 'react-i18next';
 import { Helmet } from 'react-helmet-async';
 import Navbar from '../components/Navbar';
@@ -146,7 +146,7 @@ export default function Profil() {
 
   const handleDeleteAccount = async () => {
     if (!window.confirm(t('profil.confirm_delete_account'))) return;
-    
+
     try {
       const res = await fetch(`${API}/api/users/delete`, {
         method: "POST",
@@ -259,7 +259,7 @@ export default function Profil() {
                     </div>
                     <div className="danger-zone" style={{ marginTop: '40px', paddingTop: '24px', borderTop: '1px solid var(--border-dark)' }}>
                       <h3 style={{ color: 'var(--color-red)', fontSize: '1.1rem', marginBottom: '8px' }}>{t('profil.danger_zone')}</h3>
-                      <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '16px', lineHeight: '1.4' }}>
+                      <p style={{ color: 'var(--dark-grey-aa)', fontSize: '0.85rem', marginBottom: '16px', lineHeight: '1.4' }}>
                         {t('profil.delete_account_warning')}
                       </p>
                       <button className="btn-cancel" onClick={handleDeleteAccount}>

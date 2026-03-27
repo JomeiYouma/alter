@@ -33,13 +33,13 @@
 }
 
 .boutique-header h1 .red {
-  color: var(--color-red);
+  color: var(--red-aa);
 }
 
 .boutique-redline {
   width: 60px;
   height: 3px;
-  background: var(--color-red);
+  background: var(--red-aa);
   margin: 12px 0;
 }
 
@@ -113,8 +113,8 @@
 }
 
 .filter-btn:hover {
-  border-color: var(--color-red);
-  color: var(--color-red);
+  border-color: var(--red-aa);
+  color: var(--red-aa);
 }
 
 .filter-btn.active {
@@ -134,7 +134,7 @@
 .boutique-meta span {
   font-size: 1.2rem;
   letter-spacing: 1px;
-  color: var(--color-red);
+  color: var(--red-aa);
   font-family: var(--font-primary);
 }
 
@@ -176,8 +176,8 @@
 }
 
 .boutique-card:hover {
-  border-color: var(--color-red);
-  box-shadow: 0 0 8px var(--color-red);
+  border-color: var(--red-aa);
+  box-shadow: 0 0 8px var(--red-aa);
 }
 
 .boutique-img {
@@ -243,12 +243,12 @@
 }
 
 .boutique-add:hover {
-  color: var(--color-red);
+  color: var(--red-aa);
 }
 
 /* Infos boutique */
 .boutique-infos {
-  border: 1px solid var(--color-red);
+  border: 1px solid var(--red-aa);
   padding: 24px;
   margin-bottom: 40px;
 }
@@ -257,7 +257,7 @@
   font-family: var(--font-secondary);
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--color-red);
+  color: var(--red-aa);
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 16px;
@@ -290,7 +290,7 @@
   top: 120px;
   right: 24px;
   background: var(--bg-card);
-  border: 1px solid var(--color-red);
+  border: 1px solid var(--red-aa);
   color: var(--text-light);
   padding: 12px 20px;
   font-family: var(--font-primary);
@@ -303,7 +303,7 @@
 }
 
 .boutique-notif i {
-  color: var(--color-red);
+  color: var(--red-aa);
 }
 
 @keyframes slideIn {

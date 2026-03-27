@@ -177,7 +177,8 @@
     "auth_guest_desc": "Receive your confirmation by email without creating an account",
     "cgv_subtitle": "General terms and conditions of online ticket sales",
     "back": "Back",
-    "or": "or"
+    "or": "or",
+    "cgv_text": "By validating your cart, you unreservedly accept our General Terms and Conditions of Sale. Your personal data is processed in accordance with our privacy policy for managing your orders. No refunds will be issued once the tickets have been generated."
   },
   "paiement": {
     "title_doc": "Checkout - ALTER",
@@ -196,7 +197,7 @@
     "success_title": "Order Confirmed!",
     "success_desc": "Thank you for your purchase. You'll receive a confirmation email shortly.",
     "email_simulated": "Confirmation email is simulated (no actual email sent).",
-    "no_email_sent": "No email is automatically sent.",
+    "no_email_sent": "An email has been sent to your inbox (not working yet).",
     "tickets": "Exhibition Tickets",
     "orders": "Shop Orders",
     "back_home": "Back to Home",

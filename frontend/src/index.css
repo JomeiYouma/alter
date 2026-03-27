@@ -11,6 +11,13 @@
   --color-gray:        #C7C7C7;
   --color-gray-light:  #e0e0e0;
 
+  /* ── Couleurs AA ── */
+  --red-aa: #FF4B1A;
+  --grey-aa: #cececef7;
+  --light-grey-aa : #DEDEDEF8;
+  --dark-grey-aa : #696969;
+
+
   /* ── Fonds ── */
   --bg-dark:      #131313;   /* fond principal sombre (Home, Jeu, Boutique, Infos) */
   --bg-primary:   #131313;   /* alias */

@@ -222,7 +222,7 @@ export default function Panier() {
             <h3>{t('panier.cgv_title')}</h3>
             <h4>{t('panier.cgv_subtitle')}</h4>
             <div className="cgv-text">
-              <p>Lorem ipsum dolor sit amet consectetur. Euismod sed diam tortor sollicitudin scelerisque turpis. Viverra tellus erat mi porttitor in id condimentum enim. Eu neque gravida quam laoreet enim dolor a habitant.</p>
+              <p>{t('panier.cgv_text')}</p>
             </div>
             <div className="cgv-actions">
               <button className="btn-dark" onClick={() => setShowCGV(false)}>{t('panier.back')}</button>

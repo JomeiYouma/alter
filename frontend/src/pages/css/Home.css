@@ -149,7 +149,7 @@
   font-size:      var(--font-size-sm);
   letter-spacing: var(--letter-spacing-md);
   text-transform: uppercase;
-  color:          var(--text-muted);
+  color:          var(--grey-aa);
   pointer-events: none;
   display:        flex;
   flex-wrap:      wrap;
@@ -158,12 +158,12 @@
 }
 
 .home__expo-name {
-  color:       var(--color-red);
+  color:       var(--red-aa);
   font-weight: var(--font-weight-bold);
 }
 
 .home__expo-sep {
-  opacity: 0.35;
+  opacity: 0.9;
 }
 
 /* Bouton — espacé du bloc texte */

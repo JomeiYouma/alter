@@ -104,7 +104,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1520px) {
   .pb {
     padding: 7px 20px;
   }

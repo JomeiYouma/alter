@@ -24,10 +24,6 @@ export default function Lexique() {
       term: t('lexique.bosozoku'),
       definition: t('lexique.bosozoku_desc'),
     },
-    {
-      term: t('lexique.cartel'),
-      definition: t('lexique.cartel_desc'),
-    },
   ];
 
   return (

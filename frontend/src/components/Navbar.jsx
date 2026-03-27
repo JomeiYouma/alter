@@ -64,9 +64,9 @@ export default function Navbar() {
   const LangToggle = ({ isMobile }) => {
     const isFr = i18n.language.startsWith('fr');
     return (
-      <button 
-        className={`lang-toggle ${isMobile ? 'mobile' : ''}`} 
-        title={t('navbar.changelang_title', "Changer de langue")} 
+      <button
+        className={`lang-toggle ${isMobile ? 'mobile' : ''}`}
+        title={t('navbar.changelang_title', "Changer de langue")}
         aria-label={t('navbar.changelang_aria', `Langue sélectionnée : ${isFr ? 'Français' : 'English'}`)}
         onClick={toggleLanguage}
       >
@@ -90,7 +90,7 @@ export default function Navbar() {
     <nav className="auth-navbar">
       {/* ── Logo ── */}
       <Link to="/" onClick={handleHomeClick}>
-        <img src={logoDark} alt="Logo" className="logo-img" />
+        <img src={logoDark} alt="Home" className="logo-img" />
       </Link>
 
       {/* ── Liens desktop ── */}

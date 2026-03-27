@@ -30,7 +30,7 @@
   font-family:    var(--font-secondary);
   font-size:      0.62rem;
   letter-spacing: 0.25em;
-  color:          var(--color-red);
+  color:          var(--red-aa);
   text-transform: uppercase;
   margin:         0;
 }

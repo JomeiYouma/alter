@@ -109,7 +109,7 @@
 
 .btn-dark         { background: var(--color-black); }
 .btn-dark:hover   { background: #333; }
-.btn-green        { background: #22c55e; }
+.btn-green        { background: #22c55e; color: var(--bg-dark); }
 .btn-green:hover  { background: #16a34a; }
 
 .btn-green:disabled {

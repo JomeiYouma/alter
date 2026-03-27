@@ -44,7 +44,7 @@
 .info-hero-expo {
   font-family: var(--font-secondary);
   font-size: var(--font-size-base);
-  color: var(--color-red);
+  color: var(--red-aa);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 16px;
@@ -52,7 +52,7 @@
 
 .info-hero-desc {
   font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+  color: var(--light-grey-aa);
   max-width: 480px;
   margin: 0 auto 32px;
   line-height: 1.6;
@@ -102,12 +102,12 @@
 }
 
 .info-section-title .red {
-  color: var(--color-red);
+  color: var(--red-aa);
 }
 
 .info-section-title .underline {
   text-decoration: underline;
-  text-decoration-color: var(--color-red);
+  text-decoration-color: var(--red-aa);
 }
 
 /* ========== CARDS ========== */
@@ -125,7 +125,7 @@
   font-family: var(--font-secondary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
-  color: var(--color-red);
+  color: var(--red-aa);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: var(--spacing-md);
@@ -140,7 +140,7 @@
 
 .info-card-body {
   font-size: var(--font-size-sm);
-  color: var(--text-primary);
+  color: var(--light-grey-aa);
   line-height: 1.7;
 }
 
@@ -172,12 +172,12 @@
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  color: var(--text-secondary);
+  color: var(--light-grey-aa);
   font-size: var(--font-size-sm);
 }
 
 .info-list li i {
-  color: var(--color-red);
+  color: var(--red-aa);
   font-size: 1rem;
   margin-top: 2px;
   flex-shrink: 0;
@@ -186,7 +186,7 @@
 .info-list-label {
   display: block;
   font-size: 0.7rem;
-  color: var(--text-placeholder);
+  color: var(--light-grey-aa);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-bottom: 2px;
@@ -194,7 +194,7 @@
 
 .info-list-val {
   display: block;
-  color: var(--text-primary);
+  color: var(--light-grey-aa);
 }
 
 /* ========== HORAIRES ========== */
@@ -214,7 +214,7 @@
 
 .info-horaire-jour {
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: var(--light-grey-aa);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -248,12 +248,12 @@
 
 .info-acces-rue {
   font-size: var(--font-size-sm);
-  color: var(--text-muted);
+  color: var(--light-grey-aa);
 }
 
 .info-transport-label {
   font-size: 0.7rem;
-  color: var(--text-placeholder);
+  color: var(--light-grey-aa);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 12px;
@@ -270,7 +270,7 @@
   align-items: flex-start;
   gap: 10px;
   font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+  color: var(--light-grey-aa);
 }
 
 .transport-badge {
@@ -289,7 +289,7 @@
 }
 
 .transport-badge.bus {
-  background: #3a7bd5;
+  background: #2a5a9e;
   color: #ffffff;
 }
 
@@ -308,7 +308,7 @@
   padding: 12px 0;
   border-bottom: 1px solid var(--border-dark);
   font-size: var(--font-size-sm);
-  color: var(--text-primary);
+  color: var(--light-grey-aa);
   padding-right: var(--spacing-xl);
 }
 
@@ -320,7 +320,7 @@
 
 .info-tarif-note {
   font-size: 0.75rem;
-  color: var(--text-placeholder);
+  color: var(--light-grey-aa);
   font-style: italic;
   margin-top: var(--spacing-sm);
 }
@@ -354,11 +354,11 @@
 
 /* ========== UTILITAIRES ========== */
 .red {
-  color: var(--color-red);
+  color: var(--red-aa);
 }
 
 .red-text {
-  color: var(--color-red);
+  color: var(--red-aa);
 }
 
 /* ========== RESPONSIVE ========== */

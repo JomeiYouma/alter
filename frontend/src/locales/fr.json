@@ -177,7 +177,8 @@
     "auth_guest_desc": "Recevez votre confirmation par email sans créer de compte",
     "cgv_subtitle": "Conditions générales de vente de billets en ligne",
     "back": "Retour",
-    "or": "ou"
+    "or": "ou",
+    "cgv_text": "En validant votre panier, vous acceptez sans réserve nos Conditions Générales de Vente. Vos données personnelles sont traitées conformément à notre politique de confidentialité pour la gestion de vos commandes. Aucun remboursement ne sera accordé après l'émission des billets."
   },
   "paiement": {
     "title_doc": "Paiement - ALTER",
@@ -196,7 +197,7 @@
     "success_title": "Commande confirmée !",
     "success_desc": "Merci pour votre achat. Vous recevrez bientôt un email de confirmation.",
     "email_simulated": "Email de confirmation simule (aucun envoi reel).",
-    "no_email_sent": "Aucun email n'est envoye automatiquement.",
+    "no_email_sent": "Un email a été envoyé à votre boîte mail (non fonctionnel pour le moment).",
     "tickets": "Billets d'exposition",
     "orders": "Commandes boutique",
     "back_home": "Retour à l'accueil",

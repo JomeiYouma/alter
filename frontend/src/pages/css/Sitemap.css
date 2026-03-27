@@ -16,7 +16,7 @@
 }
 
 .sitemap-intro {
-  color: var(--text-secondary);
+  color: var(--light-grey-aa);
   max-width: 760px;
   margin: 0 auto;
   line-height: 1.7;
@@ -77,7 +77,7 @@
 }
 
 .sitemap-card h2 {
-  color: var(--color-red);
+  color: var(--red-aa);
   font-family: var(--font-secondary);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -112,11 +112,11 @@
 }
 
 .sitemap-card a:hover {
-  color: var(--color-red);
+  color: var(--red-aa);
 }
 
 .sitemap-card span {
-  color: var(--text-muted);
+  color: var(--light-grey-aa);
   font-size: 0.8rem;
 }
 

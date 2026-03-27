@@ -318,7 +318,7 @@ export default function ReservationBillets() {
               </p>
 
               {errorDispos && (
-                <p className="error" style={{ fontSize: "12px", opacity: 0.7, marginBottom: "12px" }}>
+                <p className="error" style={{ fontSize: "12px", marginBottom: "12px" }}>
                   {errorDispos}
                 </p>
               )}
