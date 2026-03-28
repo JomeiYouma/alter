@@ -1,390 +1,47 @@
-.info-hero {
-  background: var(--bg-dark);
-  text-align: center;
-  padding: 48px 10% 48px;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Glow centré derrière le titre */
-.info-hero::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, var(--glow-color-soft) 0%, var(--glow-color-hero) 35%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Contenu au-dessus du glow */
-.info-hero-title,
-.info-hero-expo,
-.info-hero-desc,
-.info-hero-btn,
-.info-hero-chevron {
-  position: relative;
-  z-index: 1;
-}
-
-.info-hero-title {
-  font-family: var(--font-secondary);
-  font-size: 6rem;
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  line-height: 1;
-  margin-bottom: 12px;
-}
-
-.info-hero-expo {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-base);
-  color: var(--red-aa);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 16px;
-}
-
-.info-hero-desc {
-  font-size: var(--font-size-sm);
-  color: var(--light-grey-aa);
-  max-width: 480px;
-  margin: 0 auto 32px;
-  line-height: 1.6;
-}
-
-.info-hero-btn {
-  display: inline-block;
-  padding: 12px 32px;
-  background: var(--color-red);
-  color: #ffffff;
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-sm);
-  text-decoration: none;
-  border-radius: 2px;
-  transition: background 0.15s;
-}
-
-.info-hero-btn:hover {
-  background: var(--color-red-dark);
-}
-
-/* ========== MAIN ========== */
-.info-main {
-  background: var(--bg-dark);
-  padding: 60px 10%;
-  min-height: calc(100vh - 60px - 180px);
-  position: relative;
-  overflow: hidden;
-}
-
-/* ========== TITRE SECTION ========== */
-.info-section-title {
-  font-family: var(--font-secondary);
-  font-size: 2.2rem;
-  font-weight: var(--font-weight-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-light);
-  margin-bottom: 40px;
-  padding-bottom: 12px;
-  display: inline-block;
-  position: relative;
-  z-index: 1;
-}
-
-.info-section-title .red {
-  color: var(--red-aa);
-}
-
-.info-section-title .underline {
-  text-decoration: underline;
-  text-decoration-color: var(--red-aa);
-}
-
-/* ========== CARDS ========== */
-.info-card {
-  background: var(--bg-card-alt);
-  border: 1px solid var(--border-dark);
-  border-radius: var(--border-radius);
-  padding: var(--spacing-xl);
-  margin-bottom: var(--spacing-2xl);
-  position: relative;
-  z-index: 1;
-}
-
-.info-card-title {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  color: var(--red-aa);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: var(--spacing-md);
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-}
-
-.info-card-title i {
-  font-size: 1rem;
-}
-
-.info-card-body {
-  font-size: var(--font-size-sm);
-  color: var(--light-grey-aa);
-  line-height: 1.7;
-}
-
-/* ========== GRILLE 2 COL ========== */
-.info-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-2xl);
-  margin-bottom: var(--spacing-2xl);
-  position: relative;
-  z-index: 1;
-}
-
-.info-grid-2 .info-card {
-  margin-bottom: 0;
-}
-
-/* ========== LISTE INFOS PRATIQUES ========== */
-.info-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.info-list li {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  color: var(--light-grey-aa);
-  font-size: var(--font-size-sm);
-}
-
-.info-list li i {
-  color: var(--red-aa);
-  font-size: 1rem;
-  margin-top: 2px;
-  flex-shrink: 0;
-}
-
-.info-list-label {
-  display: block;
-  font-size: 0.7rem;
-  color: var(--light-grey-aa);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 2px;
-}
-
-.info-list-val {
-  display: block;
-  color: var(--light-grey-aa);
-}
-
-/* ========== HORAIRES ========== */
-.info-horaires {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.info-horaire-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-dark);
-}
-
-.info-horaire-jour {
-  font-size: 0.75rem;
-  color: var(--light-grey-aa);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.info-horaire-heure {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-}
-
-.info-horaire-note {
-  font-size: 0.75rem;
-  font-style: italic;
-}
-
-/* ========== ACCÈS ========== */
-.info-acces {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-xl);
-}
-
-.info-acces-nom {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-  margin-bottom: 4px;
-}
-
-.info-acces-rue {
-  font-size: var(--font-size-sm);
-  color: var(--light-grey-aa);
-}
-
-.info-transport-label {
-  font-size: 0.7rem;
-  color: var(--light-grey-aa);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 12px;
-}
-
-.info-transport-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--spacing-md);
-}
-
-.info-transport-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: var(--font-size-sm);
-  color: var(--light-grey-aa);
-}
-
-.transport-badge {
-  flex-shrink: 0;
-  padding: 2px 8px;
-  font-family: var(--font-secondary);
-  font-size: 0.7rem;
-  font-weight: var(--font-weight-bold);
-  border-radius: 2px;
-  text-transform: uppercase;
-}
-
-.transport-badge.rer {
-  background: var(--color-red);
-  color: #ffffff;
-}
-
-.transport-badge.bus {
-  background: #2a5a9e;
-  color: #ffffff;
-}
-
-/* ========== TARIFS ========== */
-.info-tarifs-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  margin-bottom: var(--spacing-md);
-}
-
-.info-tarif-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border-dark);
-  font-size: var(--font-size-sm);
-  color: var(--light-grey-aa);
-  padding-right: var(--spacing-xl);
-}
-
-.info-tarif-row:nth-child(even) {
-  padding-right: 0;
-  padding-left: var(--spacing-xl);
-  border-left: 1px solid #333333;
-}
-
-.info-tarif-note {
-  font-size: 0.75rem;
-  color: var(--light-grey-aa);
-  font-style: italic;
-  margin-top: var(--spacing-sm);
-}
-
-/* ========== CTA ========== */
-.info-cta {
-  text-align: center;
-  margin-top: var(--spacing-3xl);
-  position: relative;
-  z-index: 1;
-}
-
-.info-cta-btn {
-  display: inline-block;
-  padding: 16px 48px;
-  background: var(--color-red);
-  color: #ffffff;
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-bold);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  text-decoration: none;
-  border-radius: 2px;
-  transition: background 0.15s;
-}
-
-.info-cta-btn:hover {
-  background: var(--color-red-dark);
-}
-
-/* ========== UTILITAIRES ========== */
-.red {
-  color: var(--red-aa);
-}
-
-.red-text {
-  color: var(--red-aa);
-}
-
-/* ========== RESPONSIVE ========== */
-@media (max-width: 768px) {
-  .info-hero-title {
-    font-size: 3.5rem;
-  }
-
-  .info-main {
-    padding: 40px 5%;
-  }
-
-  .info-grid-2 {
-    grid-template-columns: 1fr;
-  }
-
-  .info-tarifs-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .info-tarif-row:nth-child(even) {
-    padding-left: 0;
-    border-left: none;
-  }
-
-  .info-transport-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.info-hero{background:var(--bg-dark);text-align:center;padding:48px 10% 48px;position:relative;overflow:hidden}
+.info-hero::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,var(--glow-color-soft) 0%,var(--glow-color-hero) 35%,transparent 70%);pointer-events:none;z-index:0}
+.info-hero-title,.info-hero-expo,.info-hero-desc,.info-hero-btn,.info-hero-chevron{position:relative;z-index:1}
+.info-hero-title{font-family:var(--font-secondary);font-size:6rem;font-weight:var(--font-weight-bold);color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;line-height:1;margin-bottom:12px}
+.info-hero-expo{font-family:var(--font-secondary);font-size:var(--font-size-base);color:var(--red-aa);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px}
+.info-hero-desc{font-size:var(--font-size-sm);color:var(--light-grey-aa);max-width:480px;margin:0 auto 32px;line-height:1.6}
+.info-hero-btn{display:inline-block;padding:12px 32px;background:var(--color-red);color:#ffffff;font-family:var(--font-secondary);font-size:var(--font-size-sm);font-weight:var(--font-weight-bold);text-transform:uppercase;letter-spacing:var(--letter-spacing-sm);text-decoration:none;border-radius:2px;transition:background 0.15s}
+.info-hero-btn:hover{background:var(--color-red-dark)}
+.info-main{background:var(--bg-dark);padding:60px 10%;min-height:calc(100vh - 60px - 180px);position:relative;overflow:hidden}
+.info-section-title{font-family:var(--font-secondary);font-size:2.2rem;font-weight:var(--font-weight-bold);text-transform:uppercase;letter-spacing:0.04em;color:var(--text-light);margin-bottom:40px;padding-bottom:12px;display:inline-block;position:relative;z-index:1}
+.info-section-title .red{color:var(--red-aa)}
+.info-section-title .underline{text-decoration:underline;text-decoration-color:var(--red-aa)}
+.info-card{background:var(--bg-card-alt);border:1px solid var(--border-dark);border-radius:var(--border-radius);padding:var(--spacing-xl);margin-bottom:var(--spacing-2xl);position:relative;z-index:1}
+.info-card-title{font-family:var(--font-secondary);font-size:var(--font-size-sm);font-weight:var(--font-weight-bold);color:var(--red-aa);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:var(--spacing-md);display:flex;align-items:center;gap:var(--spacing-sm)}
+.info-card-title i{font-size:1rem}
+.info-card-body{font-size:var(--font-size-sm);color:var(--light-grey-aa);line-height:1.7}
+.info-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-2xl);margin-bottom:var(--spacing-2xl);position:relative;z-index:1}
+.info-grid-2 .info-card{margin-bottom:0}
+.info-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.info-list li{display:flex;gap:12px;align-items:flex-start;color:var(--light-grey-aa);font-size:var(--font-size-sm)}
+.info-list li i{color:var(--red-aa);font-size:1rem;margin-top:2px;flex-shrink:0}
+.info-list-label{display:block;font-size:0.7rem;color:var(--light-grey-aa);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:2px}
+.info-list-val{display:block;color:var(--light-grey-aa)}
+.info-horaires{display:flex;flex-direction:column;gap:16px}
+.info-horaire-row{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--border-dark)}
+.info-horaire-jour{font-size:0.75rem;color:var(--light-grey-aa);text-transform:uppercase;letter-spacing:0.06em}
+.info-horaire-heure{font-family:var(--font-secondary);font-size:var(--font-size-base);font-weight:var(--font-weight-bold);color:var(--text-light)}
+.info-horaire-note{font-size:0.75rem;font-style:italic}
+.info-acces{display:flex;flex-direction:column;gap:var(--spacing-xl)}
+.info-acces-nom{font-family:var(--font-secondary);font-size:var(--font-size-base);font-weight:var(--font-weight-bold);color:var(--text-light);margin-bottom:4px}
+.info-acces-rue{font-size:var(--font-size-sm);color:var(--light-grey-aa)}
+.info-transport-label{font-size:0.7rem;color:var(--light-grey-aa);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px}
+.info-transport-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-md)}
+.info-transport-item{display:flex;align-items:flex-start;gap:10px;font-size:var(--font-size-sm);color:var(--light-grey-aa)}
+.transport-badge{flex-shrink:0;padding:2px 8px;font-family:var(--font-secondary);font-size:0.7rem;font-weight:var(--font-weight-bold);border-radius:2px;text-transform:uppercase}
+.transport-badge.rer{background:var(--color-red);color:#ffffff}
+.transport-badge.bus{background:#2a5a9e;color:#ffffff}
+.info-tarifs-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:var(--spacing-md)}
+.info-tarif-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-dark);font-size:var(--font-size-sm);color:var(--light-grey-aa);padding-right:var(--spacing-xl)}
+.info-tarif-row:nth-child(even){padding-right:0;padding-left:var(--spacing-xl);border-left:1px solid #333333}
+.info-tarif-note{font-size:0.75rem;color:var(--light-grey-aa);font-style:italic;margin-top:var(--spacing-sm)}
+.info-cta{text-align:center;margin-top:var(--spacing-3xl);position:relative;z-index:1}
+.info-cta-btn{display:inline-block;padding:16px 48px;background:var(--color-red);color:#ffffff;font-family:var(--font-secondary);font-size:var(--font-size-base);font-weight:var(--font-weight-bold);text-transform:uppercase;letter-spacing:0.1em;text-decoration:none;border-radius:2px;transition:background 0.15s}
+.info-cta-btn:hover{background:var(--color-red-dark)}
+.red{color:var(--red-aa)}
+.red-text{color:var(--red-aa)}
+@media (max-width:768px){.info-hero-title{font-size:3.5rem}.info-main{padding:40px 5%}.info-grid-2{grid-template-columns:1fr}.info-tarifs-grid{grid-template-columns:1fr}.info-tarif-row:nth-child(even){padding-left:0;border-left:none}.info-transport-grid{grid-template-columns:1fr}}

@@ -1,114 +1,13 @@
-/* ============================================================
-   BARRE DE PROGRESSION — sous la navbar (top: 80px)
-   ============================================================ */
-
-.pb {
-  position: absolute;
-  top:      80px;
-  left:     0;
-  right:    0;
-  z-index:  40;
-
-  display:     flex;
-  align-items: center;
-  gap:         12px;
-  padding:     17px 20px;
-
-  background:      rgba(8, 8, 8, 0.72);
-  border-bottom:   1px solid rgba(200, 30, 30, 0.2);
-  backdrop-filter: blur(4px);
-}
-
-.pb__steps {
-  display: flex;
-  gap:     6px;
-  flex:    1;
-}
-
-.pb__step-wrap {
-  flex:     1;
-  height:   2px;
-  position: relative;
-  cursor:   pointer;
-}
-
-.pb__step-wrap::before {
-  content: '';
-  position: absolute;
-  top: -10px;
-  bottom: -10px;
-  left: 0;
-  right: 0;
-}
-
-.pb__step-title {
-  position:       absolute;
-  bottom:         8px;
-  left:           2px;
-  width:          100%;
-  font-family:    var(--font-primary, sans-serif);
-  font-size:      0.55rem;
-  letter-spacing: 0.08em;
-  color:          rgba(255, 255, 255, 0.4);
-  text-transform: uppercase;
-  white-space:    normal;
-  word-wrap:      break-word;
-  overflow:       visible;
-  line-height:    1.2;
-  pointer-events: none;
-  transition:     color 0.2s ease;
-}
-
-.pb__step-wrap:hover .pb__step-title,
-.pb__step-title.active {
-  color: rgba(255, 255, 255, 0.95);
-}
-
-/* Base commune */
-.pb__step {
-  position:      absolute;
-  inset:         0;
-  border-radius: 2px;
-}
-
-.pb__step--empty {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.pb__step--done {
-  background: rgba(200, 30, 30, 0.55);
-}
-
-/* Barre active : fond gris + fill rouge par-dessus */
-.pb__step--active {
-  background: rgba(255, 255, 255, 0.1);
-  overflow:   hidden;
-}
-
-.pb__step-fill {
-  position:      absolute;
-  top:           0;
-  left:          0;
-  height:        100%;
-  background:    #c81e1e;
-  box-shadow:    0 0 6px rgba(200, 30, 30, 0.8);
-  border-radius: 2px;
-  /* Pas de transition CSS — géré par rAF pour fluidité */
-}
-
-.pb__label {
-  font-size:            0.62rem;
-  letter-spacing:       0.12em;
-  color:                rgba(255, 255, 255, 0.3);
-  white-space:          nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 1520px) {
-  .pb {
-    padding: 7px 20px;
-  }
-  .pb__step-title {
-    display: none;
-  }
-}
+.pb{position:absolute;top:80px;left:0;right:0;z-index:40;display:flex;align-items:center;gap:12px;padding:17px 20px;background:rgba(8,8,8,0.72);border-bottom:1px solid rgba(200,30,30,0.2);backdrop-filter:blur(4px)}
+.pb__steps{display:flex;gap:6px;flex:1}
+.pb__step-wrap{flex:1;height:2px;position:relative;cursor:pointer}
+.pb__step-wrap::before{content:'';position:absolute;top:-10px;bottom:-10px;left:0;right:0}
+.pb__step-title{position:absolute;bottom:8px;left:2px;width:100%;font-family:var(--font-primary,sans-serif);font-size:0.55rem;letter-spacing:0.08em;color:rgba(255,255,255,0.4);text-transform:uppercase;white-space:normal;word-wrap:break-word;overflow:visible;line-height:1.2;pointer-events:none;transition:color 0.2s ease}
+.pb__step-wrap:hover .pb__step-title,.pb__step-title.active{color:rgba(255,255,255,0.95)}
+.pb__step{position:absolute;inset:0;border-radius:2px}
+.pb__step--empty{background:rgba(255,255,255,0.1)}
+.pb__step--done{background:rgba(200,30,30,0.55)}
+.pb__step--active{background:rgba(255,255,255,0.1);overflow:hidden}
+.pb__step-fill{position:absolute;top:0;left:0;height:100%;background:#c81e1e;box-shadow:0 0 6px rgba(200,30,30,0.8);border-radius:2px}
+.pb__label{font-size:0.62rem;letter-spacing:0.12em;color:rgba(255,255,255,0.3);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:1520px){.pb{padding:7px 20px}.pb__step-title{display:none}}

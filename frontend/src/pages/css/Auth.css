@@ -1,134 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap');
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: 'Space Grotesk', sans-serif;
-  background-color: #F7F7F7;
-  color: #131313;
-}
-
-/* MAIN CONTAINER */
-.auth-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(100vh - 60px);
-  gap: 16px;
-  padding: 40px 20px;
-  background: var(--bg-dark);
-  font-family: var(--font-primary);
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-}
-
-.auth-container h2 {
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 2rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--color-gray-light);
-}
-
-.auth-box {
-  background: #ffffff;
-  border: 1px solid #e0e0e0;
-  padding: 40px;
-  width: 100%;
-  max-width: 420px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.auth-box input {
-  width: 100%;
-  padding: 14px 18px;
-  background: #F7F7F7;
-  border: 1px solid #131313;
-  color: #131313;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1rem;
-  outline: none;
-  transition: border 0.2s;
-}
-
-.auth-box input:focus {
-  border-color: #960502;
-}
-
-.auth-box button {
-  width: 100%;
-  padding: 14px;
-  background: #960502;
-  color: #F7F7F7;
-  border: none;
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  transition: background 0.2s;
-}
-
-.auth-box button:hover {
-  background: #460B11;
-}
-
-.auth-container p {
-  color: var(--color-gray-light);
-  font-size: 0.9rem;
-}
-
-.auth-container a {
-  color: var(--color-red);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.auth-container a:hover {
-  text-decoration: underline;
-}
-
-.error {
-  color: var(--color-error);
-  font-size: 0.9rem;
-}
-
-.success {
-  color: var(--color-success);
-  font-size: 0.9rem;
-}
-
-.forgot-password {
-  font-size: 0.85rem;
-  color: #960502;
-  text-decoration: none;
-  font-weight: 600;
-  align-self: flex-start;
-}
-
-.forgot-password:hover {
-  text-decoration: underline;
-}
-
-.auth-row {
-  display: flex;
-  gap: 12px;
-  width: 100%;
-  max-width: 380px;
-}
-
-.auth-row input {
-  flex: 1;
-  max-width: 100%;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Space Grotesk',sans-serif;background-color:#F7F7F7;color:#131313}
+.auth-container{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 60px);gap:16px;padding:40px 20px;background:var(--bg-dark);font-family:var(--font-primary);margin:0 auto;position:relative;overflow:hidden}
+.auth-container h2{font-family:'Chakra Petch',sans-serif;font-size:2rem;font-weight:700;margin-bottom:10px;letter-spacing:3px;text-transform:uppercase;color:var(--color-gray-light)}
+.auth-box{background:#ffffff;border:1px solid #e0e0e0;padding:40px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:16px}
+.auth-box input{width:100%;padding:14px 18px;background:#F7F7F7;border:1px solid #131313;color:#131313;font-family:'Space Grotesk',sans-serif;font-size:1rem;outline:none;transition:border 0.2s}
+.auth-box input:focus{border-color:#960502}
+.auth-box button{width:100%;padding:14px;background:#960502;color:#F7F7F7;border:none;font-family:'Chakra Petch',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:2px;transition:background 0.2s}
+.auth-box button:hover{background:#460B11}
+.auth-container p{color:var(--color-gray-light);font-size:0.9rem}
+.auth-container a{color:var(--color-red);text-decoration:none;font-weight:600}
+.auth-container a:hover{text-decoration:underline}
+.error{color:var(--color-error);font-size:0.9rem}
+.success{color:var(--color-success);font-size:0.9rem}
+.forgot-password{font-size:0.85rem;color:#960502;text-decoration:none;font-weight:600;align-self:flex-start}
+.forgot-password:hover{text-decoration:underline}
+.auth-row{display:flex;gap:12px;width:100%;max-width:380px}
+.auth-row input{flex:1;max-width:100%}

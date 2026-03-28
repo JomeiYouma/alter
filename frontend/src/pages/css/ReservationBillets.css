@@ -1,616 +1,86 @@
-/* ========== MAIN ========== */
-.billets-main {
-  min-height: calc(100vh - 60px - 180px);
-  padding: 40px 10%;
-  background: var(--bg-dark);
-  font-family: var(--font-primary);
-}
-
-/* ========== TITRE ========== */
-.billets-title {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-md);
-  color: var(--text-light);
-  margin-bottom: 6px;
-}
-
-.billets-subtitle {
-  text-align: center;
-  color: var(--text-secondary);
-  font-size: var(--font-size-sm);
-  margin-bottom: var(--spacing-2xl);
-}
-
-/* ========== BANNIÈRE ========== */
-.billets-banner {
-  position: relative;
-  height: 180px;
-  border-radius: var(--border-radius);
-  display: flex;
-  align-items: flex-end;
-  padding: var(--spacing-lg);
-  margin-bottom: var(--spacing-xl);
-  overflow: hidden;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  max-width: 860px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.billets-banner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
-  pointer-events: none;
-}
-
-.billets-banner-text {
-  position: relative;
-  z-index: 1;
-}
-
-.billets-banner-text h2 {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  color: #ffffff;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
-}
-
-.billets-banner-text p {
-  font-size: var(--font-size-sm);
-  color: rgba(255,255,255,0.85);
-  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
-}
-
-/* ========== TARIFS INTRO ========== */
-.billets-tarifs-intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  padding: 14px 20px;
-  background: rgba(255,255,255,0.04);
-  border-left: 3px solid var(--color-red);
-  border-radius: 0 var(--border-radius) var(--border-radius) 0;
-  margin-bottom: var(--spacing-3xl);
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  max-width: 860px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.tarifs-intro-label {
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.75rem;
-  flex-shrink: 0;
-}
-
-.tarifs-intro-item { color: var(--text-primary); }
-.tarifs-intro-item strong { color: var(--text-light); font-weight: var(--font-weight-bold); }
-.tarifs-sep { color: var(--text-muted); }
-
-.tarifs-note {
-  width: 100%;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  font-style: italic;
-  margin-top: 2px;
-}
-
-/* ========== ÉTAPES VERTICALES ========== */
-.billets-step {
-  margin-bottom: var(--spacing-3xl);
-  max-width: 860px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.billets-step-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: var(--spacing-md);
-}
-
-.billets-step-num {
-  width: 32px;
-  height: 32px;
-  background: var(--color-red);
-  color: var(--color-white);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-secondary);
-  font-size: 0.9rem;
-  font-weight: var(--font-weight-bold);
-  flex-shrink: 0;
-}
-
-.billets-step-header h2 {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* ========== SECTION (encadré principal) ========== */
-.billets-section {
-  background: var(--bg-card);
-  border: 1px solid var(--border-dark);
-  padding: var(--spacing-xl);
-  border-radius: var(--border-radius);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-}
-
-.billets-section h3 {
-  font-family: var(--font-primary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-  margin-bottom: var(--spacing-xs);
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-}
-
-.billets-section-sub {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-bottom: var(--spacing-md);
-}
-
-/* ========== SOUS-ÉTAPES (A / B dans le même encadré) ========== */
-.billets-substep {
-  position: relative;
-}
-
-.billets-substep-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin-bottom: var(--spacing-sm);
-}
-
-.billets-substep-num {
-  width: 24px;
-  height: 24px;
-  border: 1.5px solid var(--red-aa);
-  color: var(--red-aa);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.72rem;
-  font-weight: var(--font-weight-bold);
-  flex-shrink: 0;
-  font-family: var(--font-secondary);
-}
-
-.billets-substep-lock-hint {
-  font-size: 0.72rem;
-  font-weight: var(--font-weight-normal);
-  color: var(--text-muted);
-  text-transform: none;
-  letter-spacing: 0;
-  font-family: var(--font-primary);
-  margin-left: 4px;
-}
-
-/* Séparateur entre sous-étapes */
-.billets-substep-divider {
-  border: none;
-  border-top: 1px solid var(--border-dark);
-  margin: var(--spacing-xl) 0;
-}
-
-/* Sous-étape verrouillée */
-.billets-substep--locked {
-  opacity: 0.45;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Calendrier désactivé */
-.calendar--disabled .calendar-day { cursor: not-allowed !important; }
-.calendar--disabled .calendar-header button { cursor: not-allowed; opacity: 0.4; }
-
-/* ========== CALENDRIER ========== */
-.calendar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--spacing-sm);
-}
-
-.calendar-header button {
-  background: none;
-  border: none;
-  font-size: var(--font-size-lg);
-  cursor: pointer;
-  color: var(--text-primary);
-  line-height: 1;
-  padding: 2px 6px;
-  transition: color var(--transition-fast);
-}
-
-.calendar-header button:hover:not(:disabled) { color: var(--color-red); }
-.calendar-header button:disabled { opacity: 0.35; cursor: not-allowed; }
-
-.calendar-header span {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-}
-
-.calendar-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
-  text-align: center;
-}
-
-.calendar-day-label {
-  font-size: 0.7rem;
-  color: var(--text-secondary);
-  font-weight: var(--font-weight-bold);
-  padding: 4px 2px;
-}
-
-.calendar-day {
-  font-size: 0.8rem;
-  padding: 6px 2px;
-  cursor: pointer;
-  border-radius: 50%;
-  transition: background var(--transition-fast);
-  color: var(--text-primary);
-  font-weight: 500;
-}
-
-.calendar-day.past      { color: var(--text-muted); cursor: not-allowed; }
-.calendar-day:hover:not(.past) { background: var(--color-red); color: var(--text-light); }
-.calendar-day.selected  { background: var(--color-red); color: var(--text-light); }
-
-/* ========== HORAIRES ========== */
-.horaires-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--spacing-sm);
-}
-
-.horaire-slot {
-  border: 1px solid var(--border-dark);
-  padding: 10px var(--spacing-sm);
-  cursor: pointer;
-  transition: border-color var(--transition-fast), background var(--transition-fast);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  background: var(--bg-card-alt);
-  border-radius: var(--border-radius);
-}
-
-.horaire-slot:hover:not(.disabled):not(.complet) {
-  border-color: var(--color-red);
-  background: rgba(150, 5, 2, 0.1);
-}
-
-.horaire-slot.selected      { border-color: var(--color-red); background: rgba(150, 5, 2, 0.12); }
-.horaire-slot.disabled      { opacity: 0.4; cursor: not-allowed; }
-.horaire-slot.complet       { opacity: 0.5; cursor: not-allowed; }
-.horaire-slot.quasi-complet .horaire-places { background: #ff6b35; }
-
-.horaire-time {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-}
-
-.horaire-places {
-  font-size: 0.7rem;
-  background: var(--color-red);
-  color: var(--color-white);
-  padding: 2px 8px;
-  display: inline-block;
-  width: fit-content;
-  border-radius: 20px;
-  font-weight: 500;
-}
-
-.horaire-slot.disabled .horaire-places,
-.horaire-slot.complet  .horaire-places { background: var(--color-gray); }
-
-.horaire-urgence {
-  font-size: 0.65rem;
-  color: #ff6b35;
-  font-weight: 600;
-}
-
-/* ========== FINALISER ========== */
-.finaliser-box {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-}
-
-/* Jauge places */
-.places-jauge {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.jauge-bar {
-  height: 4px;
-  background: var(--border-dark);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.jauge-fill {
-  height: 100%;
-  background: var(--color-red);
-  border-radius: 2px;
-  transition: width var(--transition-normal);
-}
-
-/* Ligne billet type */
-.billet-type-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-dark);
-}
-
-.billet-type-info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.billet-type-label {
-  font-size: var(--font-size-sm);
-  color: var(--text-primary);
-  font-weight: 500;
-}
-
-.billet-type-prix {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.places-counter {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.places-counter button {
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--border-dark);
-  background: var(--bg-card-alt);
-  font-size: 1rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-light);
-  border-radius: 2px;
-  transition: border-color var(--transition-fast);
-}
-
-.places-counter button:hover:not(:disabled) { border-color: var(--text-muted); }
-.places-counter button:disabled { opacity: 0.35; cursor: not-allowed; }
-
-.places-counter span {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-  min-width: 20px;
-  text-align: center;
-}
-
-/* Récap */
-.finaliser-recap {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
-  font-size: var(--font-size-sm);
-  background: var(--bg-card-alt);
-  padding: 12px;
-  border-radius: var(--border-radius);
-}
-
-.recap-row {
-  display: flex;
-  justify-content: space-between;
-  color: var(--text-muted);
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--border-dark);
-}
-
-.recap-row.total {
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-/* ========== BOUTON PANIER ========== */
-.btn-panier {
-  width: 100%;
-  padding: 12px;
-  background: var(--color-red);
-  color: var(--color-white);
-  border: none;
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-sm);
-  transition: background var(--transition-fast);
-  border-radius: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.btn-panier:hover:not(:disabled) { background: var(--color-red-dark); }
-.btn-panier:disabled { background: var(--color-gray); cursor: not-allowed; }
-
-/* ========== MODAL ========== */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 200;
-}
-
-.modal {
-  background: var(--bg-card);
-  padding: 0;
-  border-radius: var(--border-radius);
-  max-width: 500px;
-  width: 90%;
-  border: 1px solid var(--border-dark);
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-}
-
-.modal-close-icon {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #fff;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  z-index: 10;
-  transition: background var(--transition-fast);
-}
-
-.modal-close-icon:hover {
-  background: var(--color-red);
-}
-
-.modal-content {
-  display: flex;
-  gap: var(--spacing-xl);
-  align-items: center;
-}
-
-.modal-img {
-  width: 90px;
-  height: 90px;
-  flex-shrink: 0;
-  border-radius: var(--border-radius);
-  overflow: hidden;
-}
-
-.modal-img img { width: 100%; height: 100%; object-fit: cover; }
-
-.modal-text h3 {
-  font-family: var(--font-secondary);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-  margin-bottom: var(--spacing-sm);
-}
-
-.modal-expo {
-  font-family: var(--font-secondary);
-  font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-sm);
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.modal-actions {
-  display: flex;
-  gap: var(--spacing-sm);
-  margin-top: var(--spacing-md);
-}
-
-/* ========== BOUTONS ========== */
-.btn-dark {
-  flex: 1;
-  padding: 10px var(--spacing-md);
-  background: var(--bg-dark);
-  color: var(--text-light);
-  border: none;
-  font-family: var(--font-primary);
-  font-size: var(--font-size-sm);
-  cursor: pointer;
-  border-radius: var(--border-radius);
-  transition: background var(--transition-fast);
-}
-
-.btn-dark:hover { background: var(--bg-card-alt); }
-
-.btn-green {
-  flex: 1;
-  padding: 10px var(--spacing-md);
-  background: #22c55e;
-  color: #ffffff;
-  border: none;
-  font-family: var(--font-primary);
-  font-size: var(--font-size-sm);
-  cursor: pointer;
-  border-radius: var(--border-radius);
-  transition: background var(--transition-fast);
-}
-
-.btn-green:hover { background: #16a34a; }
-
-/* ========== ERREUR ========== */
-.error {
-  color: var(--red-aa);
-  font-size: var(--font-size-sm);
-}
-
-/* ========== RESPONSIVE ========== */
-@media (max-width: 768px) {
-  .billets-main          { padding: 24px 5%; }
-  .horaires-grid         { grid-template-columns: repeat(2, 1fr); }
-  .billets-tarifs-intro  { flex-direction: column; align-items: flex-start; gap: 6px; }
-}
+.billets-main{min-height:calc(100vh - 60px - 180px);padding:40px 10%;background:var(--bg-dark);font-family:var(--font-primary)}
+.billets-title{font-family:var(--font-secondary);font-size:var(--font-size-xl);font-weight:var(--font-weight-bold);text-align:center;text-transform:uppercase;letter-spacing:var(--letter-spacing-md);color:var(--text-light);margin-bottom:6px}
+.billets-subtitle{text-align:center;color:var(--text-secondary);font-size:var(--font-size-sm);margin-bottom:var(--spacing-2xl)}
+.billets-banner{position:relative;height:180px;border-radius:var(--border-radius);display:flex;align-items:flex-end;padding:var(--spacing-lg);margin-bottom:var(--spacing-xl);overflow:hidden;background-size:cover;background-position:center;background-repeat:no-repeat;max-width:860px;margin-left:auto;margin-right:auto}
+.billets-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.6) 0%,transparent 60%);pointer-events:none}
+.billets-banner-text{position:relative;z-index:1}
+.billets-banner-text h2{font-family:var(--font-secondary);font-size:var(--font-size-lg);font-weight:var(--font-weight-bold);color:#ffffff;text-shadow:0 1px 4px rgba(0,0,0,0.5)}
+.billets-banner-text p{font-size:var(--font-size-sm);color:rgba(255,255,255,0.85);text-shadow:0 1px 3px rgba(0,0,0,0.4)}
+.billets-tarifs-intro{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 20px;background:rgba(255,255,255,0.04);border-left:3px solid var(--color-red);border-radius:0 var(--border-radius) var(--border-radius) 0;margin-bottom:var(--spacing-3xl);font-size:0.85rem;color:var(--text-secondary);max-width:860px;margin-left:auto;margin-right:auto}
+.tarifs-intro-label{font-weight:var(--font-weight-bold);color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em;font-size:0.75rem;flex-shrink:0}
+.tarifs-intro-item{color:var(--text-primary)}
+.tarifs-intro-item strong{color:var(--text-light);font-weight:var(--font-weight-bold)}
+.tarifs-sep{color:var(--text-muted)}
+.tarifs-note{width:100%;font-size:0.75rem;color:var(--text-muted);font-style:italic;margin-top:2px}
+.billets-step{margin-bottom:var(--spacing-3xl);max-width:860px;margin-left:auto;margin-right:auto}
+.billets-step-header{display:flex;align-items:center;gap:14px;margin-bottom:var(--spacing-md)}
+.billets-step-num{width:32px;height:32px;background:var(--color-red);color:var(--color-white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-secondary);font-size:0.9rem;font-weight:var(--font-weight-bold);flex-shrink:0}
+.billets-step-header h2{font-family:var(--font-secondary);font-size:var(--font-size-lg);font-weight:var(--font-weight-bold);color:var(--text-light);text-transform:uppercase;letter-spacing:0.05em}
+.billets-section{background:var(--bg-card);border:1px solid var(--border-dark);padding:var(--spacing-xl);border-radius:var(--border-radius);box-shadow:0 2px 8px rgba(0,0,0,0.4)}
+.billets-section h3{font-family:var(--font-primary);font-size:var(--font-size-base);font-weight:var(--font-weight-bold);color:var(--text-light);margin-bottom:var(--spacing-xs);display:flex;align-items:center;gap:var(--spacing-sm)}
+.billets-section-sub{font-size:0.8rem;color:var(--text-muted);margin-bottom:var(--spacing-md)}
+.billets-substep{position:relative}
+.billets-substep-title{display:flex;align-items:center;gap:10px;font-family:var(--font-secondary);font-size:var(--font-size-base);font-weight:var(--font-weight-bold);color:var(--text-light);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:var(--spacing-sm)}
+.billets-substep-num{width:24px;height:24px;border:1.5px solid var(--red-aa);color:var(--red-aa);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:var(--font-weight-bold);flex-shrink:0;font-family:var(--font-secondary)}
+.billets-substep-lock-hint{font-size:0.72rem;font-weight:var(--font-weight-normal);color:var(--text-muted);text-transform:none;letter-spacing:0;font-family:var(--font-primary);margin-left:4px}
+.billets-substep-divider{border:none;border-top:1px solid var(--border-dark);margin:var(--spacing-xl) 0}
+.billets-substep--locked{opacity:0.45;pointer-events:none;user-select:none}
+.calendar--disabled .calendar-day{cursor:not-allowed !important}
+.calendar--disabled .calendar-header button{cursor:not-allowed;opacity:0.4}
+.calendar-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--spacing-sm)}
+.calendar-header button{background:none;border:none;font-size:var(--font-size-lg);cursor:pointer;color:var(--text-primary);line-height:1;padding:2px 6px;transition:color var(--transition-fast)}
+.calendar-header button:hover:not(:disabled){color:var(--color-red)}
+.calendar-header button:disabled{opacity:0.35;cursor:not-allowed}
+.calendar-header span{font-family:var(--font-secondary);font-size:var(--font-size-sm);font-weight:var(--font-weight-bold);color:var(--text-light)}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.calendar-day-label{font-size:0.7rem;color:var(--text-secondary);font-weight:var(--font-weight-bold);padding:4px 2px}
+.calendar-day{font-size:0.8rem;padding:6px 2px;cursor:pointer;border-radius:50%;transition:background var(--transition-fast);color:var(--text-primary);font-weight:500}
+.calendar-day.past{color:var(--text-muted);cursor:not-allowed}
+.calendar-day:hover:not(.past){background:var(--color-red);color:var(--text-light)}
+.calendar-day.selected{background:var(--color-red);color:var(--text-light)}
+.horaires-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--spacing-sm)}
+.horaire-slot{border:1px solid var(--border-dark);padding:10px var(--spacing-sm);cursor:pointer;transition:border-color var(--transition-fast),background var(--transition-fast);display:flex;flex-direction:column;gap:4px;background:var(--bg-card-alt);border-radius:var(--border-radius)}
+.horaire-slot:hover:not(.disabled):not(.complet){border-color:var(--color-red);background:rgba(150,5,2,0.1)}
+.horaire-slot.selected{border-color:var(--color-red);background:rgba(150,5,2,0.12)}
+.horaire-slot.disabled{opacity:0.4;cursor:not-allowed}
+.horaire-slot.complet{opacity:0.5;cursor:not-allowed}
+.horaire-slot.quasi-complet .horaire-places{background:#ff6b35}
+.horaire-time{font-family:var(--font-secondary);font-size:var(--font-size-base);font-weight:var(--font-weight-bold);color:var(--text-light)}
+.horaire-places{font-size:0.7rem;background:var(--color-red);color:var(--color-white);padding:2px 8px;display:inline-block;width:fit-content;border-radius:20px;font-weight:500}
+.horaire-slot.disabled .horaire-places,.horaire-slot.complet .horaire-places{background:var(--color-gray)}
+.horaire-urgence{font-size:0.65rem;color:#ff6b35;font-weight:600}
+.finaliser-box{display:flex;flex-direction:column;gap:var(--spacing-md)}
+.places-jauge{display:flex;flex-direction:column;gap:6px;font-size:0.8rem;color:var(--text-muted)}
+.jauge-bar{height:4px;background:var(--border-dark);border-radius:2px;overflow:hidden}
+.jauge-fill{height:100%;background:var(--color-red);border-radius:2px;transition:width var(--transition-normal)}
+.billet-type-row{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border-dark)}
+.billet-type-info{display:flex;flex-direction:column;gap:2px}
+.billet-type-label{font-size:var(--font-size-sm);color:var(--text-primary);font-weight:500}
+.billet-type-prix{font-size:0.75rem;color:var(--text-muted)}
+.places-counter{display:flex;align-items:center;gap:10px}
+.places-counter button{width:28px;height:28px;border:1px solid var(--border-dark);background:var(--bg-card-alt);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-light);border-radius:2px;transition:border-color var(--transition-fast)}
+.places-counter button:hover:not(:disabled){border-color:var(--text-muted)}
+.places-counter button:disabled{opacity:0.35;cursor:not-allowed}
+.places-counter span{font-family:var(--font-secondary);font-size:var(--font-size-base);font-weight:var(--font-weight-bold);color:var(--text-light);min-width:20px;text-align:center}
+.finaliser-recap{display:flex;flex-direction:column;gap:var(--spacing-sm);font-size:var(--font-size-sm);background:var(--bg-card-alt);padding:12px;border-radius:var(--border-radius)}
+.recap-row{display:flex;justify-content:space-between;color:var(--text-muted);padding-bottom:6px;border-bottom:1px solid var(--border-dark)}
+.recap-row.total{font-weight:var(--font-weight-bold);color:var(--text-light);border-bottom:none;padding-bottom:0}
+.btn-panier{width:100%;padding:12px;background:var(--color-red);color:var(--color-white);border:none;font-family:var(--font-secondary);font-size:var(--font-size-sm);font-weight:var(--font-weight-bold);cursor:pointer;text-transform:uppercase;letter-spacing:var(--letter-spacing-sm);transition:background var(--transition-fast);border-radius:2px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-panier:hover:not(:disabled){background:var(--color-red-dark)}
+.btn-panier:disabled{background:var(--color-gray);cursor:not-allowed}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:200}
+.modal{background:var(--bg-card);padding:0;border-radius:var(--border-radius);max-width:500px;width:90%;border:1px solid var(--border-dark);position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.modal-close-icon{position:absolute;top:12px;right:12px;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.1);color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;z-index:10;transition:background var(--transition-fast)}
+.modal-close-icon:hover{background:var(--color-red)}
+.modal-content{display:flex;gap:var(--spacing-xl);align-items:center}
+.modal-img{width:90px;height:90px;flex-shrink:0;border-radius:var(--border-radius);overflow:hidden}
+.modal-img img{width:100%;height:100%;object-fit:cover}
+.modal-text h3{font-family:var(--font-secondary);font-size:var(--font-size-lg);font-weight:var(--font-weight-bold);color:var(--text-light);margin-bottom:var(--spacing-sm)}
+.modal-expo{font-family:var(--font-secondary);font-weight:var(--font-weight-bold);font-size:var(--font-size-sm);color:var(--text-muted);margin-bottom:4px}
+.modal-actions{display:flex;gap:var(--spacing-sm);margin-top:var(--spacing-md)}
+.btn-dark{flex:1;padding:10px var(--spacing-md);background:var(--bg-dark);color:var(--text-light);border:none;font-family:var(--font-primary);font-size:var(--font-size-sm);cursor:pointer;border-radius:var(--border-radius);transition:background var(--transition-fast)}
+.btn-dark:hover{background:var(--bg-card-alt)}
+.btn-green{flex:1;padding:10px var(--spacing-md);background:#22c55e;color:#ffffff;border:none;font-family:var(--font-primary);font-size:var(--font-size-sm);cursor:pointer;border-radius:var(--border-radius);transition:background var(--transition-fast)}
+.btn-green:hover{background:#16a34a}
+.error{color:var(--red-aa);font-size:var(--font-size-sm)}
+@media (max-width:768px){.billets-main{padding:24px 5%}.horaires-grid{grid-template-columns:repeat(2,1fr)}.billets-tarifs-intro{flex-direction:column;align-items:flex-start;gap:6px}}

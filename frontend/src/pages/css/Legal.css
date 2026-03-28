@@ -1,68 +1,9 @@
-/* ── Legal Page ─────────────────────────────────────────────── */
-
-.legal-main {
-  position: relative;
-  min-height: 80vh;
-  padding: 100px 5% 80px;
-  background: var(--color-bg, #0a0a0a);
-  color: var(--text-primary, #ccc);
-}
-
-.legal-container {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.legal-title {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  color: var(--text-light, #ffffff);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-bottom: 40px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 20px;
-}
-
-.legal-section {
-  margin-bottom: 35px;
-}
-
-.legal-section h2 {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--color-red, #e63946);
-  margin-bottom: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.legal-section h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text-light, #fff);
-  margin-bottom: 10px;
-}
-
-.legal-section p {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 12px;
-}
-
-.legal-address,
-.legal-siret {
-  white-space: pre-line;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 15px 20px;
-  border-radius: 6px;
-  border-left: 3px solid rgba(255, 255, 255, 0.1);
-  color: var(--text-secondary, #aaa);
-  margin-top: 10px;
-}
-
-@media (max-width: 600px) {
-  .legal-main {
-    padding: 80px 5% 60px;
-  }
-}
+.legal-main{position:relative;min-height:80vh;padding:100px 5% 80px;background:var(--color-bg,#0a0a0a);color:var(--text-primary,#ccc)}
+.legal-container{max-width:800px;margin:0 auto}
+.legal-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--text-light,#ffffff);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:20px}
+.legal-section{margin-bottom:35px}
+.legal-section h2{font-size:1.3rem;font-weight:700;color:var(--color-red,#e63946);margin-bottom:15px;text-transform:uppercase;letter-spacing:0.05em}
+.legal-section h3{font-size:1.1rem;font-weight:600;color:var(--text-light,#fff);margin-bottom:10px}
+.legal-section p{font-size:0.95rem;line-height:1.6;margin-bottom:12px}
+.legal-address,.legal-siret{white-space:pre-line;background:rgba(255,255,255,0.03);padding:15px 20px;border-radius:6px;border-left:3px solid rgba(255,255,255,0.1);color:var(--text-secondary,#aaa);margin-top:10px}
+@media (max-width:600px){.legal-main{padding:80px 5% 60px}}

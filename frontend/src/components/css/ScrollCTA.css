@@ -1,89 +1,10 @@
-/* ============================================================
-   SCROLL CTA — invite à scroller
-   Centré en bas de l'écran, style sobre HUD rouge/blanc
-   ============================================================ */
-
-.scta {
-  position: absolute;
-  bottom:   32px;
-  left:     50%;
-  transform: translateX(-50%);
-  z-index:  15;
-
-  display:        flex;
-  flex-direction: column;
-  align-items:    center;
-  gap:            6px;
-
-  background:  none;
-  border:      none;
-  cursor:      pointer;
-  padding:     0;
-
-  opacity:    1;
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.scta--hidden {
-  opacity:        0;
-  transform:      translateX(-50%) translateY(10px);
-  pointer-events: none;
-}
-
-.scta--visible {
-  opacity:   1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* Texte */
-.scta__label {
-  font-family:    'Chakra Petch', sans-serif;
-  font-size:      0.7rem;
-  font-weight:    600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color:          var(--light-grey-aa);
-}
-
-/* Conteneur des deux chevrons */
-.scta__chevrons {
-  display:        flex;
-  flex-direction: column;
-  align-items:    center;
-  gap:            0px;
-  margin-top:     2px;
-}
-
-/* Chevron individuel — rotaté pour pointer vers le bas */
-.scta__chevron {
-  display:    block;
-  color:      var(--light-grey-aa);
-  font-size:  1.4rem;
-  line-height: 0.7;
-
-  /* ‹ rotaté de -90° = pointe vers le bas */
-  transform:  rotate(-90deg);
-
-  /* Animation décalée entre les deux */
-  animation: scta-drop 1.4s ease-in-out infinite;
-}
-
-.scta__chevron:nth-child(2) {
-  animation-delay: 0.18s;
-  opacity: 0.9;
-}
-
-@keyframes scta-drop {
-  0%   { transform: rotate(-90deg) translateX(0);    opacity: 1; }
-  50%  { transform: rotate(-90deg) translateX(-5px); opacity: 0.9; }
-  100% { transform: rotate(-90deg) translateX(0);    opacity: 1; }
-}
-
-/* Hover : label devient blanc */
-.scta:hover .scta__label {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.scta:hover .scta__chevron {
-  color: #ff3b3b;
-}
+.scta{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:15;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer;padding:0;opacity:1;transition:opacity 0.5s ease,transform 0.5s ease}
+.scta--hidden{opacity:0;transform:translateX(-50%) translateY(10px);pointer-events:none}
+.scta--visible{opacity:1;transform:translateX(-50%) translateY(0)}
+.scta__label{font-family:'Chakra Petch',sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--light-grey-aa)}
+.scta__chevrons{display:flex;flex-direction:column;align-items:center;gap:0px;margin-top:2px}
+.scta__chevron{display:block;color:var(--light-grey-aa);font-size:1.4rem;line-height:0.7;transform:rotate(-90deg);animation:scta-drop 1.4s ease-in-out infinite}
+.scta__chevron:nth-child(2){animation-delay:0.18s;opacity:0.9}
+@keyframes scta-drop{0%{transform:rotate(-90deg) translateX(0);opacity:1}50%{transform:rotate(-90deg) translateX(-5px);opacity:0.9}100%{transform:rotate(-90deg) translateX(0);opacity:1}}
+.scta:hover .scta__label{color:rgba(255,255,255,0.9)}
+.scta:hover .scta__chevron{color:#ff3b3b}

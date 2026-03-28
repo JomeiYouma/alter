@@ -1,205 +1,27 @@
-.confirmation-main {
-  min-height: calc(100vh - 60px - 180px);
-  padding: 60px 40px;
-  background: var(--bg-dark);
-  font-family: var(--font-primary);
-}
-
-.confirmation-box {
-  background: var(--bg-card);
-  border: 1px solid var(--border-dark);
-  padding: 40px;
-  max-width: 900px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.confirmation-box h2 {
-  font-family: var(--font-secondary);
-  font-size: 1.6rem;
-  font-weight: var(--font-weight-bold);
-  color: var(--text-light);
-}
-
-.confirmation-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border-dark);
-}
-
-.confirmation-produit {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-}
-
-.confirmation-img {
-  width: 80px;
-  height: 80px;
-  background: var(--bg-card-alt);
-  flex-shrink: 0;
-}
-
-.confirmation-details {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.confirmation-nom {
-  font-family: var(--font-secondary);
-  font-weight: var(--font-weight-bold);
-  font-size: 1rem;
-  color: var(--text-light);
-}
-
-.confirmation-tarif,
-.confirmation-prix {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.confirmation-date,
-.confirmation-time,
-.confirmation-places {
-  font-size: 0.85rem;
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 4px;
-}
-
-.confirmation-date i,
-.confirmation-time i,
-.confirmation-places i {
-  color: var(--red-aa);
-  font-size: 1rem;
-}
-
-.confirmation-infos {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 250px;
-}
-
-.confirmation-infos h4 {
-  font-family: var(--font-secondary);
-  font-size: 0.8rem;
-  font-weight: var(--font-weight-bold);
-  color: var(--text-primary);
-  letter-spacing: var(--letter-spacing-sm);
-}
-
-.infos-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  color: var(--text-primary);
-  border-bottom: 1px solid var(--border-dark);
-  padding-bottom: 6px;
-}
-
-.btn-dark {
-  padding: 12px 24px;
-  background: var(--color-black);
-  color: var(--text-light);
-  border: none;
-  font-family: var(--font-secondary);
-  font-size: 0.85rem;
-  font-weight: var(--font-weight-bold);
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-sm);
-  align-self: flex-start;
-  transition: background var(--transition-fast);
-}
-
-.btn-dark:hover {
-  background: #333;
-}
-
-.confirmation-btns {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.btn-telecharger {
-  padding: 8px 16px;
-  background: #4A6B8E;
-  color: var(--text-light);
-  border: none;
-  font-family: var(--font-primary);
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: background var(--transition-fast);
-}
-
-.btn-telecharger:hover {
-  background: #2a4b6e;
-}
-
-.btn-annuler {
-  padding: 8px 16px;
-  background: none;
-  border: 1px solid var(--red-aa);
-  color: var(--red-aa);
-  font-family: var(--font-primary);
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: all var(--transition-fast);
-}
-
-.btn-annuler:hover {
-  background: var(--red-aa);
-  color: var(--text-light);
-}
-
-.empty {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  padding: 20px 0;
-}
-
-/* ========== BLOC INVITE ========== */
-.confirmation-guest {
-  text-align: center;
-  padding: 32px 24px;
-  border: 1px dashed var(--border-dark);
-  border-radius: 4px;
-  margin: 24px 0;
-}
-.confirmation-guest > i {
-  font-size: 2.5rem;
-  color: var(--text-muted);
-  display: block;
-  margin-bottom: 16px;
-}
-.confirmation-guest p {
-  color: var(--text-primary);
-  font-size: 0.9rem;
-  margin: 0 0 8px;
-}
-.confirmation-guest-sub {
-  color: var(--text-muted) !important;
-  font-size: 0.82rem !important;
-}
-.confirmation-guest-actions {
-  margin-top: 20px;
-  display: flex;
-  justify-content: center;
-}
+.confirmation-main{min-height:calc(100vh - 60px - 180px);padding:60px 40px;background:var(--bg-dark);font-family:var(--font-primary)}
+.confirmation-box{background:var(--bg-card);border:1px solid var(--border-dark);padding:40px;max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+.confirmation-box h2{font-family:var(--font-secondary);font-size:1.6rem;font-weight:var(--font-weight-bold);color:var(--text-light)}
+.confirmation-row{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;padding-bottom:24px;border-bottom:1px solid var(--border-dark)}
+.confirmation-produit{display:flex;gap:20px;align-items:flex-start}
+.confirmation-img{width:80px;height:80px;background:var(--bg-card-alt);flex-shrink:0}
+.confirmation-details{display:flex;flex-direction:column;gap:4px}
+.confirmation-nom{font-family:var(--font-secondary);font-weight:var(--font-weight-bold);font-size:1rem;color:var(--text-light)}
+.confirmation-tarif,.confirmation-prix{font-size:0.85rem;color:var(--text-muted)}
+.confirmation-date,.confirmation-time,.confirmation-places{font-size:0.85rem;color:var(--text-primary);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.confirmation-date i,.confirmation-time i,.confirmation-places i{color:var(--red-aa);font-size:1rem}
+.confirmation-infos{display:flex;flex-direction:column;gap:12px;min-width:250px}
+.confirmation-infos h4{font-family:var(--font-secondary);font-size:0.8rem;font-weight:var(--font-weight-bold);color:var(--text-primary);letter-spacing:var(--letter-spacing-sm)}
+.infos-row{display:flex;justify-content:space-between;font-size:0.85rem;color:var(--text-primary);border-bottom:1px solid var(--border-dark);padding-bottom:6px}
+.btn-dark{padding:12px 24px;background:var(--color-black);color:var(--text-light);border:none;font-family:var(--font-secondary);font-size:0.85rem;font-weight:var(--font-weight-bold);cursor:pointer;text-transform:uppercase;letter-spacing:var(--letter-spacing-sm);align-self:flex-start;transition:background var(--transition-fast)}
+.btn-dark:hover{background:#333}
+.confirmation-btns{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.btn-telecharger{padding:8px 16px;background:#4A6B8E;color:var(--text-light);border:none;font-family:var(--font-primary);font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background var(--transition-fast)}
+.btn-telecharger:hover{background:#2a4b6e}
+.btn-annuler{padding:8px 16px;background:none;border:1px solid var(--red-aa);color:var(--red-aa);font-family:var(--font-primary);font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all var(--transition-fast)}
+.btn-annuler:hover{background:var(--red-aa);color:var(--text-light)}
+.empty{color:var(--text-muted);font-size:0.9rem;padding:20px 0}
+.confirmation-guest{text-align:center;padding:32px 24px;border:1px dashed var(--border-dark);border-radius:4px;margin:24px 0}
+.confirmation-guest>i{font-size:2.5rem;color:var(--text-muted);display:block;margin-bottom:16px}
+.confirmation-guest p{color:var(--text-primary);font-size:0.9rem;margin:0 0 8px}
+.confirmation-guest-sub{color:var(--text-muted) !important;font-size:0.82rem !important}
+.confirmation-guest-actions{margin-top:20px;display:flex;justify-content:center}

@@ -1,429 +1,55 @@
-.profil-main {
-  min-height: calc(100vh - 60px - 180px);
-  padding: 60px 40px;
-  background: var(--bg-primary);
-  font-family: 'Space Grotesk', sans-serif;
-}
-
-.profil-container {
-  display: flex;
-  gap: 32px;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-/* Sidebar */
-.profil-sidebar {
-  width: 240px;
-  flex-shrink: 0;
-  background: var(--color-white);
-  border: 1px solid var(--border-dark);
-  padding: 32px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.profil-avatar {
-  font-size: 4rem;
-  color: var(--color-black);
-}
-
-.profil-email {
-  font-size: 0.85rem;
-  color: var(--dark-grey-aa);
-  text-align: center;
-  word-break: break-all;
-}
-
-.profil-role {
-  font-size: 0.75rem;
-  background: #1F1F39;
-  color: var(--color-white);
-  padding: 4px 12px;
-  font-family: 'Chakra Petch', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.profil-role.admin {
-  background: var(--color-red);
-}
-
-.profil-nav {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 16px;
-}
-
-.profil-nav button {
-  width: 100%;
-  padding: 10px 16px;
-  background: none;
-  border: none;
-  text-align: left;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.9rem;
-  color: var(--color-black);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-radius: 4px;
-  transition: background 0.2s;
-}
-
-.profil-nav button:hover {
-  background: rgba(0,0,0,0.05);
-}
-
-.profil-nav button.active {
-  background: var(--color-black);
-  color: var(--color-white);
-}
-
-.btn-logout {
-  width: 100%;
-  margin-top: auto;
-  padding: 10px 16px;
-  background: none;
-  border: 1px solid var(--color-red);
-  color: var(--color-red);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.9rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: all 0.2s;
-}
-
-.btn-logout:hover {
-  background: var(--color-red);
-  color: var(--color-white);
-}
-
-/* Contenu */
-.profil-content {
-  flex: 1;
-  background: var(--color-white);
-  border: 1px solid var(--border-dark);
-  padding: 32px;
-}
-
-.profil-section h2 {
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--color-black);
-  margin-bottom: 24px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(0,0,0,0.05);
-  font-size: 0.9rem;
-}
-
-.info-label {
-  font-weight: 700;
-  color: var(--color-black);
-}
-
-.info-value {
-  color: var(--dark-grey-aa);
-}
-
-/* Table réservations */
-.resa-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-}
-
-.resa-table th {
-  text-align: left;
-  padding: 10px;
-  border-bottom: 2px solid var(--color-black);
-  font-family: 'Chakra Petch', sans-serif;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-}
-
-.resa-table td {
-  padding: 12px 10px;
-  border-bottom: 1px solid rgba(0,0,0,0.05);
-  color: #333;
-}
-
-.resa-table tr.cancelled td {
-  opacity: 0.5;
-}
-
-.status {
-  padding: 4px 10px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  font-family: 'Chakra Petch', sans-serif;
-}
-
-.status.actif {
-  background: #d4edda;
-  color: #155724;
-}
-
-.status.annule {
-  background: #f8d7da;
-  color: var(--color-red);
-}
-
-.btn-cancel {
-  padding: 6px 12px;
-  background: none;
-  border: 1px solid var(--color-red);
-  color: var(--color-red);
-  font-size: 0.8rem;
-  cursor: pointer;
-  font-family: 'Space Grotesk', sans-serif;
-  transition: all 0.2s;
-}
-
-.btn-cancel:hover {
-  background: var(--color-red);
-  color: var(--color-white);
-}
-
-/* Mot de passe */
-.profil-section input {
-  width: 100%;
-  max-width: 380px;
-  padding: 12px 16px;
-  background: var(--color-white);
-  border: 1px solid var(--color-black);
-  color: var(--color-black);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.95rem;
-  outline: none;
-  margin-bottom: 12px;
-  display: block;
-  transition: border 0.2s;
-}
-
-.profil-section input:focus {
-  border-color: var(--color-red);
-}
-
-.btn-save {
-  padding: 12px 28px;
-  background: var(--color-red);
-  color: var(--color-white);
-  border: none;
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: background 0.2s;
-}
-
-.btn-save:hover {
-  background: var(--color-red-dark);
-}
-
-.empty {
-  color: var(--dark-grey-aa);
-  font-size: 0.9rem;
-}
-
-.error {
-  color: var(--color-red);
-  font-size: 0.85rem;
-  margin-bottom: 12px;
-}
-
-.success {
-  color: #22c55e;
-  font-size: 0.85rem;
-  margin-bottom: 12px;
-}
-
-.btn-admin {
-  width: 100%;
-  padding: 10px 16px;
-  background: var(--color-red);
-  color: var(--color-white);
-  border: none;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.9rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background 0.2s;
-}
-
-.btn-admin:hover {
-  background: var(--color-red-dark);
-}
-
-.profil-avatar-container {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--border-dark);
-}
-
-.profil-avatar-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.profil-avatar {
-  font-size: 4rem;
-  color: var(--color-black);
-}
-
-.profil-nom {
-  font-family: 'Chakra Petch', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-black);
-  text-align: center;
-}
-
-.profil-section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-
-.profil-section-header h2 {
-  margin-bottom: 0;
-}
-.btn-edit {
-  padding: 8px 16px;
-  background: none;
-  border: 1px solid var(--color-black);
-  color: var(--color-black);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s;
-}
-
-.btn-edit:hover {
-  background: var(--color-black);
-  color: var(--color-white);
-}
-
-.edit-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.form-group label {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--color-black);
-}
-
-.photo-upload {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.photo-preview {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--border-dark);
-}
-
-.btn-upload {
-  padding: 10px 16px;
-  background: var(--color-red);
-  color: var(--color-white);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: background 0.2s;
-}
-
-.btn-upload:hover {
-  background: var(--color-red-dark);
-  color: var(--color-white);
-}
-.edit-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.btn-remove-photo {
-  padding: 8px 12px;
-  background: none;
-  border: 1px solid var(--color-red);
-  color: var(--color-red);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.82rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s;
-}
-
-.btn-remove-photo:hover {
-  background: var(--color-red);
-  color: var(--color-white);
-}
-
-.edit-form .form-group input {
-  width: 100%;
-  padding: 12px 16px;
-  background: var(--color-white) !important;
-  border: 1px solid var(--color-black) !important;
-  color: var(--color-black) !important;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.95rem;
-  outline: none;
-  cursor: text !important;
-  pointer-events: all !important;
-  opacity: 1 !important;
-  transition: border 0.2s;
-}
-
-.edit-form .form-group input:focus {
-  border-color: var(--color-red) !important;
-}
+.profil-main{min-height:calc(100vh - 60px - 180px);padding:60px 40px;background:var(--bg-primary);font-family:'Space Grotesk',sans-serif}
+.profil-container{display:flex;gap:32px;max-width:1000px;margin:0 auto}
+.profil-sidebar{width:240px;flex-shrink:0;background:var(--color-white);border:1px solid var(--border-dark);padding:32px 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.profil-avatar{font-size:4rem;color:var(--color-black)}
+.profil-email{font-size:0.85rem;color:var(--dark-grey-aa);text-align:center;word-break:break-all}
+.profil-role{font-size:0.75rem;background:#1F1F39;color:var(--color-white);padding:4px 12px;font-family:'Chakra Petch',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.profil-role.admin{background:var(--color-red)}
+.profil-nav{width:100%;display:flex;flex-direction:column;gap:4px;margin-top:16px}
+.profil-nav button{width:100%;padding:10px 16px;background:none;border:none;text-align:left;font-family:'Space Grotesk',sans-serif;font-size:0.9rem;color:var(--color-black);cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:4px;transition:background 0.2s}
+.profil-nav button:hover{background:rgba(0,0,0,0.05)}
+.profil-nav button.active{background:var(--color-black);color:var(--color-white)}
+.btn-logout{width:100%;margin-top:auto;padding:10px 16px;background:none;border:1px solid var(--color-red);color:var(--color-red);font-family:'Space Grotesk',sans-serif;font-size:0.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s}
+.btn-logout:hover{background:var(--color-red);color:var(--color-white)}
+.profil-content{flex:1;background:var(--color-white);border:1px solid var(--border-dark);padding:32px}
+.profil-section h2{font-family:'Chakra Petch',sans-serif;font-size:1.4rem;font-weight:700;color:var(--color-black);margin-bottom:24px;text-transform:uppercase;letter-spacing:2px}
+.info-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(0,0,0,0.05);font-size:0.9rem}
+.info-label{font-weight:700;color:var(--color-black)}
+.info-value{color:var(--dark-grey-aa)}
+.resa-table{width:100%;border-collapse:collapse;font-size:0.85rem}
+.resa-table th{text-align:left;padding:10px;border-bottom:2px solid var(--color-black);font-family:'Chakra Petch',sans-serif;text-transform:uppercase;font-size:0.8rem}
+.resa-table td{padding:12px 10px;border-bottom:1px solid rgba(0,0,0,0.05);color:#333}
+.resa-table tr.cancelled td{opacity:0.5}
+.status{padding:4px 10px;font-size:0.75rem;font-weight:700;font-family:'Chakra Petch',sans-serif}
+.status.actif{background:#d4edda;color:#155724}
+.status.annule{background:#f8d7da;color:var(--color-red)}
+.btn-cancel{padding:6px 12px;background:none;border:1px solid var(--color-red);color:var(--color-red);font-size:0.8rem;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:all 0.2s}
+.btn-cancel:hover{background:var(--color-red);color:var(--color-white)}
+.profil-section input{width:100%;max-width:380px;padding:12px 16px;background:var(--color-white);border:1px solid var(--color-black);color:var(--color-black);font-family:'Space Grotesk',sans-serif;font-size:0.95rem;outline:none;margin-bottom:12px;display:block;transition:border 0.2s}
+.profil-section input:focus{border-color:var(--color-red)}
+.btn-save{padding:12px 28px;background:var(--color-red);color:var(--color-white);border:none;font-family:'Chakra Petch',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;text-transform:uppercase;letter-spacing:1px;transition:background 0.2s}
+.btn-save:hover{background:var(--color-red-dark)}
+.empty{color:var(--dark-grey-aa);font-size:0.9rem}
+.error{color:var(--color-red);font-size:0.85rem;margin-bottom:12px}
+.success{color:#22c55e;font-size:0.85rem;margin-bottom:12px}
+.btn-admin{width:100%;padding:10px 16px;background:var(--color-red);color:var(--color-white);border:none;font-family:'Space Grotesk',sans-serif;font-size:0.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.2s}
+.btn-admin:hover{background:var(--color-red-dark)}
+.profil-avatar-container{width:90px;height:90px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;border:2px solid var(--border-dark)}
+.profil-avatar-img{width:100%;height:100%;object-fit:cover}
+.profil-nom{font-family:'Chakra Petch',sans-serif;font-size:0.95rem;font-weight:700;color:var(--color-black);text-align:center}
+.profil-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.profil-section-header h2{margin-bottom:0}
+.btn-edit{padding:8px 16px;background:none;border:1px solid var(--color-black);color:var(--color-black);font-family:'Space Grotesk',sans-serif;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.2s}
+.btn-edit:hover{background:var(--color-black);color:var(--color-white)}
+.edit-form{display:flex;flex-direction:column;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:0.85rem;font-weight:700;color:var(--color-black)}
+.photo-upload{display:flex;align-items:center;gap:16px}
+.photo-preview{width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid var(--border-dark)}
+.btn-upload{padding:10px 16px;background:var(--color-red);color:var(--color-white);font-family:'Space Grotesk',sans-serif;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background 0.2s}
+.btn-upload:hover{background:var(--color-red-dark);color:var(--color-white)}
+.edit-actions{display:flex;gap:12px;margin-top:8px}
+.btn-remove-photo{padding:8px 12px;background:none;border:1px solid var(--color-red);color:var(--color-red);font-family:'Space Grotesk',sans-serif;font-size:0.82rem;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all 0.2s}
+.btn-remove-photo:hover{background:var(--color-red);color:var(--color-white)}
+.edit-form .form-group input{width:100%;padding:12px 16px;background:var(--color-white) !important;border:1px solid var(--color-black) !important;color:var(--color-black) !important;font-family:'Space Grotesk',sans-serif;font-size:0.95rem;outline:none;cursor:text !important;pointer-events:all !important;opacity:1 !important;transition:border 0.2s}
+.edit-form .form-group input:focus{border-color:var(--color-red) !important}
