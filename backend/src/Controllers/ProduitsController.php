@@ -35,4 +35,18 @@ class ProduitsController extends Controller {
 
         $this->jsonResponse(['produit' => $produit]);
     }
+
+    public function getVariants() {
+    $id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+    if ($id <= 0) {
+        $this->jsonResponse(['error' => 'ID invalide'], 400);
+        return;
+    }
+
+    $stmt = $this->conn->prepare("SELECT couleur, image_url FROM product_variants WHERE product_id = :id ORDER BY id ASC");
+    $stmt->execute(['id' => $id]);
+    $variants = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $this->jsonResponse(['variants' => $variants]);
+}
 }

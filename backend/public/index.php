@@ -64,6 +64,7 @@ $router->post('/api/reset-password',  'App\Controllers\PasswordController', 'res
 // Routes produits publiques
 $router->get('/api/produits', 'App\Controllers\ProduitsController', 'index');
 $router->get('/api/produit',  'App\Controllers\ProduitsController', 'show');
+$router->get('/api/produit/variants', 'App\Controllers\ProduitsController', 'getVariants');
 
 // Routes protégées (JWT requis — vérifié dans chaque controller)
 $router->post('/api/change-password',   'App\Controllers\AuthController',      'changePassword');

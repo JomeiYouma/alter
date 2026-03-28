@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Mar 22, 2026 at 06:44 PM
+-- Generation Time: Mar 28, 2026 at 10:38 PM
 -- Server version: 8.4.7
 -- PHP Version: 8.3.28
 
@@ -90,6 +90,45 @@ CREATE TABLE IF NOT EXISTS `password_resets` (
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `product_variants`
+--
+
+DROP TABLE IF EXISTS `product_variants`;
+CREATE TABLE IF NOT EXISTS `product_variants` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `product_id` int NOT NULL,
+  `couleur` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `product_id` (`product_id`)
+) ENGINE=MyISAM AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `product_variants`
+--
+
+INSERT INTO `product_variants` (`id`, `product_id`, `couleur`, `image_url`) VALUES
+(1, 2, 'BLANC', '/assets/shop/TSHIRT_BLANC.jpg'),
+(2, 2, 'NOIR', '/assets/shop/TSHIRT_NOIR.jpg'),
+(3, 2, 'ROUGE', '/assets/shop/TSHIRT_ROUGE.jpg'),
+(4, 4, 'BLANC', '/assets/shop/TOTEBAG_BLANC.jpg'),
+(5, 4, 'NOIR', '/assets/shop/TOTEBAG_NOIR.jpg'),
+(6, 4, 'ROUGE', '/assets/shop/TOTEBAG_ROUGE.jpg'),
+(7, 5, 'BLANC', '/assets/shop/MUG_BLANC.jpg'),
+(8, 5, 'NOIR', '/assets/shop/MUG_NOIR.jpg'),
+(9, 5, 'ROUGE', '/assets/shop/MUG_ROUGE.jpg'),
+(10, 6, 'BLANC', '/assets/shop/SWEAT_BLANC.jpg'),
+(11, 6, 'NOIR', '/assets/shop/SWEAT_NOIR.jpg'),
+(12, 6, 'ROUGE', '/assets/shop/SWEAT_ROUGE.jpg'),
+(13, 1, 'AFFICHE 1', '/assets/shop/AFFICHE_1.jpg'),
+(14, 1, 'AFFICHE 2', '/assets/shop/AFFICHE_2.jpg'),
+(15, 1, 'AFFICHE 3', '/assets/shop/AFFICHE_3.jpg'),
+(16, 1, 'AFFICHE 4', '/assets/shop/AFFICHE_4.jpg'),
+(17, 1, 'AFFICHE 5', '/assets/shop/AFFICHE_5.jpg');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `produits`
 --
 
@@ -110,12 +149,12 @@ CREATE TABLE IF NOT EXISTS `produits` (
 --
 
 INSERT INTO `produits` (`id`, `nom`, `prix`, `categorie`, `description`, `image`, `created_at`) VALUES
-(1, 'Affiche ALTER', 29.90, 'AFFICHES', NULL, NULL, '2026-03-21 19:48:11'),
-(2, 'T-Shirt ALTER Logo', 35.00, 'VÊTEMENTS', NULL, NULL, '2026-03-21 19:48:11'),
-(3, 'Catalogue d\'exposition', 45.00, 'LIVRES', NULL, NULL, '2026-03-21 19:48:11'),
-(4, 'Tote Bag', 18.00, 'ACCESSOIRES', NULL, NULL, '2026-03-21 19:48:11'),
-(5, 'Mug Édition Limitée', 22.00, 'ACCESSOIRES', NULL, NULL, '2026-03-21 19:48:11'),
-(6, 'Sweat-Shirt Akira Expo', 22.00, 'VÊTEMENTS', NULL, NULL, '2026-03-21 19:48:11');
+(1, 'Affiche ALTER', 29.90, 'AFFICHES', NULL, '/assets/shop/AFFICHE_1.jpg', '2026-03-21 19:48:11'),
+(2, 'T-Shirt ALTER Logo', 35.00, 'VÊTEMENTS', NULL, '/assets/shop/TSHIRT_BLANC.jpg', '2026-03-21 19:48:11'),
+(3, 'Stickers', 4.00, 'ACCESSOIRES', NULL, '/assets/shop/STICKERS.jpg', '2026-03-21 19:48:11'),
+(4, 'Tote Bag', 18.00, 'ACCESSOIRES', NULL, '/assets/shop/TOTEBAG_BLANC.jpg', '2026-03-21 19:48:11'),
+(5, 'Mug Édition Limitée', 22.00, 'ACCESSOIRES', NULL, '/assets/shop/MUG_BLANC.jpg', '2026-03-21 19:48:11'),
+(6, 'Sweat-Shirt Akira Expo', 22.00, 'VÊTEMENTS', NULL, '/assets/shop/SWEAT_BLANC.jpg', '2026-03-21 19:48:11');
 
 -- --------------------------------------------------------
 
@@ -144,7 +183,7 @@ INSERT INTO `reservations` (`id`, `user_email`, `places`, `reservation_date`, `r
 (1, 'suhita.game@gmail.com', 1, '2026-03-15', '10:00:00', 1, '2026-03-15 16:50:35'),
 (2, 'contact.alter.exposition@gmail.com', 1, '2026-03-22', '09:00:00', 1, '2026-03-16 08:30:20'),
 (3, 'suhita.game@gmail.com', 1, '2026-03-22', '12:00:00', 1, '2026-03-16 09:44:15'),
-(4, 'suhita.game@gmail.com', 1, '2026-03-22', '09:00:00', 0, '2026-03-16 09:49:24');
+(4, 'suhita.game@gmail.com', 1, '2026-03-22', '09:00:00', 1, '2026-03-16 09:49:24');
 
 -- --------------------------------------------------------
 
@@ -182,11 +221,11 @@ INSERT INTO `users` (`id`, `email`, `password`, `role`, `nom`, `prenom`, `photo`
 --
 DROP VIEW IF EXISTS `v_disponibilites`;
 CREATE TABLE IF NOT EXISTS `v_disponibilites` (
-`heure` time
-,`capacite` int
+`capacite` int
 ,`date_visite` date
-,`reservees` decimal(32,0)
 ,`disponibles` decimal(33,0)
+,`heure` time
+,`reservees` decimal(32,0)
 );
 
 -- --------------------------------------------------------
