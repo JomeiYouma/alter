@@ -13,12 +13,21 @@ class Router {
     }
 
     public function dispatch($requestUri, $requestMethod) {
-        // Nettoie l'URI (enlève la queryString) et s'assure qu'on match depuis /api/...
+        // Nettoie l'URI (enlève la queryString)
         $parsedUri = parse_url($requestUri, PHP_URL_PATH);
 
-        // Enlève le préfixe du dossier backend/public (calculé automatiquement)
-        $basePath = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
-        if (strpos($parsedUri, $basePath) === 0) {
+        // Sur O2Switch, SCRIPT_NAME vaut /api/public/index.php → dirname = /api/public
+        // On enlève uniquement /public (pas /api) pour que les routes /api/... matchent
+        $scriptDir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '')), '/');
+        // Si le dossier physique est quelque chose comme /api/public, strip seulement /public
+        if (preg_match('#^(.*?/api)/public$#', $scriptDir, $m)) {
+            $basePath = $m[1]; // garde le préfixe /api si sous-dossier
+        } else {
+            // En dev (XAMPP) SCRIPT_NAME peut être /alter/alter/backend/public/index.php
+            $basePath = $scriptDir;
+        }
+
+        if ($basePath !== '' && strpos($parsedUri, $basePath) === 0) {
             $parsedUri = substr($parsedUri, strlen($basePath));
         }
 

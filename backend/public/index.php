@@ -13,23 +13,37 @@ if (file_exists($dotenvFile)) {
 }
 
 // ── CORS ──────────────────────────────────────────────────────────────────────
-// En dev on accepte les ports front usuels + FRONT_URL depuis .env
+// Dev : ports locaux habituels
+// Prod : domaine hardcodé + FRONT_URL depuis .env (double sécurité)
 $allowedOrigins = [
     'http://localhost:5173',
     'http://localhost:5174',
     'http://localhost:3000',
-    // 'https://ton-domaine.fr', // ← décommenter en prod
+    'https://alter-exposition.fr',
+    'https://www.alter-exposition.fr',
 ];
 
 $frontUrl = trim($_ENV['FRONT_URL'] ?? '');
 if ($frontUrl !== '') {
-    $allowedOrigins[] = rtrim($frontUrl, '/');
+    $cleanFrontUrl = rtrim($frontUrl, '/');
+    if (!in_array($cleanFrontUrl, $allowedOrigins)) {
+        $allowedOrigins[] = $cleanFrontUrl;
+    }
 }
 
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (in_array($origin, $allowedOrigins)) {
+
+if ($origin === '') {
+    // Requête same-origin (pas d'en-tête Origin) — on laisse passer sans CORS
+} elseif (in_array($origin, $allowedOrigins)) {
     header("Access-Control-Allow-Origin: $origin");
     header("Vary: Origin");
+} else {
+    // Origine non autorisée : on envoie quand même les headers pour éviter
+    // un crash silencieux, mais on peut logger si besoin
+    http_response_code(403);
+    echo json_encode(['error' => 'Origine non autorisée', 'origin' => $origin]);
+    exit;
 }
 
 header("Access-Control-Allow-Methods: OPTIONS, GET, POST, PUT, DELETE");
