@@ -1,16 +1,20 @@
 <?php
 namespace App\Controllers;
 
-use App\Config\Database;
 use App\Middleware\AuthMiddleware;
-use PDO;
+use App\Models\CommandeModel;
+use App\Models\CommandeItemModel;
+use App\Models\ProduitModel;
 
 class CommandeController extends Controller {
-    private $conn;
+    private CommandeModel $commandeModel;
+    private CommandeItemModel $commandeItemModel;
+    private ProduitModel $produitModel;
 
     public function __construct() {
-        $db = new Database();
-        $this->conn = $db->getConnection();
+        $this->commandeModel     = new CommandeModel();
+        $this->commandeItemModel = new CommandeItemModel();
+        $this->produitModel      = new ProduitModel();
     }
 
     // =========================================================
@@ -40,7 +44,6 @@ class CommandeController extends Controller {
             $this->jsonResponse(['error' => 'La commande ne contient aucun produit.'], 400);
         }
 
-        // Récupérer les prix réels depuis la BDD (jamais faire confiance au client)
         $totalPrix    = 0;
         $itemsValides = [];
 
@@ -49,9 +52,7 @@ class CommandeController extends Controller {
             $quantite  = max(1, min(10, (int)($item['quantite'] ?? 1)));
             if ($produitId <= 0) continue;
 
-            $stmt = $this->conn->prepare("SELECT id, nom, prix FROM produits WHERE id = :id");
-            $stmt->execute(['id' => $produitId]);
-            $produit = $stmt->fetch(PDO::FETCH_ASSOC);
+            $produit = $this->produitModel->findById($produitId);
             if (!$produit) continue;
 
             $prixUnitaire = (float)$produit['prix'];
@@ -71,34 +72,18 @@ class CommandeController extends Controller {
             $this->jsonResponse(['error' => 'Aucun produit valide trouvé.'], 400);
         }
 
-        $stmt = $this->conn->prepare(
-            "INSERT INTO commandes (user_email, total_prix, statut)
-             VALUES (:email, :total, 'EN_ATTENTE')"
-        );
-        if (!$stmt->execute(['email' => $userEmail, 'total' => $totalPrix])) {
+        $commandeId = $this->commandeModel->create($userEmail, $totalPrix);
+        if (!$commandeId) {
             $this->jsonResponse(['error' => 'Échec de la création de la commande.'], 500);
         }
 
-        $commandeId = $this->conn->lastInsertId();
-
         foreach ($itemsValides as $i) {
-            $stmt2 = $this->conn->prepare(
-                "INSERT INTO commande_items (commande_id, produit_id, nom, prix_unitaire, quantite, sous_total)
-                 VALUES (:cid, :pid, :nom, :prix, :qte, :sous)"
-            );
-            $stmt2->execute([
-                'cid'  => $commandeId,
-                'pid'  => $i['produit_id'],
-                'nom'  => $i['nom'],
-                'prix' => $i['prix_unitaire'],
-                'qte'  => $i['quantite'],
-                'sous' => $i['sous_total'],
-            ]);
+            $this->commandeItemModel->createForCommande($commandeId, $i);
         }
 
         $this->jsonResponse([
             'message'     => 'Commande créée avec succès.',
-            'commande_id' => (int)$commandeId,
+            'commande_id' => $commandeId,
             'total'       => $totalPrix,
             'is_guest'    => $isGuest,
             'email'       => $userEmail,
@@ -112,24 +97,12 @@ class CommandeController extends Controller {
     public function index() {
         $payload = AuthMiddleware::checkToken();
 
-        if ($payload['role'] === 'admin') {
-            $stmt = $this->conn->prepare("SELECT * FROM commandes ORDER BY id DESC");
-            $stmt->execute();
-        } else {
-            $stmt = $this->conn->prepare(
-                "SELECT * FROM commandes WHERE user_email = :email ORDER BY id DESC"
-            );
-            $stmt->execute(['email' => $payload['email']]);
-        }
-
-        $commandes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $commandes = $payload['role'] === 'admin'
+            ? $this->commandeModel->findAllAdmin()
+            : $this->commandeModel->findAllByEmail($payload['email']);
 
         foreach ($commandes as &$c) {
-            $s = $this->conn->prepare(
-                "SELECT * FROM commande_items WHERE commande_id = :id ORDER BY id ASC"
-            );
-            $s->execute(['id' => $c['id']]);
-            $c['items'] = $s->fetchAll(PDO::FETCH_ASSOC);
+            $c['items'] = $this->commandeItemModel->findByCommandeId((int)$c['id']);
         }
         unset($c);
 

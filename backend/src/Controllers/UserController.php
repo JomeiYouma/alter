@@ -1,16 +1,17 @@
 <?php
 namespace App\Controllers;
 
-use App\Config\Database;
 use App\Middleware\AuthMiddleware;
-use PDO;
+use App\Models\UserModel;
+use App\Models\ReservationModel;
 
 class UserController extends Controller {
-    private $conn;
+    private UserModel $userModel;
+    private ReservationModel $reservationModel;
 
     public function __construct() {
-        $db = new Database();
-        $this->conn = $db->getConnection();
+        $this->userModel        = new UserModel();
+        $this->reservationModel = new ReservationModel();
     }
 
     public function index() {
@@ -19,12 +20,7 @@ class UserController extends Controller {
             $this->jsonResponse(['error' => 'Accès refusé'], 403);
         }
 
-        $stmt = $this->conn->prepare(
-            "SELECT id, email, role, nom, prenom, created_at FROM users ORDER BY created_at DESC"
-        );
-        $stmt->execute();
-        $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        $this->jsonResponse(['users' => $users]);
+        $this->jsonResponse(['users' => $this->userModel->getAllPublic()]);
     }
 
     public function updateRole() {
@@ -41,8 +37,7 @@ class UserController extends Controller {
             $this->jsonResponse(['error' => 'Rôle invalide'], 400);
         }
 
-        $stmt = $this->conn->prepare("UPDATE users SET role = :role WHERE id = :id");
-        if ($stmt->execute(['role' => $data['role'], 'id' => (int)$data['id']])) {
+        if ($this->userModel->updateRole((int)$data['id'], $data['role'])) {
             $this->jsonResponse(['message' => 'Rôle mis à jour']);
         } else {
             $this->jsonResponse(['error' => 'Erreur mise à jour'], 500);
@@ -60,28 +55,17 @@ class UserController extends Controller {
             $this->jsonResponse(['error' => 'ID requis'], 400);
         }
 
-        $id = (int)$data['id'];
-
-        // Récupérer l'email avant suppression
-        $stmt = $this->conn->prepare("SELECT email FROM users WHERE id = :id");
-        $stmt->execute(['id' => $id]);
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
+        $user = $this->userModel->findById((int)$data['id']);
         if (!$user) {
             $this->jsonResponse(['error' => 'Utilisateur non trouvé'], 404);
         }
-
-        // Empêcher l'admin de se supprimer lui-même
         if ($user['email'] === $payload['email']) {
             $this->jsonResponse(['error' => 'Vous ne pouvez pas supprimer votre propre compte'], 400);
         }
 
-        // Suppression des réservations via user_email (cohérent avec ReservationController)
-        $stmtResa = $this->conn->prepare("DELETE FROM reservations WHERE user_email = :email");
-        $stmtResa->execute(['email' => $user['email']]);
+        $this->reservationModel->deleteByEmail($user['email']);
 
-        $stmtDel = $this->conn->prepare("DELETE FROM users WHERE id = :id");
-        if ($stmtDel->execute(['id' => $id])) {
+        if ($this->userModel->deleteByEmail($user['email'])) {
             $this->jsonResponse(['message' => 'Utilisateur et ses réservations supprimés']);
         } else {
             $this->jsonResponse(['error' => 'Erreur suppression'], 500);

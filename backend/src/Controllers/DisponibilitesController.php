@@ -1,15 +1,13 @@
 <?php
 namespace App\Controllers;
 
-use App\Config\Database;
-use PDO;
+use App\Models\CreneauModel;
 
 class DisponibilitesController extends Controller {
-    private $conn;
+    private CreneauModel $creneauModel;
 
     public function __construct() {
-        $db = new Database();
-        $this->conn = $db->getConnection();
+        $this->creneauModel = new CreneauModel();
     }
 
     public function getDisponibilites(): void {
@@ -20,28 +18,7 @@ class DisponibilitesController extends Controller {
         }
 
         try {
-            $sql = "
-                SELECT
-                    DATE_FORMAT(c.heure, '%H:%i') AS heure,
-                    c.capacite,
-                    COALESCE(SUM(b.quantite), 0)                              AS reservees,
-                    c.capacite - COALESCE(SUM(b.quantite), 0)                AS disponibles,
-                    IF(c.capacite - COALESCE(SUM(b.quantite), 0) <= 0, 1, 0) AS complet
-                FROM creneaux c
-                LEFT JOIN reservations r
-                    ON TIME(r.reservation_time) = c.heure
-                    AND r.reservation_date = :date
-                    AND r.annulation = 0
-                LEFT JOIN billets b
-                    ON b.reservation_id = r.id
-                WHERE c.actif = 1
-                GROUP BY c.id, c.heure, c.capacite
-                ORDER BY c.heure ASC
-            ";
-
-            $stmt = $this->conn->prepare($sql);
-            $stmt->execute([':date' => $date]);
-            $creneaux = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            $creneaux = $this->creneauModel->getDisponibilitesByDate($date);
 
             foreach ($creneaux as &$row) {
                 $row['capacite']    = (int)$row['capacite'];

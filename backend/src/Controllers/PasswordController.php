@@ -1,17 +1,18 @@
 <?php
 namespace App\Controllers;
 
-use App\Config\Database;
+use App\Models\UserModel;
+use App\Models\PasswordResetModel;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
-use PDO;
 
 class PasswordController extends Controller {
-    private $conn;
+    private UserModel $userModel;
+    private PasswordResetModel $resetModel;
 
     public function __construct() {
-        $db = new Database();
-        $this->conn = $db->getConnection();
+        $this->userModel  = new UserModel();
+        $this->resetModel = new PasswordResetModel();
     }
 
     public function forgotPassword() {
@@ -24,26 +25,19 @@ class PasswordController extends Controller {
         $email = strtolower(trim(htmlspecialchars(strip_tags($data['email']))));
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            // On renvoie le même message pour ne pas révéler si l'email existe
             $this->jsonResponse(['message' => 'Si cet email existe, un lien a été envoyé']);
             return;
         }
 
-        $stmt = $this->conn->prepare("SELECT id FROM users WHERE email = :email");
-        $stmt->execute(['email' => $email]);
-        if ($stmt->rowCount() === 0) {
+        if (!$this->userModel->emailExists($email)) {
             $this->jsonResponse(['message' => 'Si cet email existe, un lien a été envoyé']);
             return;
         }
 
         $token = bin2hex(random_bytes(32));
+        $this->resetModel->deleteByEmail($email);
+        $this->resetModel->create($email, $token);
 
-        $this->conn->prepare("DELETE FROM password_resets WHERE email = :email")->execute(['email' => $email]);
-
-        $stmt = $this->conn->prepare("INSERT INTO password_resets (email, token) VALUES (:email, :token)");
-        $stmt->execute(['email' => $email, 'token' => $token]);
-
-        // Utilise FRONT_URL depuis .env (avec fallback)
         $frontUrl  = rtrim($_ENV['FRONT_URL'] ?? 'http://localhost:5173', '/');
         $resetLink = "{$frontUrl}/reset-password?token={$token}";
 
@@ -72,15 +66,11 @@ class PasswordController extends Controller {
                     <h2 style='margin-top:0; color:#131313;'>Réinitialisation de mot de passe</h2>
                     <p style='color:#555;'>Cliquez sur le bouton ci-dessous pour définir un nouveau mot de passe. Ce lien est valable <strong>1 heure</strong>.</p>
                     <div style='text-align:center; margin:32px 0;'>
-                        <a href='{$resetLink}'
-                           style='background:#960502; color:#fff; padding:12px 28px; border-radius:4px;
-                                  text-decoration:none; font-weight:bold; font-size:0.9rem;'>
+                        <a href='{$resetLink}' style='background:#960502; color:#fff; padding:12px 28px; border-radius:4px; text-decoration:none; font-weight:bold; font-size:0.9rem;'>
                             Réinitialiser mon mot de passe
                         </a>
                     </div>
-                    <p style='font-size:0.8rem; color:#888;'>
-                        Si vous n'avez pas demandé cette réinitialisation, ignorez simplement cet email.
-                    </p>
+                    <p style='font-size:0.8rem; color:#888;'>Si vous n'avez pas demandé cette réinitialisation, ignorez simplement cet email.</p>
                 </div>
                 <div style='background:#f5f5f5; padding:16px 32px; text-align:center;'>
                     <p style='color:#960502; font-weight:bold; margin:0; font-size:0.85rem;'>L'équipe ALTER</p>
@@ -91,7 +81,6 @@ class PasswordController extends Controller {
             $this->jsonResponse(['message' => 'Si cet email existe, un lien a été envoyé']);
         } catch (Exception $e) {
             error_log("Erreur mail reset password : " . $mail->ErrorInfo);
-            // On ne révèle pas l'erreur SMTP à l'utilisateur
             $this->jsonResponse(['message' => 'Si cet email existe, un lien a été envoyé']);
         }
     }
@@ -102,36 +91,25 @@ class PasswordController extends Controller {
             $this->jsonResponse(['error' => 'Token et mot de passe requis'], 400);
             return;
         }
-
         if (strlen($data['password']) < 6) {
             $this->jsonResponse(['error' => 'Minimum 6 caractères'], 400);
             return;
         }
 
-        $token    = $data['token'];
-        $password = password_hash($data['password'], PASSWORD_BCRYPT);
-
-        $stmt = $this->conn->prepare(
-            "SELECT email, created_at FROM password_resets WHERE token = :token"
-        );
-        $stmt->execute(['token' => $token]);
-        $reset = $stmt->fetch(PDO::FETCH_ASSOC);
-
+        $reset = $this->resetModel->findByToken($data['token']);
         if (!$reset) {
             $this->jsonResponse(['error' => 'Token invalide'], 400);
             return;
         }
-
-        if (time() - strtotime($reset['created_at']) > 3600) {
-            $this->conn->prepare("DELETE FROM password_resets WHERE token = :token")->execute(['token' => $token]);
+        if ($this->resetModel->isExpired($reset['created_at'])) {
+            $this->resetModel->deleteByToken($data['token']);
             $this->jsonResponse(['error' => 'Token expiré'], 400);
             return;
         }
 
-        $this->conn->prepare("UPDATE users SET password = :password WHERE email = :email")
-            ->execute(['password' => $password, 'email' => $reset['email']]);
-
-        $this->conn->prepare("DELETE FROM password_resets WHERE token = :token")->execute(['token' => $token]);
+        $hashed = password_hash($data['password'], PASSWORD_BCRYPT);
+        $this->userModel->updatePassword($reset['email'], $hashed);
+        $this->resetModel->deleteByToken($data['token']);
 
         $this->jsonResponse(['message' => 'Mot de passe mis à jour avec succès']);
     }

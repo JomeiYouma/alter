@@ -1,14 +1,15 @@
 <?php
 namespace App\Controllers;
 
-use App\Config\Database;
 use App\Middleware\AuthMiddleware;
-use PDO;
+use App\Models\ReservationModel;
+use App\Models\BilletModel;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 class ReservationController extends Controller {
-    private $conn;
+    private ReservationModel $reservationModel;
+    private BilletModel $billetModel;
 
     public const PRIX_BILLETS = [
         'PLEIN_TARIF'        => 15.00,
@@ -25,14 +26,12 @@ class ReservationController extends Controller {
     ];
 
     public function __construct() {
-        $db = new Database();
-        $this->conn = $db->getConnection();
+        $this->reservationModel = new ReservationModel();
+        $this->billetModel      = new BilletModel();
     }
 
     // =========================================================
     //  POST /api/reservations
-    //  Paramètre optionnel : send_email (bool, défaut true)
-    //  Permet à Paiement de grouper l'email global lui-même.
     // =========================================================
     public function create() {
         $data = $this->getPostData();
@@ -63,8 +62,6 @@ class ReservationController extends Controller {
         if ($places < 1 || $places > 10) {
             $this->jsonResponse(['error' => 'Le nombre de places doit être compris entre 1 et 10'], 400);
         }
-
-        // Validation date
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $data['date']) || !strtotime($data['date'])) {
             $this->jsonResponse(['error' => 'Date invalide'], 400);
         }
@@ -75,48 +72,25 @@ class ReservationController extends Controller {
             $this->jsonResponse(['error' => 'Les réservations doivent être entre 08:00 et 18:00'], 400);
         }
 
-        // Calcul prix depuis les constantes serveur (jamais depuis le client)
         $totalPrix = array_sum(
             array_map(fn($b) => self::PRIX_BILLETS[$b['type_billet']] ?? 0, $billets)
         );
 
-        $stmt = $this->conn->prepare(
-            "INSERT INTO reservations (user_email, places, reservation_date, reservation_time, total_prix)
-             VALUES (:email, :places, :date, :time, :total_prix)"
-        );
-        if (!$stmt->execute([
-            'email'      => $userEmail,
-            'places'     => $places,
-            'date'       => $data['date'],
-            'time'       => $time,
-            'total_prix' => $totalPrix,
-        ])) {
+        $reservationId = $this->reservationModel->create($userEmail, $places, $data['date'], $time, $totalPrix);
+        if (!$reservationId) {
             $this->jsonResponse(['error' => 'Échec de la création de la réservation'], 500);
         }
 
-        $reservationId  = $this->conn->lastInsertId();
         $billetsInseres = [];
-
         foreach ($billets as $b) {
-            $typeBillet   = $b['type_billet']  ?? null;
-            $numeroBillet = $b['numero_billet'] ?? null;
-            if (!$typeBillet || !array_key_exists($typeBillet, self::PRIX_BILLETS)) continue;
+            $type   = $b['type_billet']  ?? null;
+            $numero = $b['numero_billet'] ?? null;
+            if (!$type || !array_key_exists($type, self::PRIX_BILLETS)) continue;
 
-            $prixUnitaire = self::PRIX_BILLETS[$typeBillet];
-            $stmt2 = $this->conn->prepare(
-                "INSERT INTO billets (reservation_id, type_billet, quantite, prix_unitaire, numero_billet)
-                 VALUES (:rid, :type, 1, :prix, :num)"
-            );
-            $stmt2->execute([
-                'rid'  => $reservationId,
-                'type' => $typeBillet,
-                'prix' => $prixUnitaire,
-                'num'  => $numeroBillet,
-            ]);
+            $this->billetModel->createForReservation($reservationId, $type, self::PRIX_BILLETS[$type], $numero);
             $billetsInseres[] = $b;
         }
 
-        // send_email = false quand Paiement gère un email groupé (billets + produits)
         $sendEmail = $data['send_email'] ?? true;
         if ($sendEmail) {
             $this->sendConfirmationEmail(
@@ -128,7 +102,7 @@ class ReservationController extends Controller {
 
         $this->jsonResponse([
             'message'        => 'Réservation créée avec succès',
-            'reservation_id' => (int)$reservationId,
+            'reservation_id' => $reservationId,
             'is_guest'       => $isGuest,
             'email'          => $userEmail,
             'total_prix'     => $totalPrix,
@@ -145,24 +119,12 @@ class ReservationController extends Controller {
     public function index() {
         $payload = AuthMiddleware::checkToken();
 
-        if ($payload['role'] === 'admin') {
-            $stmt = $this->conn->prepare("SELECT * FROM reservations ORDER BY id DESC");
-            $stmt->execute();
-        } else {
-            $stmt = $this->conn->prepare(
-                "SELECT * FROM reservations WHERE user_email = :email ORDER BY id DESC"
-            );
-            $stmt->execute(['email' => $payload['email']]);
-        }
-
-        $reservations = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $reservations = $payload['role'] === 'admin'
+            ? $this->reservationModel->findAllAdmin()
+            : $this->reservationModel->findAllByEmail($payload['email']);
 
         foreach ($reservations as &$r) {
-            $s = $this->conn->prepare(
-                "SELECT * FROM billets WHERE reservation_id = :id ORDER BY id ASC"
-            );
-            $s->execute(['id' => $r['id']]);
-            $r['billets'] = $s->fetchAll(PDO::FETCH_ASSOC);
+            $r['billets'] = $this->billetModel->findByReservationId((int)$r['id']);
         }
         unset($r);
 
@@ -177,14 +139,11 @@ class ReservationController extends Controller {
         $data    = $this->getPostData();
 
         if (!isset($data['id'])) {
-            $this->jsonResponse(['error' => 'ID de réservation requis'], 400);
+            $this->jsonResponse(['error' => 'ID requis'], 400);
         }
 
-        $id = (int)$data['id'];
-
-        $checkStmt = $this->conn->prepare("SELECT * FROM reservations WHERE id = :id");
-        $checkStmt->execute(['id' => $id]);
-        $reservation = $checkStmt->fetch(PDO::FETCH_ASSOC);
+        $id          = (int)$data['id'];
+        $reservation = $this->reservationModel->findByIdWithOwner($id);
 
         if (!$reservation) {
             $this->jsonResponse(['error' => 'Réservation introuvable'], 404);
@@ -193,8 +152,7 @@ class ReservationController extends Controller {
             $this->jsonResponse(['error' => 'Non autorisé'], 403);
         }
 
-        $stmt = $this->conn->prepare("UPDATE reservations SET annulation = TRUE WHERE id = :id");
-        if (!$stmt->execute(['id' => $id])) {
+        if (!$this->reservationModel->cancel($id)) {
             $this->jsonResponse(['error' => "Échec de l'annulation"], 500);
         }
 
@@ -214,7 +172,7 @@ class ReservationController extends Controller {
     }
 
     // =========================================================
-    //  Mail de confirmation réservation (utilisé hors panier mixte)
+    //  Mail helpers
     // =========================================================
     public function sendConfirmationEmail($toEmail, $reservationId, $date, $time, $places, $billets, $totalPrix) {
         $mail = new PHPMailer(true);
@@ -229,9 +187,6 @@ class ReservationController extends Controller {
         }
     }
 
-    // =========================================================
-    //  Helpers mail
-    // =========================================================
     private function configureMail(PHPMailer $mail, string $toEmail): void {
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
@@ -280,49 +235,19 @@ class ReservationController extends Controller {
             <div style='padding:32px;'>
                 <h2 style='margin-top:0; color:#131313;'>🎟 Billets confirmés !</h2>
                 <p style='color:#555; font-size:0.9rem;'>Merci pour votre réservation. Présentez cet email à l'entrée.</p>
-
                 <table style='width:100%; border-collapse:collapse; margin:20px 0; font-size:0.88rem;'>
-                    <tr style='background:#f5f5f5;'>
-                        <td style='padding:10px 12px; border-bottom:1px solid #eee; color:#888; width:50%;'>Référence</td>
-                        <td style='padding:10px 12px; border-bottom:1px solid #eee; font-weight:bold;'>{$ref}</td>
-                    </tr>
-                    <tr>
-                        <td style='padding:10px 12px; border-bottom:1px solid #eee; color:#888;'>Email</td>
-                        <td style='padding:10px 12px; border-bottom:1px solid #eee;'>{$toEmail}</td>
-                    </tr>
-                    <tr style='background:#f5f5f5;'>
-                        <td style='padding:10px 12px; border-bottom:1px solid #eee; color:#888;'>Date de visite</td>
-                        <td style='padding:10px 12px; border-bottom:1px solid #eee;'>{$date}</td>
-                    </tr>
-                    <tr>
-                        <td style='padding:10px 12px; border-bottom:1px solid #eee; color:#888;'>Créneau</td>
-                        <td style='padding:10px 12px; border-bottom:1px solid #eee;'>{$time}</td>
-                    </tr>
-                    <tr style='background:#f5f5f5;'>
-                        <td style='padding:10px 12px; color:#888;'>Nombre de places</td>
-                        <td style='padding:10px 12px;'>{$places}</td>
-                    </tr>
+                    <tr style='background:#f5f5f5;'><td style='padding:10px 12px; border-bottom:1px solid #eee; color:#888; width:50%;'>Référence</td><td style='padding:10px 12px; border-bottom:1px solid #eee; font-weight:bold;'>{$ref}</td></tr>
+                    <tr><td style='padding:10px 12px; border-bottom:1px solid #eee; color:#888;'>Email</td><td style='padding:10px 12px; border-bottom:1px solid #eee;'>{$toEmail}</td></tr>
+                    <tr style='background:#f5f5f5;'><td style='padding:10px 12px; border-bottom:1px solid #eee; color:#888;'>Date de visite</td><td style='padding:10px 12px; border-bottom:1px solid #eee;'>{$date}</td></tr>
+                    <tr><td style='padding:10px 12px; border-bottom:1px solid #eee; color:#888;'>Créneau</td><td style='padding:10px 12px; border-bottom:1px solid #eee;'>{$time}</td></tr>
+                    <tr style='background:#f5f5f5;'><td style='padding:10px 12px; color:#888;'>Nombre de places</td><td style='padding:10px 12px;'>{$places}</td></tr>
                 </table>
-
                 <table style='width:100%; border-collapse:collapse; margin:20px 0; font-size:0.88rem;'>
-                    <thead>
-                        <tr style='background:#131313; color:#fff;'>
-                            <th style='padding:10px 12px; text-align:left; font-size:0.75rem; letter-spacing:1px;'>BILLETS</th>
-                            <th style='padding:10px 12px; text-align:right; font-size:0.75rem; letter-spacing:1px;'>PRIX</th>
-                        </tr>
-                    </thead>
+                    <thead><tr style='background:#131313; color:#fff;'><th style='padding:10px 12px; text-align:left; font-size:0.75rem; letter-spacing:1px;'>BILLETS</th><th style='padding:10px 12px; text-align:right; font-size:0.75rem; letter-spacing:1px;'>PRIX</th></tr></thead>
                     <tbody>{$billetsHtml}</tbody>
-                    <tfoot>
-                        <tr style='background:#f5f5f5;'>
-                            <td style='padding:10px 12px; font-weight:bold;'>Total</td>
-                            <td style='padding:10px 12px; text-align:right; font-weight:bold;'>{$totalFormate}</td>
-                        </tr>
-                    </tfoot>
+                    <tfoot><tr style='background:#f5f5f5;'><td style='padding:10px 12px; font-weight:bold;'>Total</td><td style='padding:10px 12px; text-align:right; font-weight:bold;'>{$totalFormate}</td></tr></tfoot>
                 </table>
-
-                <p style='font-size:0.8rem; color:#888; border-top:1px solid #eee; padding-top:16px; margin-bottom:0;'>
-                    Un justificatif peut être demandé pour les tarifs réduits.
-                </p>
+                <p style='font-size:0.8rem; color:#888; border-top:1px solid #eee; padding-top:16px; margin-bottom:0;'>Un justificatif peut être demandé pour les tarifs réduits.</p>
             </div>
             <div style='background:#f5f5f5; padding:16px 32px; text-align:center;'>
                 <p style='color:#960502; font-weight:bold; margin:0; font-size:0.85rem;'>L'équipe ALTER</p>
@@ -342,7 +267,6 @@ class ReservationController extends Controller {
                 </div>
                 <div style='padding:32px;'>
                     <h2 style='margin-top:0;'>Annulation de réservation</h2>
-                    <p>Bonjour,</p>
                     <p>Votre réservation a été annulée par notre équipe.</p>
                     <table style='width:100%; border-collapse:collapse; margin:20px 0; font-size:0.88rem;'>
                         <tr><td style='padding:10px; border:1px solid #eee; color:#888;'>Date</td><td style='padding:10px; border:1px solid #eee;'>{$date}</td></tr>
