@@ -15,6 +15,7 @@ import Jeu from '../pages/Jeu';
 import Informations from '../pages/Informations';
 import Sitemap from '../pages/Sitemap';
 import Lexique from '../pages/Lexique';
+import NotFound from '../pages/NotFound';
 
 export const APP_ROUTES = [
   {
