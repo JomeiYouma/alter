@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
@@ -22,7 +22,7 @@ export default function Informations() {
         <p className="info-hero-desc">
           {t('informations.hero_desc', "Explorez l'univers cyberpunk à travers des expositions d'art contemporain.")}
         </p>
-        <a href="/reservation" className="info-hero-btn">{t('informations.decouvrir', "DÉCOUVRIR")}</a>
+        <a href="/reservation/billets" className="info-hero-btn">{t('informations.decouvrir', "DÉCOUVRIR")}</a>
       </section>
 
       {/* â”€â”€ Contenu principal â”€â”€ */}
@@ -160,7 +160,7 @@ export default function Informations() {
 
         {/* CTA */}
         <div className="info-cta">
-          <a href="/reservation" className="info-cta-btn">{t('informations.reserver', "RÉSERVER MA VISITE")}</a>
+          <a href="/reservation/billets" className="info-cta-btn">{t('informations.reserver', "RÉSERVER MA VISITE")}</a>
         </div>
 
       </main>

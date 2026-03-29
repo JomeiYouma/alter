@@ -172,7 +172,7 @@ export default function Navbar() {
         </NavItem>
         <LangToggle isMobile />
         <Link
-          to="/reservation"
+          to="/reservation/billets"
           className="btn-reserve"
           onClick={() => setMenuOpen(false)}
         >
