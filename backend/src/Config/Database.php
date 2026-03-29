@@ -24,7 +24,9 @@ class Database {
             $this->conn = new \PDO($dsn, $this->username, $this->password);
             $this->conn->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
         } catch(\PDOException $exception) {
-            echo "Erreur de connexion : " . $exception->getMessage();
+            http_response_code(500);
+            echo json_encode(['error' => 'DB connection failed', 'detail' => $exception->getMessage()]);
+            exit;
         }
         return $this->conn;
     }
