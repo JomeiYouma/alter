@@ -250,7 +250,7 @@ function RowProduit({ item, onUpdate, onRemove, t }) {
   return (
     <div className="panier-row">
       <div className="panier-produit">
-        <div className="panier-img"></div>
+        <img className="panier-img" src={item.image || "/default.png"} alt={item.nom} style={{ objectFit: 'cover' }} />
         <div>
           <p className="panier-nom">{item.nom}</p>
           <p className="panier-tarif">{item.categorie}</p>
@@ -288,7 +288,7 @@ function RowBillet({ item, onRemove, t }) {
   return (
     <div className="panier-row">
       <div className="panier-produit">
-        <div className="panier-img"></div>
+        <img className="panier-img" src={item.image || "/default.png"} alt={item.nom} style={{ objectFit: 'cover' }} />
         <div>
           <p className="panier-nom">{item.nom}</p>
           <p className="panier-tarif">Billet d'entrée</p>

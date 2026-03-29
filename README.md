@@ -51,6 +51,7 @@ Le site a vocation à être hébergé chez un hébergeur professionnel comme **o
 - **Spline & Three.js** : Librairies 3D utilisées pour intégrer les décors immersifs et les expériences interactives du jeu au sein des pages web.
 - **gifuct-js** : Librairie indispensable utilisée conjointement avec le jeu en Canvas 2D/3D pour parser, extraire les frames et animer correctement les spritesheets au format GIF complexes (explosions, animations des ennemis).
 - **GSAP (GreenSock)** : Intégré pour gérer des animations d'interface poussées et ultra-fluides, synchronisées avec le reste de l'expérience interactive.
+- **Bootstrap Icons** : Utilisé pour fournir une iconographie claire, moderne et vectorielle sur l'ensemble de l'interface.
 
 ### Backend
 - **PHP (Architecture MVC Custom)** : Pour construire une API REST légère en PHP natif, facilement déployable sur un hébergement standard.
@@ -61,7 +62,7 @@ Le site a vocation à être hébergé chez un hébergeur professionnel comme **o
 
 ##  Règles Opquast Sélectionnées
 
-Conformément aux exigences du projet, voici le liens vers les deux listes de règles de qualité web (Opquast) que nous avons choisi :
+Conformément aux exigences du projet, voici le lien vers les deux listes de règles de qualité web (Opquast) que nous avons choisi :
 
 - https://docs.google.com/document/d/1y4VHPvm4qiaNInDvegVanA7cMyVMnttLqYBWSkk0u_8/edit?usp=sharing
 

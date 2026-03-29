@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import Navbar from '../components/Navbar';
@@ -140,7 +140,8 @@ export default function Boutique() {
         prix: parseFloat(produit.prix),
         quantite: 1,
         categorie: produit.categorie,
-        couleur: couleur || null
+        couleur: couleur || null,
+        image: getModalImage() || produit.image || null
       });
     }
     localStorage.setItem("panier", JSON.stringify(panier));
@@ -293,14 +294,19 @@ export default function Boutique() {
                 <div className="modal-couleurs">
                   <p className="modal-couleur-label">{t('boutique.color_label')} : <strong>{variants[modalProduit.id][modalVariantIndex].couleur}</strong></p>
                   <div className="modal-couleur-cercles">
-                    {variants[modalProduit.id].map((v, i) => (
-                      <button
-                        key={i}
-                        className={`cercle-couleur couleur-${v.couleur.toLowerCase()} ${i === modalVariantIndex ? 'active' : ''}`}
-                        onClick={() => setModalVariantIndex(i)}
-                        title={v.couleur}
-                      ></button>
-                    ))}
+                    {variants[modalProduit.id].map((v, i) => {
+                      const colorName = v.couleur.toLowerCase().replace(/[\s_]+/g, '-');
+                      const isStandardColor = ['blanc', 'noir', 'rouge'].includes(colorName);
+                      return (
+                        <button
+                          key={i}
+                          className={`cercle-couleur couleur-${colorName} ${i === modalVariantIndex ? 'active' : ''}`}
+                          onClick={() => setModalVariantIndex(i)}
+                          title={v.couleur}
+                          style={!isStandardColor ? { backgroundImage: `url(${v.image_url})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}}
+                        ></button>
+                      );
+                    })}
                   </div>
                 </div>
               )}

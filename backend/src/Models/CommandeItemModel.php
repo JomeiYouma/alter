@@ -23,7 +23,10 @@ class CommandeItemModel extends Model {
 
     public function findByCommandeId(int $commandeId): array {
         $stmt = $this->conn->prepare(
-            "SELECT * FROM {$this->table} WHERE commande_id = :id ORDER BY id ASC"
+            "SELECT ci.*, p.image 
+             FROM {$this->table} ci
+             LEFT JOIN produits p ON ci.produit_id = p.id
+             WHERE ci.commande_id = :id ORDER BY ci.id ASC"
         );
         $stmt->execute(['id' => $commandeId]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);

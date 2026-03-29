@@ -136,7 +136,7 @@ export default function Paiement() {
               panier.map(item => (
                 <div key={item.id} className="paiement-row">
                   <div className="paiement-produit">
-                    <div className="paiement-img"></div>
+                    <img className="paiement-img" src={item.image || "/default.png"} alt={item.nom || "Produit"} style={{ objectFit: 'cover' }} />
                     <div className="paiement-info">
                       <p className="paiement-nom">{item.nom}</p>
 

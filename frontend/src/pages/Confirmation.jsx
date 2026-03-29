@@ -148,7 +148,7 @@ export default function Confirmation() {
                     return (
                       <div key={r.id} className="confirmation-row">
                         <div className="confirmation-produit">
-                          <div className="confirmation-img"></div>
+                          <img className="confirmation-img" src="/default.png" alt="Billet" style={{ objectFit: 'cover' }} />
                           <div className="confirmation-details">
                             <p className="confirmation-nom">{t('confirmation.expo_name')}</p>
 
@@ -225,7 +225,7 @@ export default function Confirmation() {
                   {commandes.map((c) => (
                     <div key={c.id} className="confirmation-row">
                       <div className="confirmation-produit">
-                        <div className="confirmation-img"></div>
+                        <img className="confirmation-img" src={(c.items && c.items.length > 0 && c.items[0].image) || "/default.png"} alt="Boutique" style={{ objectFit: 'cover' }} />
                         <div className="confirmation-details">
                           <p className="confirmation-nom">{t('confirmation.shop_name')}</p>
                           {c.items && c.items.length > 0 && (
