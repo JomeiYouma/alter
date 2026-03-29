@@ -170,13 +170,6 @@ export default function Navbar() {
         >
           {t('navbar.boutique', "BOUTIQUE")}
         </NavItem>
-        <NavItem
-          to="/boutique"
-          active={location.pathname === "/boutique"}
-          onClick={() => setMenuOpen(false)}
-        >
-          {t('navbar.boutique', "BOUTIQUE")}
-        </NavItem>
         <LangToggle isMobile />
         <Link
           to="/reservation"
