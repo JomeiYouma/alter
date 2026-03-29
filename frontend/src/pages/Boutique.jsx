@@ -8,19 +8,51 @@ import { API_BASE_URL } from '../config/api';
 
 const API = API_BASE_URL;
 
+// Normalise une chaîne : minuscules + suppression des accents
+const normalize = (str) =>
+  str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+const CATEGORY_DB_MAP = {
+  posters:     normalize('Affiches'),
+  clothes:     normalize('Vêtements'),
+  accessories: normalize('Accessoires'),
+};
+
+const useTranslateCategorie = () => {
+  const { t } = useTranslation();
+  return (categorie) => {
+    const key = Object.keys(CATEGORY_DB_MAP).find(k => normalize(categorie) === CATEGORY_DB_MAP[k]);
+    if (key) return t(`boutique.${key}`).toUpperCase();
+    return categorie.toUpperCase();
+  };
+};
+
 export default function Boutique() {
   const { t } = useTranslation();
+  const translateCategorie = useTranslateCategorie();
+
+  const translateNom = (nom) => {
+    const slug = normalize(nom).replace(/[\s\-']/g, '_');
+    const key = `boutique.product.${slug}`;
+    const translated = t(key);
+    return translated === key ? nom : translated;
+  };
   const [produits, setProduits] = useState([]);
   const [search, setSearch] = useState("");
-  const [categorie, setCategorie] = useState(null);
+  const [categorieKey, setCategorieKey] = useState('all');
   const [notification, setNotification] = useState(null);
   const [panierCount, setPanierCount] = useState(0);
-  const [variants, setVariants] = useState({}); // { productId: [variants] }
-  const [variantIndex, setVariantIndex] = useState({}); // { productId: index }
+  const [variants, setVariants] = useState({});
+  const [variantIndex, setVariantIndex] = useState({});
   const [modalProduit, setModalProduit] = useState(null);
   const [modalVariantIndex, setModalVariantIndex] = useState(0);
 
-  const categories = [t('boutique.all_products'), t('boutique.posters'), t('boutique.clothes'), t('boutique.accessories')];
+  const categories = [
+    { key: 'all',         label: t('boutique.all_products') },
+    { key: 'posters',     label: t('boutique.posters') },
+    { key: 'clothes',     label: t('boutique.clothes') },
+    { key: 'accessories', label: t('boutique.accessories') },
+  ];
 
   useEffect(() => {
     document.title = t('boutique.title_doc');
@@ -29,7 +61,6 @@ export default function Boutique() {
       .then(data => {
         const prods = data.produits || [];
         setProduits(prods);
-        // Charger les variants pour chaque produit
         prods.forEach(p => {
           fetch(`${API}/api/produit/variants?id=${p.id}`)
             .then(res => res.json())
@@ -43,13 +74,13 @@ export default function Boutique() {
       })
       .catch(() => console.error(t('boutique.error_loading')));
 
-    setCategorie(t('boutique.all_products'));
+    setCategorieKey('all');
     const panier = JSON.parse(localStorage.getItem("panier") || "[]");
     setPanierCount(panier.length);
   }, [t]);
 
   const filtered = produits.filter(p => {
-    const matchCat = categorie === t('boutique.all_products') || p.categorie === categorie;
+    const matchCat = categorieKey === 'all' || normalize(p.categorie) === CATEGORY_DB_MAP[categorieKey];
     const matchSearch = p.nom.toLowerCase().includes(search.toLowerCase());
     return matchCat && matchSearch;
   });
@@ -159,11 +190,11 @@ export default function Boutique() {
           <span className="filter-label"><i className="bi bi-funnel"></i> {t('boutique.categories_label')}</span>
           {categories.map(cat => (
             <button
-              key={cat}
-              className={`filter-btn ${categorie === cat ? 'active' : ''}`}
-              onClick={() => setCategorie(cat)}
+              key={cat.key}
+              className={`filter-btn ${categorieKey === cat.key ? 'active' : ''}`}
+              onClick={() => setCategorieKey(cat.key)}
             >
-              {cat}
+              {cat.label}
             </button>
           ))}
         </div>
@@ -203,10 +234,10 @@ export default function Boutique() {
                   )}
                 </div>
                 <div className="boutique-info">
-                  <span className={`boutique-cat cat-${produit.categorie.toLowerCase().replace('ê', 'e').replace('î', 'i')}`}>
-                    {produit.categorie}
+                  <span className={`boutique-cat cat-${normalize(produit.categorie)}`}>
+                    {translateCategorie(produit.categorie)}
                   </span>
-                  <p className="boutique-nom">{produit.nom}</p>
+                  <p className="boutique-nom">{translateNom(produit.nom)}</p>
                   <div className="boutique-footer">
                     <p className="boutique-prix">{parseFloat(produit.prix).toFixed(2)}€</p>
                     <button className="boutique-add" onClick={(e) => { e.stopPropagation(); ouvrirModal(produit); }} title={t('boutique.add_to_cart')}>
@@ -252,15 +283,15 @@ export default function Boutique() {
               }
             </div>
             <div className="modal-info">
-              <span className={`boutique-cat cat-${modalProduit.categorie.toLowerCase().replace('ê', 'e').replace('î', 'i')}`}>
-                {modalProduit.categorie}
+              <span className={`boutique-cat cat-${normalize(modalProduit.categorie)}`}>
+                {translateCategorie(modalProduit.categorie)}
               </span>
-              <h2 className="modal-nom">{modalProduit.nom}</h2>
+              <h2 className="modal-nom">{translateNom(modalProduit.nom)}</h2>
               <p className="modal-prix">{parseFloat(modalProduit.prix).toFixed(2)}€</p>
 
               {variants[modalProduit.id] && (
                 <div className="modal-couleurs">
-                  <p className="modal-couleur-label">COULEUR : <strong>{variants[modalProduit.id][modalVariantIndex].couleur}</strong></p>
+                  <p className="modal-couleur-label">{t('boutique.color_label')} : <strong>{variants[modalProduit.id][modalVariantIndex].couleur}</strong></p>
                   <div className="modal-couleur-cercles">
                     {variants[modalProduit.id].map((v, i) => (
                       <button

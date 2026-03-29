@@ -123,6 +123,14 @@
     "success_reset": "Password updated! Redirecting..."
   },
   "boutique": {
+    "product": {
+      "affiche_alter": "ALTER Poster",
+      "t_shirt_alter_logo": "ALTER Logo T-Shirt",
+      "stickers": "Stickers",
+      "tote_bag": "Tote Bag",
+      "mug_edition_limitee": "Limited Edition Mug",
+      "sweat_shirt_akira_expo": "Akira Expo Sweatshirt"
+    },
     "title_doc": "Shop - ALTER",
     "title": "THE SHOP",
     "description": "Take a piece of the ALTER exhibition home with you. Discover our exclusive selection of merchandise inspired by the AKIRA universe.",
@@ -144,7 +152,8 @@
     "returns_desc": "Free returns within 30 days. Satisfaction guaranteed.",
     "payment": "SECURE PAYMENTS",
     "payment_desc": "100% secure payment via credit card or PayPal.",
-    "error_loading": "Error loading products"
+    "error_loading": "Error loading products",
+    "color_label": "COLOR"
   },
   "panier": {
     "title_doc": "Cart - ALTER",
@@ -268,7 +277,7 @@
     "section8_text2": "Technical measures: TLS encryption, HTTP security headers, minimal access control.",
     "section8_text3": "No advertising cookies, no marketing profiling.",
     "section9_title": "Ethical Commitment",
-    "section9_text1": "This project is carried out exclusively for educational and scientific purposes. It does not facilitate any commercial or illegal activity.",
+    "section9_text1": "This project is carried out exclusively for educational purposes. It does not facilitate any commercial or illegal activity.",
     "section9_text2": "The team is committed to methodological transparency, respect for copyright and applicable licenses, and responsible reporting of any issues through appropriate channels."
   },
   "lexique": {

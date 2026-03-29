@@ -18,7 +18,7 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    lng: localStorage.getItem('lang') || 'fr', // Restored language or default FR
+    lng: localStorage.getItem('lang') || 'fr', 
     fallbackLng: 'fr',
 
     interpolation: {

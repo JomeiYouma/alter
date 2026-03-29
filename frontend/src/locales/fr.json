@@ -123,6 +123,14 @@
     "success_reset": "Mot de passe mis à jour ! Redirection..."
   },
   "boutique": {
+    "product": {
+      "affiche_alter": "Affiche ALTER",
+      "t_shirt_alter_logo": "T-Shirt ALTER Logo",
+      "stickers": "Stickers",
+      "tote_bag": "Tote Bag",
+      "mug_edition_limitee": "Mug Édition Limitée",
+      "sweat_shirt_akira_expo": "Sweat-Shirt Akira Expo"
+    },
     "title_doc": "Boutique - ALTER",
     "title": "LA BOUTIQUE",
     "description": "Emportez un morceau de l'exposition ALTER avec vous. Découvrez notre sélection exclusive de produits dérivés inspirés par l'univers d'AKIRA.",
@@ -144,7 +152,8 @@
     "returns_desc": "Retours gratuits sous 30 jours. Satisfaction garantie.",
     "payment": "PAIEMENT SÉCURISÉ",
     "payment_desc": "Paiement 100% sécurisé par carte bancaire ou PayPal.",
-    "error_loading": "Erreur chargement produits"
+    "error_loading": "Erreur chargement produits",
+    "color_label": "COULEUR"
   },
   "panier": {
     "title_doc": "Panier - ALTER",
@@ -268,7 +277,7 @@
     "section8_text2": "Mesures techniques : chiffrement TLS, en-têtes de sécurité HTTP, contrôle d'accès minimal.",
     "section8_text3": "Pas de cookies publicitaires, pas de profilage marketing.",
     "section9_title": "Engagement éthique",
-    "section9_text1": "Ce projet est réalisé à des fins exclusivement éducatives et scientifiques. Il ne facilite aucune activité commerciale ou illégale.",
+    "section9_text1": "Ce projet est réalisé à des fins exclusivement éducatives. Il ne facilite aucune activité commerciale ou illégale.",
     "section9_text2": "L'équipe s'engage à la transparence méthodologique, au respect des droits d'auteur et des licences applicables, ainsi qu'au signalement responsable de tout problème via les canaux appropriés."
   },
   "lexique": {
