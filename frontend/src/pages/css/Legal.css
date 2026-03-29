@@ -7,3 +7,5 @@
 .legal-section p{font-size:0.95rem;line-height:1.6;margin-bottom:12px}
 .legal-address,.legal-siret{white-space:pre-line;background:rgba(255,255,255,0.03);padding:15px 20px;border-radius:6px;border-left:3px solid rgba(255,255,255,0.1);color:var(--text-secondary,#aaa);margin-top:10px}
 @media (max-width:600px){.legal-main{padding:80px 5% 60px}}
+.legal-link{color:var(--color-red,#e63946);text-decoration:none;transition:color 0.3s ease}
+.legal-link:hover{color:var(--color-red-hover,#f44336)}
