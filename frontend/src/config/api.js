@@ -1,7 +1,7 @@
-const rawApiBaseUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost/alter/alter/backend/public";
+const rawApiBaseUrl = import.meta.env.VITE_API_BASE_URL || "https://alter-exposition.fr";
 
-// Trailing slash removed once to avoid double // in fetch URLs.
-export const API_BASE_URL = rawApiBaseUrl.replace(/\/+$/, "");
+// Remove trailing slashes and also remove a trailing "/api" to prevent "/api/api/..." routes
+export const API_BASE_URL = rawApiBaseUrl.replace(/\/+$/, "").replace(/\/api$/, "");
 
 const hasHttpScheme = /^https?:\/\//i.test(API_BASE_URL);
 const fallbackOrigin = typeof window !== "undefined" ? window.location.origin : "";

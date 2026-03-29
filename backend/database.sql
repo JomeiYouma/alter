@@ -236,7 +236,7 @@ CREATE TABLE IF NOT EXISTS `v_disponibilites` (
 DROP TABLE IF EXISTS `v_disponibilites`;
 
 DROP VIEW IF EXISTS `v_disponibilites`;
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_disponibilites`  AS SELECT `c`.`heure` AS `heure`, `c`.`capacite` AS `capacite`, `r`.`reservation_date` AS `date_visite`, coalesce(sum(`b`.`quantite`),0) AS `reservees`, (`c`.`capacite` - coalesce(sum(`b`.`quantite`),0)) AS `disponibles` FROM ((`creneaux` `c` left join `reservations` `r` on(((cast(`r`.`reservation_time` as time) = `c`.`heure`) and (`r`.`annulation` = 0)))) left join `billets` `b` on((`b`.`reservation_id` = `r`.`id`))) WHERE (`c`.`actif` = 1) GROUP BY `c`.`heure`, `c`.`capacite`, `r`.`reservation_date` ;
+CREATE ALGORITHM=UNDEFINED SQL SECURITY DEFINER VIEW `v_disponibilites`  AS SELECT `c`.`heure` AS `heure`, `c`.`capacite` AS `capacite`, `r`.`reservation_date` AS `date_visite`, coalesce(sum(`b`.`quantite`),0) AS `reservees`, (`c`.`capacite` - coalesce(sum(`b`.`quantite`),0)) AS `disponibles` FROM ((`creneaux` `c` left join `reservations` `r` on(((cast(`r`.`reservation_time` as time) = `c`.`heure`) and (`r`.`annulation` = 0)))) left join `billets` `b` on((`b`.`reservation_id` = `r`.`id`))) WHERE (`c`.`actif` = 1) GROUP BY `c`.`heure`, `c`.`capacite`, `r`.`reservation_date` ;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
