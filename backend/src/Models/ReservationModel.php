@@ -6,17 +6,16 @@ use PDO;
 class ReservationModel extends Model {
     protected string $table = 'reservations';
 
-    public function create(string $email, int $places, string $date, string $time, float $totalPrix): int|false {
+    public function create(string $email, int $places, string $date, string $time, float $totalPrix = 0): int|false {
         $stmt = $this->conn->prepare(
-            "INSERT INTO {$this->table} (user_email, places, reservation_date, reservation_time, total_prix)
-             VALUES (:email, :places, :date, :time, :total_prix)"
+            "INSERT INTO {$this->table} (user_email, places, reservation_date, reservation_time)
+             VALUES (:email, :places, :date, :time)"
         );
         if (!$stmt->execute([
-            'email'      => $email,
-            'places'     => $places,
-            'date'       => $date,
-            'time'       => $time,
-            'total_prix' => $totalPrix,
+            'email'  => $email,
+            'places' => $places,
+            'date'   => $date,
+            'time'   => $time,
         ])) {
             return false;
         }
