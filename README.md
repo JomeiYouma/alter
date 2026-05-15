@@ -68,9 +68,4 @@ Conformément aux exigences du projet, voici le lien vers les deux listes de rè
 
 ---
 
-##  Identifiants Administrateur
 
-Un compte avec tous les droits (rôle admin) est déjà présent dans la base de données pour permettre la démonstration du panneau de contrôle et des fonctionnalités privées :
-
-- **Login / Email** : `contact.alter.exposition@gmail.com`
-- **Mot de passe** : `alterexpo`
