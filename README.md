@@ -1,5 +1,7 @@
 # Projet ALTER - Interface d'Exposition Interactive
 
+**Site en ligne :** https://alter-exposition.fr
+
 Site web de présentation de l'exposition Alter ayant comme sujet "Akira : comment décrire une société en observant sa technologie". 
 Ce projet interactif intègre une visite virtuelle 3D, une billetterie, une boutique en ligne et un mini-jeu.
 
