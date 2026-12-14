@@ -57,7 +57,7 @@ export default function Register() {
       <Navbar />
       <div className="auth-container">
 
-                {/* Glows décoratifs */}
+                {/* Decorative glows */}
         <div className="glow glow-top-left"></div>
         <div className="glow glow-bottom-right"></div>
 

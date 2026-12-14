@@ -13,13 +13,12 @@ class Router {
     }
 
     public function dispatch($requestUri, $requestMethod) {
-        // Nettoie l'URI (enlève la queryString)
+        // Strip the query string
         $parsedUri = parse_url($requestUri, PHP_URL_PATH);
 
-        // Toutes nos routes commencent par /api/
-        // On normalise l'URI en extrayant tout à partir de /api
-        // → fonctionne en dev (URI = /alter/.../backend/public/api/produits)
-        // → ET en prod O2Switch (URI = /api/produits)
+        // Every route starts with /api/, so keep everything from /api onwards.
+        // This works in dev (URI = /alter/.../backend/public/api/produits)
+        // and in production on O2Switch (URI = /api/produits).
         $apiPos = strpos($parsedUri, '/api');
         if ($apiPos !== false) {
             $parsedUri = substr($parsedUri, $apiPos);

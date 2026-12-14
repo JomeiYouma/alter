@@ -3,13 +3,13 @@ import { cartels } from '../data/cartels';
 import './css/ProgressBar.css';
 
 /**
- * La ProgressBar ne connaît que target et riding.
- * Elle ne reçoit PAS current — le cartel affiché ne la concerne pas.
+ * ProgressBar only knows target and riding.
+ * It does NOT receive current: the displayed cartel is not its concern.
  *
- * Logique :
- *   riding=true  → barre [target] s'anime de 0 à 100
- *   riding=false → barre [target] reste à 100 (--done visuellement via fillPct=100)
- *   i < target   → --done (rouge fixe)
+ * Logic:
+ *   riding=true  → bar [target] animates from 0 to 100
+ *   riding=false → bar [target] stays at 100 (visually --done via fillPct=100)
+ *   i < target   → --done (solid red)
  *   i > target   → --empty
  */
 export default function ProgressBar({ target, total, visible, riding, rideDurationMs, onStepClick }) {

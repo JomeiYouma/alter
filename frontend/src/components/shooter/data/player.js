@@ -1,31 +1,31 @@
 /**
  * ═══════════════════════════════════════════════════════════════
- *  JOUEUR  —  Stats par défaut du vaisseau
+ *  PLAYER: default stats of the player's vehicle
  * ═══════════════════════════════════════════════════════════════
  *
- *  Configuration initiale du joueur au début d'une partie.
+ *  Initial player configuration at the start of a run.
  *
- *  | Propriété      | Type     | Description                                           |
+ *  | Property       | Type     | Description                                           |
  *  |----------------|----------|-------------------------------------------------------|
- *  | acceleration   | number   | Réactivité (Microchip)                                |
- *  | weapons        | array    | Liste d'index des armes équipées (réf. weapons.js)    |
- *  | shieldForce    | number   | Réduction de dégâts (Bodywork)                        |
- *  | healthPoints   | number   | PV de départ                                          |
- *  | maxHealth      | number   | PV maximum                                            |
- *  | contactDamage  | number   | Dégâts au contact (Spikes)                            |
- *  | maxSpeed       | number   | Vitesse avant max (Engine)                            |
- *  | maxSideSpeed   | number   | Vitesse latérale max (Sterwheel)                      |
- *  | maxBrakeSpeed  | number   | Vitesse de freinage max (Sterwheel)                   |
- *  | immunityTime   | number   | Durée d'invulnérabilité (ms)                          |
- *  | width          | number   | Largeur du sprite (px)                                |
- *  | height         | number   | Hauteur du sprite (px)                                |
+ *  | acceleration   | number   | Responsiveness (Microchip)                            |
+ *  | weapons        | array    | Indexes of the equipped weapons (see weapons.js)      |
+ *  | shieldForce    | number   | Damage reduction (Bodywork)                           |
+ *  | healthPoints   | number   | Starting HP                                           |
+ *  | maxHealth      | number   | Max HP                                                |
+ *  | contactDamage  | number   | Contact damage (Spikes)                               |
+ *  | maxSpeed       | number   | Max forward speed (Engine)                            |
+ *  | maxSideSpeed   | number   | Max lateral speed (Sterwheel)                         |
+ *  | maxBrakeSpeed  | number   | Max braking speed (Sterwheel)                         |
+ *  | immunityTime   | number   | Invulnerability time (ms)                             |
+ *  | width          | number   | Sprite width (px)                                     |
+ *  | height         | number   | Sprite height (px)                                    |
  *  | png            | object   | { full, damaged, destroyed }                          |
  */
 import Player from '../classes/Player.js'
 
 const defaultPlayer = new Player({
   acceleration: 1,
-  weapons: [0],             // index de l'arme dans weapons.js
+  weapons: [0],             // weapon index in weapons.js
   shieldForce: 0,
   healthPoints: 10,
   maxHealth: 10,

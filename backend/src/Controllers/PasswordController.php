@@ -80,7 +80,7 @@ class PasswordController extends Controller {
             $mail->send();
             $this->jsonResponse(['message' => 'Si cet email existe, un lien a été envoyé']);
         } catch (Exception $e) {
-            error_log("Erreur mail reset password : " . $mail->ErrorInfo);
+            error_log("Password reset mail error: " . $mail->ErrorInfo);
             $this->jsonResponse(['message' => 'Si cet email existe, un lien a été envoyé']);
         }
     }

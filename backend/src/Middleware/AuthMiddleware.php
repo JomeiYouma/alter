@@ -6,8 +6,8 @@ use App\Config\JWT;
 class AuthMiddleware {
     public static function checkToken(): array {
 
-        // ── Lecture du header Authorization ──────────────────────────────────
-        // Apache peut bloquer HTTP_AUTHORIZATION selon la config — on essaie les trois sources
+        // ── Read the Authorization header ────────────────────────────────────
+        // Depending on the config Apache may drop HTTP_AUTHORIZATION, so try all three sources
         $authHeader = null;
 
         if (!empty($_SERVER['HTTP_AUTHORIZATION'])) {
@@ -35,7 +35,7 @@ class AuthMiddleware {
 
         $token  = $matches[1];
         $jwt    = new JWT();
-        $secret = $_ENV['JWT_SECRET']; // Garanti non-vide par index.php
+        $secret = $_ENV['JWT_SECRET']; // Guaranteed non-empty by index.php
 
         if (!$jwt->isValid($token)) {
             http_response_code(401);

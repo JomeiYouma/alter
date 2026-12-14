@@ -1,32 +1,32 @@
 /**
  * ═══════════════════════════════════════════════════════════════
- *  NIVEAUX  —  Remplis ce tableau avec tes niveaux
+ *  LEVELS: standalone level list (the game itself plays world1.js)
  * ═══════════════════════════════════════════════════════════════
  *
- *  Chaque entrée crée une instance de la classe Level.
- *  Le champ `enemies` contient la liste des vagues (objets Enemy).
+ *  Each entry creates a Level instance.
+ *  The `enemies` field holds the waves (Enemy objects).
  *
- *  Propriétés disponibles :
+ *  Available properties:
  *
- *  | Propriété          | Type     | Description                                                   |
+ *  | Property           | Type     | Description                                                   |
  *  |--------------------|----------|---------------------------------------------------------------|
- *  | levelNo            | number   | Numéro du niveau                                              |
+ *  | levelNo            | number   | Level number                                                  |
  *  | type               | string   | "bonus" / "attack" / "boss"                                   |
- *  | enemies            | array    | Liste d'ennemis : [{ timeOfEntry, positionOfEntry, type, …}]  |
- *  | amountOfItems      | number   | Nombre d'items qui spawnent                                   |
- *  | amountOfObstacles  | number   | Nombre d'obstacles                                            |
- *  | rarity             | string   | Rareté minimale des drops                                     |
+ *  | enemies            | array    | Enemies: [{ timeOfEntry, positionOfEntry, type, …}]           |
+ *  | amountOfItems      | number   | Number of items that spawn                                    |
+ *  | amountOfObstacles  | number   | Number of obstacles                                           |
+ *  | rarity             | string   | Minimum rarity of drops                                       |
  *
- *  Pour le champ `enemies`, chaque élément peut contenir :
- *    - timeOfEntry      : secondes depuis le début du niveau
- *    - positionOfEntry  : position X (px) ou "random"
- *    - rotationOfEntry  : rotation initiale (degrés)
- *    - type             : index dans le tableau enemyTypes, ou objet EnemyType inline
+ *  Each `enemies` entry may contain:
+ *    - timeOfEntry      : seconds since the start of the level
+ *    - positionOfEntry  : X position (px) or "random"
+ *    - rotationOfEntry  : initial rotation (degrees)
+ *    - type             : index in the enemyTypes array, or an inline EnemyType object
  */
 import Level from '../classes/Level.js'
 
 const levels = [
-  // ── Exemple (à modifier / dupliquer) ──────────────────────
+  // ── Example (copy and adapt) ──────────────────────────────
   new Level({
     levelNo: 1,
     type: 'attack',

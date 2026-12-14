@@ -11,7 +11,7 @@
   justify-content: center;
 }
 
-/* ── SCANLINES (effet CRT) ── */
+/* ── SCANLINES (CRT effect) ── */
 .scanlines {
   position: absolute;
   inset: 0;
@@ -26,7 +26,7 @@
   z-index: 0;
 }
 
-/* ── CONTENU PRINCIPAL ── */
+/* ── MAIN CONTENT ── */
 .notfound-content {
   position: relative;
   z-index: 1;
@@ -38,7 +38,7 @@
   width: 100%;
 }
 
-/* ── BLOC 404 ── */
+/* ── 404 BLOCK ── */
 .notfound-code-block {
   display: flex;
   flex-direction: column;
@@ -89,7 +89,7 @@
   clip-path: polygon(0 60%, 100% 60%, 100% 75%, 0 75%);
 }
 
-/* Glitch actif */
+/* Active glitch */
 .notfound-code.glitch-active::before {
   opacity: 1;
   animation: glitch-before 0.2s steps(1) forwards;
@@ -114,7 +114,7 @@
   100% { transform: translate(0, 0); opacity: 0; }
 }
 
-/* ── LIGNE ROUGE ── */
+/* ── RED LINE ── */
 .notfound-redline {
   width: 60px;
   height: 3px;
@@ -196,7 +196,7 @@
   color: var(--red-aa);
 }
 
-/* ── LIENS RAPIDES ── */
+/* ── QUICK LINKS ── */
 .notfound-links {
   display: flex;
   flex-direction: column;

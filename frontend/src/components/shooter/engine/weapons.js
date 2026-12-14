@@ -77,7 +77,7 @@ export function fireWeapon(g, dt) {
         if (ws.salveRemaining > 0) {
           ws.salveTimer = w.salveDuration / w.bulletsPerSalve
         } else {
-          // Salve terminée — démarre le cooldown inter-salve
+          // Salvo finished: start the cooldown between salvos
           ws.cooldownTimer = w.cooldownTime
         }
       }
@@ -98,9 +98,9 @@ export function fireWeapon(g, dt) {
       ws.salveRemaining = w.bulletsPerSalve - 1
       ws.salveFiredCount = 1
       ws.salveTimer = w.salveDuration / w.bulletsPerSalve
-      ws.cooldownTimer = 0 // cooldown ne démarre qu'à la fin de la salve
+      ws.cooldownTimer = 0 // the cooldown only starts once the salvo is over
     } else {
-      // Salve d'un seul tir : cooldown immédiat
+      // Single-shot salvo: cooldown starts right away
       ws.cooldownTimer = w.cooldownTime
     }
   }

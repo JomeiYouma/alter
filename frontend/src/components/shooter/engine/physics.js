@@ -1,7 +1,6 @@
 import { clamp, randBetween, accelCurve } from './constants.js'
 import { weapons } from '../data/index.js'
 import { resetWeapon } from './weapons.js'
-import { getGifPlayer } from './assets.js'
 import explosionEnemyGif from '../assets/fx/explosion_enemy.gif'
 import explosionPlayerGif from '../assets/fx/explosion_player.gif'
 import { KEYBOARD_MOVEMENT } from '../config.js'
@@ -80,56 +79,53 @@ export function movePlayer(g, dt, bounds) {
     g.turboActive = false
   }
 
-  // Recharge happens anytime we're not actively spending a new bar
-  // (We allow recharging even during the 0.5s of an active bar, or strictly only when !shift)
-  // Let's recharge only when not pressing shift, to be simpler.
+  // Recharge only while Shift is released (simpler than recharging during an active bar)
   if (!shiftPressed && g.turboTime < maxTurboTime) {
-    const rechargeRate = p.turboBarDuration / p.turboRechargeTime // ex: 0.5s par 5s = 0.1/s
+    const rechargeRate = p.turboBarDuration / p.turboRechargeTime // e.g. 0.5 s per 5 s = 0.1/s
     g.turboTime = Math.min(maxTurboTime, g.turboTime + rechargeRate * dt)
   }
 
   const turboMult = g.turboActive ? 1.5 : 1.0
 
   if (KEYBOARD_MOVEMENT) {
-    // -- Keyboard mode avec inertie (même feeling que la souris) --
+    // -- Keyboard mode with inertia (same feel as the mouse) --
     const keys = g.keys || {}
     const left  = keys['ArrowLeft']  || keys['q'] || keys['Q']
     const right = keys['ArrowRight'] || keys['d'] || keys['D']
     const up    = keys['ArrowUp']    || keys['z'] || keys['Z']
     const down  = keys['ArrowDown']  || keys['s'] || keys['S']
 
-    // Vitesses cibles selon les touches pressées (×1.1 de base, ×turboMult)
+    // Target speeds from the pressed keys (×1.1 base, ×turboMult)
     const targetVx = (right ? 1 : left ? -1 : 0) * p.maxSideSpeed * 1.1 * turboMult
     const targetVy = (up ? -p.maxSpeed : down ? p.maxBrakeSpeed : 0) * 1.1 * turboMult
 
-    // Constante d'accélération
     const currentAccel = p.acceleration * turboMult
-    const accelRate = currentAccel * 6   // vitesse d'atteinte de la cible
-    const frictionRate = currentAccel * 9 // vitesse de retour à 0
+    const accelRate = currentAccel * 6   // how fast the target speed is reached
+    const frictionRate = currentAccel * 9 // how fast it returns to 0
 
     if (targetVx !== 0) {
-      // Accélération vers la cible latérale
+      // Accelerate towards the lateral target
       g.playerVx += (targetVx - g.playerVx) * Math.min(1, accelRate * dt)
     } else {
-      // Friction latérale
+      // Lateral friction
       g.playerVx *= Math.max(0, 1 - frictionRate * dt)
       if (Math.abs(g.playerVx) < 0.5) g.playerVx = 0
     }
 
     if (targetVy !== 0) {
-      // Accélération vers la cible verticale
+      // Accelerate towards the vertical target
       g.playerVy += (targetVy - g.playerVy) * Math.min(1, accelRate * dt)
     } else {
-      // Friction verticale
+      // Vertical friction
       g.playerVy *= Math.max(0, 1 - frictionRate * dt)
       if (Math.abs(g.playerVy) < 0.5) g.playerVy = 0
     }
 
-    // Appliquer la position
+    // Apply the position
     p.x = clamp(p.x + g.playerVx * dt, p.width / 2, width - p.width / 2)
     p.y = clamp(p.y + g.playerVy * dt, height * 0.4, height - p.height / 2)
 
-    // playerAccelTime / speedMult basés sur la vitesse réelle
+    // playerAccelTime / speedMult based on the actual speed
     const realSpeed = Math.hypot(g.playerVx, g.playerVy)
     const maxPossible = Math.max(p.maxSpeed, p.maxSideSpeed)
     speedMult = clamp(realSpeed / maxPossible, 0, 1.5) // Pct can go up to 1.5 with Turbo
@@ -139,9 +135,9 @@ export function movePlayer(g, dt, bounds) {
       g.playerAccelTime = Math.max(0, g.playerAccelTime - dt * 3 * currentAccel)
     }
 
-    // Espace = tirer
+    // Space = shoot
     g.mouseDown = !!(keys[' '] || keys['Space'])
-    // Direction pour les sprites (basée sur la vitesse réelle, pas juste la touche)
+    // Sprite direction (from the actual speed, not just the key)
     g.playerDirX = g.playerVx
   } else {
     // -- Mouse mode (original) --
@@ -196,7 +192,7 @@ export function handleCollisions(g) {
           let closest = null
           for (const other of g.enemies) {
             if (other === enemy || !other.isAlive) continue
-            closest = other; break // prend le premier autre ennemi vivant
+            closest = other; break // take the first other living enemy
           }
           if (closest) {
             const speed = Math.hypot(b.vx, b.vy)

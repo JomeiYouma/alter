@@ -1,7 +1,7 @@
 // ============================================================
-// BIBLIOTHÈQUE DE CARTELS
-// Ajouter / supprimer / modifier les entrées librement.
-// Chaque cartel : { id, title, body, image, imageAlt }
+// CARTEL LIBRARY
+// Entries can be added, removed or edited freely.
+// Each cartel: { id, title, body, image, imageAlt }
 // ============================================================
 
 export const cartels = [

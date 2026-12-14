@@ -1,5 +1,5 @@
 ﻿/**
- * ARMES - Liste des armes du jeu
+ * WEAPONS: every weapon in the game
  */
 import Weapon from '../classes/Weapon.js'
 import bulletA from '../assets/bullets/bullet_a.gif'
@@ -28,7 +28,7 @@ import bulletPhose from '../assets/bullets/bullet_phose.gif'
 import bulletFlash from '../assets/bullets/bullet_flash.gif'  
 
 const weapons = [ 
-  // [0] Laser basique - arme de depart
+  // [0] Basic laser - starting weapon
   new Weapon({
     name: 'Laser basique',
     nameKey: 'game.weapons.basic_laser',
@@ -46,7 +46,7 @@ const weapons = [
     bulletGif: bulletA,
   }),
 
-  // [1] Double canon
+  // [1] Double cannon
   new Weapon({
     name: 'Double canon',
     nameKey: 'game.weapons.double_cannon',
@@ -64,7 +64,7 @@ const weapons = [
     bulletGif: bulletB,
   }),
 
-  // [2] Cone de feu
+  // [2] Fire cone
   new Weapon({
     name: 'Cone de feu',
     nameKey: 'game.weapons.fire_cone',
@@ -82,9 +82,9 @@ const weapons = [
     bulletGif: bulletV,
   }),
 
-  // â”€â”€ Armes ennemies â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Enemy weapons ──────────────────────────────────────────
 
-  // [3] Tir ennemi basique (Soldat)
+  // [3] Basic enemy shot (Soldier)
   new Weapon({
     name: 'Tir ennemi basique',
     nameKey: 'game.weapons.enemy_basic',
@@ -102,7 +102,7 @@ const weapons = [
     bulletGif: bulletI,
   }),
 
-  // [4] Double tir ennemi (Tank)
+  // [4] Double enemy shot (Tank)
   new Weapon({
     name: 'Double tir ennemi',
     nameKey: 'game.weapons.enemy_double',
@@ -120,7 +120,7 @@ const weapons = [
     bulletGif: bulletK,
   }),
 
-  // [5] Cone ennemi (Boss)
+  // [5] Enemy cone (Boss)
   new Weapon({
     name: 'Cone du boss',
     nameKey: 'game.weapons.boss_cone',
@@ -138,7 +138,7 @@ const weapons = [
     bulletGif: bulletG,
   }),
 
-  // [6] Rafale rapide - cadence élevée, faible dégât
+  // [6] Rapid burst - high fire rate, low damage
   new Weapon({
     name: 'Rafale rapide',
     nameKey: 'game.weapons.rapid_burst',
@@ -156,7 +156,7 @@ const weapons = [
     bulletGif: bulletF,
   }),
 
-  // [7] Canon lourd - lent mais puissant
+  // [7] Heavy cannon - slow but powerful
   new Weapon({
     name: 'Canon lourd',
     nameKey: 'game.weapons.heavy_cannon',
@@ -174,7 +174,7 @@ const weapons = [
     bulletGif: bulletE,
   }),
 
-  // [8] Éventail large - 5 directions
+  // [8] Wide fan - 5 directions
   new Weapon({
     name: 'Eventail large',
     nameKey: 'game.weapons.fan_5dir',
@@ -192,9 +192,9 @@ const weapons = [
     bulletGif: bulletH,
   }),
 
-  // â”€â”€ Armes ennemies supplémentaires â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Additional enemy weapons ───────────────────────────────
 
-  // [9] Éclaireur rapide ennemi
+  // [9] Fast enemy scout
   new Weapon({
     name: 'Tir eclaireur',
     nameKey: 'game.weapons.enemy_scout',
@@ -212,7 +212,7 @@ const weapons = [
     bulletGif: bulletL,
   }),
 
-  // [10] Bombardier ennemi - tir en cône vers le bas
+  // [10] Enemy bomber - downward cone
   new Weapon({
     name: 'Tir bombardier',
     nameKey: 'game.weapons.enemy_bomber',
@@ -230,7 +230,7 @@ const weapons = [
     bulletGif: bulletJ,
   }),
 
-  // [11] Tireur d'élite ennemi - un gros tir précis
+  // [11] Enemy sniper - one big accurate shot
   new Weapon({
     name: 'Tir de precision',
     nameKey: 'game.weapons.enemy_sniper',
@@ -248,7 +248,7 @@ const weapons = [
     bulletGif: bulletE,
   }),
 
-  // [12] Tourelle rotative ennemi - salve tournante
+  // [12] Enemy rotating turret - spinning salvo
   new Weapon({
     name: 'Tourelle rotative',
     nameKey: 'game.weapons.enemy_turret',
@@ -264,7 +264,10 @@ const weapons = [
     rarity: 'epic',
     png: null,
     bulletGif: bulletF,
-  }), // OTHER PLAYER WEAPONS
+  }),
+
+  // ── Other player weapons ──────────────────────────────────
+
   // [13] Laser
   new Weapon({
     name: 'Laser',
@@ -281,7 +284,8 @@ const weapons = [
     rarity: 'rare',
     png: null,
     bulletGif: bulletLaser,
-  }),// [14] Gros canon
+  }),
+  // [14] Big cannon
   new Weapon({
     name: 'Gros canon',
     nameKey: 'game.weapons.big_cannon',
@@ -297,7 +301,8 @@ const weapons = [
     rarity: 'rare',
     png: null,
     bulletGif: bulletCannon,
-  }),// [15] Machine
+  }),
+  // [15] Machine gun
   new Weapon({
     name: 'Machine',
     nameKey: 'game.weapons.machine_gun',
@@ -314,7 +319,7 @@ const weapons = [
     png: null,
     bulletGif: bulletN,
   }),
-  // [16] Éventail large - 5 directions
+  // [16] Wide fan - 5 directions
   new Weapon({
     name: 'Eventail large',
     nameKey: 'game.weapons.fan_4dir',
@@ -331,7 +336,7 @@ const weapons = [
     png: null,
     bulletGif: bulletO,
   }),
-    // [17] Éventail large - 5 directions
+    // [17] Wide fan - 5 directions
   new Weapon({
     name: 'Eventail large',
     nameKey: 'game.weapons.fan_3dir',
@@ -348,7 +353,7 @@ const weapons = [
     png: null,
     bulletGif: bulletMachine,
   }),
-  // [18] Double canon
+  // [18] Double cannon
   new Weapon({
     name: 'Double canon bis',
     nameKey: 'game.weapons.double_cannon_bis',
@@ -399,7 +404,7 @@ const weapons = [
     png: null,
     bulletGif: bulletBig,
   }),
-   // [21] Champ de répulsion
+   // [21] Repulsion field
   new Weapon({
     name: 'Champ de répulsion',
     nameKey: 'game.weapons.repulsion_field',
@@ -433,7 +438,7 @@ const weapons = [
     png: null,
     bulletGif: bulletFire,
   }),
-    // [23] Basique rebond
+    // [23] Basic bounce
     new Weapon({
       name: 'Rebond simple',
       nameKey: 'game.weapons.bounce_shot',
@@ -451,7 +456,7 @@ const weapons = [
       bulletGif: bulletRoll,
       bounce: 2,
     }),
-    // [24] Basique heading
+    // [24] Basic homing
     new Weapon({
       name: 'Guidage simple',
       nameKey: 'game.weapons.homing_shot',
@@ -469,7 +474,7 @@ const weapons = [
       bulletGif: bulletStar,
       headed: true,
     }),
-    // [25] Basique heading
+    // [25] Machine-gun bazooka
     new Weapon({
       name: 'Bazooka mitrailleeur',
       nameKey: 'game.weapons.bazooka',

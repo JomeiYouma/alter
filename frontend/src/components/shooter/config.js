@@ -1,27 +1,27 @@
 /**
- * OPTIONS DE JEU — modifie ces valeurs (0 ou 1) pour changer le comportement.
+ * GAME OPTIONS: set these values (0 or 1) to change the behaviour.
  */
 
 /**
  * REPLACE_ALL_WEAPONS
- *  1 = quand on ramasse une arme de remplacement, ça remplace TOUTES les armes équipées.
- *  0 = ça ne remplace que la première arme (les autres restent).
+ *  1 = picking up a replacement weapon replaces ALL equipped weapons.
+ *  0 = it only replaces the first weapon (the others stay).
  */
 export const REPLACE_ALL_WEAPONS = 0
 
 /**
  * WEAPON_MODIFIERS_SHARED
- *  1 = les modificateurs d'arme (dégâts, cadence, taille…) sont partagés :
- *      quand on change d'arme, les modifs restent sur la table globale (persistent d'une arme à l'autre).
- *  0 = les modificateurs sont indépendants par arme :
- *      quand on change d'arme, les anciennes modifs sont perdues (l'arme reprend ses stats par défaut).
+ *  1 = weapon modifiers (damage, fire rate, size…) are shared:
+ *      they stay on the global table when the weapon changes (carried from one weapon to the next).
+ *  0 = modifiers are per weapon:
+ *      they are lost when the weapon changes (the weapon goes back to its default stats).
  */
 export const WEAPON_MODIFIERS_SHARED = 1
 
 /**
  * KEYBOARD_MOVEMENT
- *  1 = déplacement au clavier (Z/Q/S/D ou flèches directionnelles) + espace pour tirer.
- *  0 = déplacement à la souris (curseur) + clic pour tirer.
+ *  1 = keyboard movement (Z/Q/S/D or arrow keys) + space to shoot.
+ *  0 = mouse movement (cursor) + click to shoot.
  */
 export const KEYBOARD_MOVEMENT = 1
 if (typeof window !== 'undefined') {
@@ -30,7 +30,7 @@ if (typeof window !== 'undefined') {
 
 /**
  * BOUNCE_HEADED_APPLY_ALL_WEAPONS
- *  1 = les modules "rebond" et "guidage" s'appliquent à TOUTES les armes équipées simultanément.
- *  0 = ils s'appliquent à une seule arme au hasard (comportement original).
+ *  1 = the "bounce" and "homing" modules apply to ALL equipped weapons at once.
+ *  0 = they apply to one random weapon (original behaviour).
  */
 export const BOUNCE_HEADED_APPLY_ALL_WEAPONS = 0

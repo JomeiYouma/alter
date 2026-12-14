@@ -1,0 +1,20 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets: copy backend/.env.example to backend/.env
+.env
+.env.*
+!.env.example
+
+# Front-end dependencies and build output
+node_modules/
+frontend/dist/
+
+# Deployment archives
+*.zip
+
+# User uploads (served from the server, not versioned)
+backend/public/uploads/*

@@ -1,11 +1,11 @@
 /**
- * TYPES D'ENNEMIS - Blueprints d'ennemis
+ * ENEMY TYPES: enemy blueprints
  */
 import EnemyType from '../classes/EnemyType.js'
 import { enemyPngs } from './enemyPngs.js'
 
 const enemyTypes = [
-  // [0] Scout - petit et rapide
+  // [0] Scout - small and fast
   new EnemyType({
     movementSpeed: 100,
     shieldForce: 0,
@@ -22,7 +22,7 @@ const enemyTypes = [
       png: enemyPngs.punkmoto,
   }),
 
-  // [1] Soldat - moyen, zigzag
+  // [1] Soldier - medium, zigzag
   new EnemyType({
     movementSpeed: 65,
     shieldForce: 0,
@@ -39,7 +39,7 @@ const enemyTypes = [
       png: enemyPngs.armedcar,
   }),
 
-  // [2] Tank - lent, blinde
+  // [2] Tank - slow, armoured
   new EnemyType({
     movementSpeed: 40,
     shieldForce: 0 ,
@@ -56,7 +56,7 @@ const enemyTypes = [
       png: enemyPngs.tank,
   }),
 
-  // [3] Boss - gros, barre de vie
+  // [3] Boss - large, health bar
   new EnemyType({
     movementSpeed: 25,
     shieldForce: 0,
@@ -73,7 +73,7 @@ const enemyTypes = [
       png: enemyPngs.helicopter,
   }),
 
-  // [4] Éclaireur - rapide, rafale courte, zigzag serré
+  // [4] Scout rider - fast, short burst, tight zigzag
   new EnemyType({
     movementSpeed: 120,
     shieldForce: 0,
@@ -90,7 +90,7 @@ const enemyTypes = [
       png: enemyPngs.punkmoto,
   }),
 
-  // [5] Bombardier - lent, tir en cône, résistant
+  // [5] Bomber - slow, cone fire, tough
   new EnemyType({
     movementSpeed: 35,
     shieldForce: 0,
@@ -107,7 +107,7 @@ const enemyTypes = [
       png: enemyPngs.armedcar,
   }),
 
-  // [6] Sniper - immobile en haut, tir puissant
+  // [6] Sniper - static at the top, powerful shot
   new EnemyType({
     movementSpeed: 20,
     shieldForce: 0,
@@ -124,7 +124,7 @@ const enemyTypes = [
       png: enemyPngs.tank,
   }),
 
-  // [7] Tourelle - résistant, salve rotative
+  // [7] Turret - tough, rotating salvo
   new EnemyType({
     movementSpeed: 30,
     shieldForce: 0,

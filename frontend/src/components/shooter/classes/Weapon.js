@@ -1,21 +1,21 @@
 /**
- * Classe Weapon — Arme du joueur ou d'un ennemi.
+ * Weapon: a player or enemy weapon.
  *
- * Propriétés :
- *  - name             : Nom de l'arme
- *  - description      : Description de l'arme
- *  - damage           : Dégâts par balle
- *  - bulletShootRotation : Tableau de rotations des balles (ex: [0] = 1 balle droite,
- *                          [0, 0] = 2 balles droites, [-30, 30] = 2 balles en cône)
- *  - bulletsSize      : Taille des balles (rayon en px)
- *  - bulletsPerSalve  : Nombre de balles par salve
- *  - salveDuration    : Durée d'une salve (ms)
- *  - cooldownTime     : Temps de recharge entre deux salves (ms)
- *  - salveRotationStep: Rotation additionnelle par tir au sein d'une salve
- *                        (0 = toujours la même direction, 5 = +5° par tir)
- *  - rarity           : Rareté (ex: "common", "rare", "epic", "legendary")
- *  - png              : Chemin vers l'image de l'arme
- *  - bulletGif        : Chemin vers le GIF animé de la balle
+ * Properties:
+ *  - name                : weapon name
+ *  - description         : weapon description
+ *  - damage              : damage per bullet
+ *  - bulletShootRotation : bullet rotations (e.g. [0] = 1 straight bullet,
+ *                          [0, 0] = 2 straight bullets, [-30, 30] = 2 bullets in a cone)
+ *  - bulletsSize         : bullet size (radius in px)
+ *  - bulletsPerSalve     : bullets per salvo
+ *  - salveDuration       : salvo duration (ms)
+ *  - cooldownTime        : cooldown between two salvos (ms)
+ *  - salveRotationStep   : extra rotation per shot within a salvo
+ *                          (0 = always the same direction, 5 = +5° per shot)
+ *  - rarity              : rarity (e.g. "common", "rare", "epic", "legendary")
+ *  - png                 : path to the weapon image
+ *  - bulletGif           : path to the animated bullet GIF
  */
 export default class Weapon {
   constructor({
@@ -50,12 +50,12 @@ export default class Weapon {
     this.bounce = bounce
   }
 
-  /** Nombre de balles tirées simultanément (longueur du tableau de rotations). */
+  /** Number of bullets fired at once (length of the rotations array). */
   get bulletCount() {
     return this.bulletShootRotation.length
   }
 
-  /** DPS théorique (hors salve rotation). */
+  /** Theoretical DPS (ignoring salvo rotation). */
   get dps() {
     const cycleTime = (this.salveDuration + this.cooldownTime) / 1000
     if (cycleTime <= 0) return 0

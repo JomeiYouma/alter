@@ -1,6 +1,6 @@
 <?php
 
-// ── Chargement .env (fait tôt pour FRONT_URL / JWT_SECRET / SMTP) ───────────
+// ── Load .env (done early for FRONT_URL / JWT_SECRET / SMTP) ─────────────────
 $dotenvFile = __DIR__ . '/../.env';
 if (file_exists($dotenvFile)) {
     $lines = file($dotenvFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
@@ -13,8 +13,8 @@ if (file_exists($dotenvFile)) {
 }
 
 // ── CORS ──────────────────────────────────────────────────────────────────────
-// Dev : ports locaux habituels
-// Prod : domaine hardcodé + FRONT_URL depuis .env (double sécurité)
+// Dev: usual local ports
+// Prod: hardcoded domain + FRONT_URL from .env (belt and braces)
 $allowedOrigins = [
     'http://localhost:5173',
     'http://localhost:5174',
@@ -36,13 +36,12 @@ if ($frontUrl !== '') {
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
 if ($origin === '') {
-    // Requête same-origin (pas d'en-tête Origin) — on laisse passer sans CORS
+    // Same-origin request (no Origin header): let it through without CORS headers
 } elseif (in_array($origin, $allowedOrigins)) {
     header("Access-Control-Allow-Origin: $origin");
     header("Vary: Origin");
 } else {
-    // Origine non autorisée : on envoie quand même les headers pour éviter
-    // un crash silencieux, mais on peut logger si besoin
+    // Unknown origin: reject explicitly with a JSON body instead of failing silently
     http_response_code(403);
     echo json_encode(['error' => 'Origine non autorisée', 'origin' => $origin]);
     exit;
@@ -60,7 +59,7 @@ header("Content-Type: application/json; charset=UTF-8");
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-// ── Vérification JWT_SECRET obligatoire ───────────────────────────────────────
+// ── JWT_SECRET is mandatory ───────────────────────────────────────────────────
 if (empty($_ENV['JWT_SECRET'])) {
     http_response_code(500);
     echo json_encode(['error' => 'Configuration serveur manquante (JWT_SECRET)']);
@@ -71,18 +70,18 @@ use App\Router;
 
 $router = new Router();
 
-// Routes publiques (sans JWT)
+// Public routes (no JWT)
 $router->post('/api/register',        'App\Controllers\AuthController',     'register');
 $router->post('/api/login',           'App\Controllers\AuthController',     'login');
 $router->post('/api/forgot-password', 'App\Controllers\PasswordController', 'forgotPassword');
 $router->post('/api/reset-password',  'App\Controllers\PasswordController', 'resetPassword');
 
-// Routes produits publiques
+// Public product routes
 $router->get('/api/produits', 'App\Controllers\ProduitsController', 'index');
 $router->get('/api/produit',  'App\Controllers\ProduitsController', 'show');
 $router->get('/api/produit/variants', 'App\Controllers\ProduitsController', 'getVariants');
 
-// Routes protégées (JWT requis — vérifié dans chaque controller)
+// Protected routes (JWT required, checked in each controller)
 $router->post('/api/change-password',   'App\Controllers\AuthController',      'changePassword');
 $router->get('/api/profil',             'App\Controllers\AuthController',      'getProfil');
 $router->post('/api/profil/update',     'App\Controllers\AuthController',      'updateProfil');
@@ -90,16 +89,16 @@ $router->post('/api/reservations',      'App\Controllers\ReservationController',
 $router->get('/api/reservations',       'App\Controllers\ReservationController','index');
 $router->post('/api/reservations/cancel','App\Controllers\ReservationController','cancel');
 
-// Routes commandes produits (token ou guest_email)
+// Shop order routes (token or guest_email)
 $router->post('/api/commandes', 'App\Controllers\CommandeController', 'create');
 $router->get('/api/commandes',  'App\Controllers\CommandeController', 'index');
 
-// Routes admin (JWT + rôle admin — vérifié dans chaque controller)
+// Admin routes (JWT + admin role, checked in each controller)
 $router->get('/api/users',         'App\Controllers\UserController', 'index');
 $router->post('/api/users/role',   'App\Controllers\UserController', 'updateRole');
 $router->post('/api/users/delete', 'App\Controllers\UserController', 'delete');
 
-// Route disponibilités
+// Time-slot availability
 $router->get('/api/disponibilites', 'App\Controllers\DisponibilitesController', 'getDisponibilites');
 
 // Ping

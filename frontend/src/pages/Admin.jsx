@@ -162,7 +162,7 @@ export default function Admin() {
               </div>
             )}
 
-            {/* Réservations */}
+            {/* Reservations */}
             {activeTab === 'reservations' && (
               <div className="admin-section">
                 <h2>{t('admin.all_reservations')}</h2>
@@ -210,7 +210,7 @@ export default function Admin() {
               </div>
             )}
 
-            {/* Utilisateurs */}
+            {/* Users */}
             {activeTab === 'users' && (
               <div className="admin-section">
                 <h2>{t('admin.all_users')}</h2>

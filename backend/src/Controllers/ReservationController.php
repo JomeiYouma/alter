@@ -183,7 +183,7 @@ class ReservationController extends Controller {
             $mail->Body    = $this->buildReservationEmailBody($ref, $toEmail, $date, $time, $places, $billets, $totalPrix);
             $mail->send();
         } catch (Exception $e) {
-            error_log("Erreur mail confirmation réservation : " . $mail->ErrorInfo);
+            error_log("Reservation confirmation mail error: " . $mail->ErrorInfo);
         }
     }
 
@@ -279,7 +279,7 @@ class ReservationController extends Controller {
             </div>";
             $mail->send();
         } catch (Exception $e) {
-            error_log("Erreur mail annulation : " . $mail->ErrorInfo);
+            error_log("Cancellation mail error: " . $mail->ErrorInfo);
         }
     }
 }

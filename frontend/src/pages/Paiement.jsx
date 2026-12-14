@@ -55,7 +55,7 @@ export default function Paiement() {
     if (token) headers["Authorization"] = `Bearer ${token}`;
 
     try {
-      // â”€â”€ 1. Billets â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ── 1. Tickets ─────────────────────────────────────────────────────
       const billetItems = panier.filter(item => item.type !== 'produit');
       for (const item of billetItems) {
         const res = await fetch(`${API}/api/reservations`, {
@@ -78,7 +78,7 @@ export default function Paiement() {
         }
       }
 
-      // â”€â”€ 2. Produits â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ── 2. Products ───────────────────────────────────────────────────
       const produitItems = panier.filter(item => item.type === 'produit');
       if (produitItems.length > 0) {
         const res = await fetch(`${API}/api/commandes`, {
@@ -100,7 +100,7 @@ export default function Paiement() {
         }
       }
 
-      // â”€â”€ 3. Nettoyage & redirection â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ── 3. Clean-up & redirect ─────────────────────────────────────────
       localStorage.removeItem("panier");
       localStorage.removeItem("guest_email");
       localStorage.setItem("email_confirmation_simulee", "1");

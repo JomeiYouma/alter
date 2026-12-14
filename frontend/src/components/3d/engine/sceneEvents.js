@@ -1,5 +1,5 @@
 // ============================================================
-// PONT REACT ↔ THREE.JS via CustomEvents
+// REACT ↔ THREE.JS BRIDGE via CustomEvents
 // ============================================================
 
 export const SceneEvents = {
@@ -8,7 +8,7 @@ export const SceneEvents = {
   goTo:   (preset) => window.dispatchEvent(
     new CustomEvent('scene:goto', { detail: { preset } })
   ),
-  /** Remet la scène dans l'état initial (caméra A, route arrêtée) */
+  /** Reset the scene to its initial state (camera A, road stopped) */
   reset:  () => window.dispatchEvent(new CustomEvent('scene:reset')),
   ready:  () => window.dispatchEvent(new CustomEvent('scene:ready')),
   onReady:(cb) => window.addEventListener('scene:ready', cb, { once: true }),

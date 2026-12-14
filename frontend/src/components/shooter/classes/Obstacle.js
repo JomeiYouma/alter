@@ -1,15 +1,15 @@
 /**
- * Classe Obstacle — Objet statique ou dérivant sur le terrain.
+ * Obstacle: static or drifting object on the field.
  *
- * Propriétés :
+ * Properties:
  *  - destructionType : "breakThrough" | "passThrough"
- *      • breakThrough → peut être détruit
- *      • passThrough  → traversable (pas de casse)
- *  - damage          : Dégâts infligés au contact
- *  - rarity          : Rareté ("common", "rare", "epic", "legendary")
- *  - png             : { full, damaged, destroyed } — chemins vers les sprites
- *  - width           : Largeur (px)
- *  - height          : Hauteur (px)
+ *      • breakThrough → can be destroyed
+ *      • passThrough  → cannot be destroyed, bullets pass through
+ *  - damage          : damage dealt on contact
+ *  - rarity          : rarity ("common", "rare", "epic", "legendary")
+ *  - png             : { full, damaged, destroyed }, sprite paths
+ *  - width           : width (px)
+ *  - height          : height (px)
  */
 export default class Obstacle {
   /** @type {"breakThrough"|"passThrough"} */

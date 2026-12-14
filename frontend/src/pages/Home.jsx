@@ -247,7 +247,7 @@ export default function Home() {
       {isIdle && (
         <div className="home__hero">
 
-          {/* Logo seul dans son wrapper */}
+          {/* Logo alone in its wrapper */}
           <div className="home__logo-wrap">
             <img
               src={logoAlter}
@@ -257,7 +257,7 @@ export default function Home() {
             />
           </div>
 
-          {/* Tagline + infos expo en flux normal sous le logo */}
+          {/* Tagline + exhibition info in normal flow below the logo */}
           <div className="home__text-block">
             <p className="home__tagline">
               {t('home.tagline', "Comment décrire une société en observant sa technologie ?")}
@@ -265,9 +265,9 @@ export default function Home() {
             <p className="home__expo-info">
               <span className="home__expo-name">{t('home.expo_name', "Exposition Akira")}</span>
               <span className="home__expo-sep">·</span>
-              {t('home.date', "Ã€ partir du 25 mars")}
+              {t('home.date', "À partir du 25 mars")}
               <span className="home__expo-sep">·</span>
-              {t('home.time', "Tous les jours · 9hâ€“19h")}
+              {t('home.time', "Tous les jours · 9h–19h")}
             </p>
           </div>
 

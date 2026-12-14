@@ -1,10 +1,10 @@
 // ============================================================
-// MODULE : SKYLINE (deux plans de fond fixes)
+// MODULE: SKYLINE (fixed background planes)
 //
-// - horizonMesh  : face à la route (axe Z négatif)
-// - lateralMesh  : fond latéral gauche, le long de Z
+// - horizonMesh: facing the road (negative Z axis)
+// - lateralMesh: left side backdrop, along Z
 //
-// Aucune mise à jour par frame — les deux planes sont statiques.
+// No per-frame update: the planes are static.
 // ============================================================
 
 import * as THREE from 'three';
@@ -13,13 +13,13 @@ import { CONFIG } from './config.js';
 
 const cfg = CONFIG.skyline;
 
-// ── Matériau factory ──────────────────────────────────────────────────────────
+// ── Material factory ──────────────────────────────────────────────────────────
 
 function makePlane(texturePath, width, height, opacity) {
   const mat = new THREE.MeshBasicMaterial({
     transparent: opacity < 1.0,
     opacity,
-    depthWrite:  false, // pas d'artefacts z-fighting avec les bâtiments
+    depthWrite:  false, // no z-fighting artefacts with the buildings
     side:        THREE.FrontSide,
   });
 
@@ -34,8 +34,8 @@ function makePlane(texturePath, width, height, opacity) {
 }
 
 // ── Plane horizon ─────────────────────────────────────────────────────────────
-// Placé loin en Z négatif, face à la caméra (rotation Y = π car la caméra
-// regarde vers Z négatif et un plane non-rotaté fait face à Z positif).
+// Placed far along negative Z, facing the camera (rotation Y = π because the
+// camera looks towards negative Z and an unrotated plane faces positive Z).
 
 const horizonMesh = makePlane(
   cfg.horizon.texturePath,
@@ -45,16 +45,16 @@ const horizonMesh = makePlane(
 );
 horizonMesh.rotation.y = Math.PI;
 horizonMesh.position.set(
-  cfg.horizon.positionX,  // centré sur la route
-  cfg.horizon.positionY,  // hauteur de l'horizon
-  cfg.horizon.positionZ   // loin devant (valeur négative, ex: -80)
+  cfg.horizon.positionX,  // centred on the road
+  cfg.horizon.positionY,  // horizon height
+  cfg.horizon.positionZ   // far ahead (negative value, e.g. -80)
 );
 scene.add(horizonMesh);
 
-// ── Plane latéral gauche ──────────────────────────────────────────────────────
-// Perpendiculaire à la route, face vers l'intérieur (vers X positif).
-// rotation Y = +π/2 → face vers la droite (vers la route).
-// Si l'image est à l'envers, passer à -Math.PI / 2.
+// ── Left side plane ───────────────────────────────────────────────────────────
+// Perpendicular to the road, facing inwards (towards positive X).
+// rotation Y = +π/2 → faces right (towards the road).
+// If the image is mirrored, use -Math.PI / 2.
 
 const lateralMesh = makePlane(
   cfg.lateral.texturePath,
@@ -64,22 +64,22 @@ const lateralMesh = makePlane(
 );
 lateralMesh.rotation.y = -Math.PI / 2;
 lateralMesh.position.set(
-  cfg.lateral.positionX,  // derrière la 2e rangée bg gauche
+  cfg.lateral.positionX,  // behind the second left bg row
   cfg.lateral.positionY,
-  cfg.lateral.positionZ   // centré en Z, ex: -20
+  cfg.lateral.positionZ   // centred in Z, e.g. -20
 );
 scene.add(lateralMesh);
 
-// ── Plane latéral droit (miroir de l'horizon, côté opposé) ───────────────────
+// ── Right side plane (mirror of the horizon, opposite side) ─────────────────
 const lateralRightMesh = makePlane(
-  cfg.horizon.texturePath,   // même image que l'horizon
+  cfg.horizon.texturePath,   // same image as the horizon
   cfg.lateral.width,
   cfg.lateral.height,
   cfg.lateral.opacity
 );
-lateralRightMesh.rotation.y = Math.PI / 2;  // face vers la gauche (vers la route)
+lateralRightMesh.rotation.y = Math.PI / 2;  // faces left (towards the road)
 lateralRightMesh.position.set(
-  -cfg.lateral.positionX,    // symétrique en X par rapport au lateral gauche
+  -cfg.lateral.positionX,    // mirrored in X from the left plane
   cfg.lateral.positionY,
   cfg.lateral.positionZ
 );

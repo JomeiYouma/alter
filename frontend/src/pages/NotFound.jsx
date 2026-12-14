@@ -12,7 +12,7 @@ export default function NotFound() {
   const glitchRef = useRef(null);
 
   useEffect(() => {
-    // Glitch aléatoire sur le "404"
+    // Random glitch on the "404"
     const interval = setInterval(() => {
       if (glitchRef.current) {
         glitchRef.current.classList.add('glitch-active');
@@ -37,12 +37,12 @@ export default function NotFound() {
         <div className="glow glow-top-left"></div>
         <div className="glow glow-bottom-right"></div>
 
-        {/* Lignes de scan animées */}
+        {/* Animated scan lines */}
         <div className="scanlines" aria-hidden="true"></div>
 
         <div className="notfound-content">
 
-          {/* Bloc 404 glitch */}
+          {/* 404 glitch block */}
           <div className="notfound-code-block">
             <span className="notfound-label">ERREUR</span>
             <h1 className="notfound-code" ref={glitchRef} data-text="404">
@@ -70,7 +70,7 @@ export default function NotFound() {
             </button>
           </div>
 
-          {/* Liens rapides */}
+          {/* Quick links */}
           <div className="notfound-links">
             <span className="notfound-links-label">PAGES DISPONIBLES</span>
             <div className="notfound-links-list">

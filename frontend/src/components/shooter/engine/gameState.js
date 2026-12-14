@@ -1,6 +1,6 @@
 import Player from '../classes/Player.js'
 import { world1 } from '../data/index.js'
-import { STATE, createStars, clamp } from './constants.js'
+import { STATE } from './constants.js'
 import { resetWeapons, fireWeapon, fireEnemyWeapons } from './weapons.js'
 import { spawnEnemies, spawnItems, spawnObstacles, queueObstacleRespawn } from './spawners.js'
 import { movePlayer, moveEnemies, handleCollisions } from './physics.js'
@@ -52,7 +52,7 @@ export function buildGameState(width, height) {
     obstaclesSpawnedThisLevel: 0,
     weaponStates: new Map(),
     enemyBullets: [],
-    obstacleRespawnQueue: [], // { timer } obstacles attendant de respawn
+    obstacleRespawnQueue: [], // { timer } obstacles waiting to respawn
 
     itemPickedUp: null,
     itemPickedUpTimer: 0,
@@ -71,8 +71,8 @@ export function buildGameState(width, height) {
     turboTime: player.turboBars * player.turboBarDuration,
 
     deathEffects: [],
-    trail: [],         // afterimages du joueur
-    trailSpawnTimer: 0, // temps depuis le dernier point de traînée
+    trail: [],         // player afterimages
+    trailSpawnTimer: 0, // time since the last trail point
 
     roadOffsetY: 0,
     hasShownControls: false,
@@ -246,7 +246,7 @@ export function update(G, dtMs, bounds) {
     .map((obs) => ({ ...obs, y: obs.y + obs.speed * dt }))
     .filter((obs) => {
       if (obs.y < height + 60) return true
-      queueObstacleRespawn(g)  // sorti par le bas → respawn dans 2s
+      queueObstacleRespawn(g)  // left through the bottom → respawn in 2 s
       return false
     })
 
@@ -265,13 +265,13 @@ export function update(G, dtMs, bounds) {
     .filter((fx) => fx.timer > 0)
 
   // Player horizontal direction (for sprite selection)
-  // En mode clavier, playerDirX est déjà mis à jour dans movePlayer via g.playerVx
+  // In keyboard mode, playerDirX is already set in movePlayer from g.playerVx
   if (!KEYBOARD_MOVEMENT) g.playerDirX = g.mouseX - g.player.x
 
-  // Trail afterimages (uniquement quand la moto avance)
-  const TRAIL_INTERVAL = 0.035  // nouveau point toutes les 35ms
-  const TRAIL_LIFE     = 0.30   // chaque point dure 0.3s
-  const TRAIL_MIN_SPEED = 0.95  // uniquement à vitesse max
+  // Trail afterimages (only while the motorcycle moves forward)
+  const TRAIL_INTERVAL = 0.035  // new point every 35 ms
+  const TRAIL_LIFE     = 0.30   // each point lasts 0.3 s
+  const TRAIL_MIN_SPEED = 0.95  // only at top speed
   if (g.playerSpeedPct >= TRAIL_MIN_SPEED) {
     g.trailSpawnTimer += dt
     if (g.trailSpawnTimer >= TRAIL_INTERVAL) {

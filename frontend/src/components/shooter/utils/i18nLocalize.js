@@ -1,9 +1,9 @@
 import i18next from '../../../i18n.js'
 
 /**
- * Résout le nom traduit d'un item, arme, ennemi ou monde.
- * Utilise nameKey si disponible, sinon fallback sur name.
- * @param {object} obj — instance avec { nameKey?, name }
+ * Resolve the translated name of an item, weapon, enemy or world.
+ * Uses nameKey when available, otherwise falls back to name.
+ * @param {object} obj instance with { nameKey?, name }
  * @returns {string}
  */
 export function getLocalizedName(obj) {
@@ -12,9 +12,9 @@ export function getLocalizedName(obj) {
 }
 
 /**
- * Résout la description traduite d'un item ou arme.
- * Utilise descriptionKey si disponible, sinon fallback sur description.
- * @param {object} obj — instance avec { descriptionKey?, description }
+ * Resolve the translated description of an item or weapon.
+ * Uses descriptionKey when available, otherwise falls back to description.
+ * @param {object} obj instance with { descriptionKey?, description }
  * @returns {string}
  */
 export function getLocalizedDescription(obj) {

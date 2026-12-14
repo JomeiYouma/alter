@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './css/Panier.css';
 
-// Regroupe les billets d'un item par type â†’ [{ type, qte, prixUnit }]
+// Group an item's tickets by type → [{ type, qte, prixUnit }]
 function groupBillets(billets) {
   const acc = {};
   for (const b of billets) {
@@ -46,7 +46,7 @@ export default function Panier() {
     window.dispatchEvent(new Event("panierUpdated"));
   };
 
-  // Supprime par id + type pour éviter toute collision entre produits et billets
+  // Remove by id + type so products and tickets never collide
   const removeItem = (id, type) => {
     syncPanier(panier.filter(item => !(item.id === id && item.type === type)));
   };
@@ -75,7 +75,7 @@ export default function Panier() {
     return acc + parseFloat(item.prix);
   }, 0);
 
-  // Nombre total d'articles (unités, pas lignes)
+  // Total number of articles (units, not lines)
   const totalArticles = panier.reduce((acc, item) => {
     if (item.type === 'produit') return acc + (item.quantite || 1);
     return acc + (item.places || 1);
@@ -150,7 +150,7 @@ export default function Panier() {
         </div>
       </main>
 
-      {/* â”€â”€ Modal auth / invité â”€â”€ */}
+      {/* ── Auth / guest modal ── */}
       {showAuth && (
         <div className="modal-overlay">
           <div className="modal-auth">
@@ -215,7 +215,7 @@ export default function Panier() {
         </div>
       )}
 
-      {/* â”€â”€ Modal CGV â”€â”€ */}
+      {/* ── Terms of sale modal ── */}
       {showCGV && (
         <div className="modal-overlay">
           <div className="modal-cgv">
@@ -242,7 +242,7 @@ export default function Panier() {
   );
 }
 
-// â”€â”€ Ligne PRODUIT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── PRODUCT row ───────────────────────────────────────────────────────────
 function RowProduit({ item, onUpdate, onRemove, t }) {
   const qty   = item.quantite || 1;
   const total = (parseFloat(item.prix) * qty).toFixed(2);
@@ -278,7 +278,7 @@ function RowProduit({ item, onUpdate, onRemove, t }) {
   );
 }
 
-// â”€â”€ Ligne BILLET â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── TICKET row ────────────────────────────────────────────────────────────
 function RowBillet({ item, onRemove, t }) {
   const LABEL_BILLET = getLabelBillet(t);
   const grouped = item.billets && item.billets.length > 0

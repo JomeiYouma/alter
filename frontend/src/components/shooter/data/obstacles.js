@@ -1,8 +1,8 @@
 /**
- * OBSTACLES - 2 types distincts
+ * OBSTACLES: two kinds
  *
- * breakThrough = cassable par les balles, inflige des degats au contact
- * passThrough  = incassable, inflige des degats au contact, les balles passent a travers
+ * breakThrough = destroyed by bullets, deals damage on contact
+ * passThrough  = indestructible, deals damage on contact, bullets pass through
  */
 import Obstacle from '../classes/Obstacle.js'
 
@@ -17,7 +17,7 @@ import bDestroyed from '../assets/obstacles/breakable/b_destroyed.png'
 import wallFull from '../assets/obstacles/unbreakable/wall_full.png'
 
 const obstacles = [
-  // [0] Asteroide - breakThrough (cassable, degats au contact)
+  // [0] Asteroid - breakThrough (breakable, contact damage)
   new Obstacle({
     destructionType: 'breakThrough',
     damage: 2,
@@ -30,7 +30,7 @@ const obstacles = [
     height: 40,
   }),
 
-  // [1] Mine spatiale - passThrough (incassable, degats au contact)
+  // [1] Space mine - passThrough (indestructible, contact damage)
   new Obstacle({
     destructionType: 'passThrough',
     damage: 3,

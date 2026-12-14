@@ -1,5 +1,5 @@
 // ============================================================
-// MODULE : DÉFILEMENT (scroll / accélération)
+// MODULE: SCROLLING (scroll / acceleration)
 // ============================================================
 
 import * as THREE from 'three';
@@ -70,16 +70,16 @@ export function requestStop() {
   startCameraTravel('c');
 }
 
-/** Remet la scène dans l'état initial : stop immédiat + caméra A */
+/** Reset the scene to its initial state: immediate stop + camera A */
 export function requestReset() {
-  // Annuler tout travel en cours
+  // Cancel any travel in progress
   if (cameraTravel.active) {
     cameraTravel.active     = false;
     cameraTravel.onComplete = null;
   }
   resetAccelerationSteps(0);
   scrollAnimation.state = 'idleA';
-  // Appliquer immédiatement le preset A sans interpolation
+  // Apply preset A immediately, without interpolation
   applyCameraPreset('a');
 }
 
@@ -100,14 +100,14 @@ export function updateScroll(deltaMs) {
 
   const delta = scrollAnimation.speed * frameScale;
 
-  // Toujours appeler updateBuildings pour maintenir la visibilité à jour
+  // Always call updateBuildings so visibility stays up to date
   updateBuildings(delta);
 
   if (delta <= 0) return;
   updateRoadSegments(delta);
 }
 
-// ── Écoute des CustomEvents depuis React ──────────────────────────────────────
+// ── Listen to CustomEvents from React ─────────────────────────────────────────
 
 window.addEventListener('scene:start', () => requestStart());
 window.addEventListener('scene:stop',  () => requestStop());

@@ -1,9 +1,9 @@
 /**
  * ═══════════════════════════════════════════════════════════════
- *  MONDE 1  —  Suite de niveaux du premier monde
+ *  WORLD 1: the level sequence of the first world
  * ═══════════════════════════════════════════════════════════════
  *
- *  Pour les enemies : `type` = index dans enemyTypes.js
+ *  For enemies: `type` = index in enemyTypes.js
  */
 import Level from '../classes/Level.js'
 import World from '../classes/World.js'
@@ -12,7 +12,7 @@ const world1 = new World({
   name: 'Monde 1 — Fuite vers la base',
   nameKey: 'world.world1_name',
   levels: [
-    // ── Niveau 1 : Échauffement ──────────────────────────────
+    // ── Level 1: Warm-up ─────────────────────────────────────
     new Level({
       levelNo: 1,
       type: 'attack',
@@ -28,7 +28,7 @@ const world1 = new World({
       rarity: 'common',
     }),
 
-    // ── Niveau 2 : Premiers soldats ─────────────────────────
+    // ── Level 2: First soldiers ─────────────────────────────
     new Level({
       levelNo: 2,
       type: 'attack',
@@ -46,7 +46,7 @@ const world1 = new World({
       rarity: 'common',
     }),
 
-    // ── Niveau 3 : Bonus ─────────────────────────────────────
+    // ── Level 3: Bonus ───────────────────────────────────────
     new Level({
       levelNo: 3,
       type: 'bonus',
@@ -56,7 +56,7 @@ const world1 = new World({
       rarity: 'rare',
     }),
 
-    // ── Niveau 4 : Éclaireurs & soldats ─────────────────────
+    // ── Level 4: Scouts & soldiers ──────────────────────────
     new Level({
       levelNo: 4,
       type: 'attack',
@@ -75,7 +75,7 @@ const world1 = new World({
       rarity: 'common',
     }),
 
-    // ── Niveau 5 : Assaut mixte ─────────────────────────────
+    // ── Level 5: Mixed assault ──────────────────────────────
     new Level({
       levelNo: 5,
       type: 'attack',
@@ -94,7 +94,7 @@ const world1 = new World({
       rarity: 'rare',
     }),
 
-    // ── Niveau 6 : Snipers & bombardiers ────────────────────
+    // ── Level 6: Snipers & bombers ──────────────────────────
     new Level({
       levelNo: 6,
       type: 'attack',
@@ -114,7 +114,7 @@ const world1 = new World({
       rarity: 'rare',
     }),
 
-    // ── Niveau 7 : Bonus ─────────────────────────────────────
+    // ── Level 7: Bonus ───────────────────────────────────────
     new Level({
       levelNo: 7,
       type: 'bonus',
@@ -124,7 +124,7 @@ const world1 = new World({
       rarity: 'epic',
     }),
 
-    // ── Niveau 8 : Tourelles & tanks ────────────────────────
+    // ── Level 8: Turrets & tanks ────────────────────────────
     new Level({
       levelNo: 8,
       type: 'attack',
@@ -144,7 +144,7 @@ const world1 = new World({
       rarity: 'rare',
     }),
 
-    // ── Niveau 9 : Chaos total ──────────────────────────────
+    // ── Level 9: Total chaos ────────────────────────────────
     new Level({
       levelNo: 9,
       type: 'attack',
@@ -168,7 +168,7 @@ const world1 = new World({
       rarity: 'epic',
     }),
 
-    // ── Niveau 10 : Boss ─────────────────────────────────────
+    // ── Level 10: Boss ───────────────────────────────────────
     new Level({
       levelNo: 10,
       type: 'boss',

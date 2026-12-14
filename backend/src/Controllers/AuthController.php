@@ -50,7 +50,7 @@ class AuthController extends Controller {
         $email = strtolower(trim($data['email']));
         $user  = $this->userModel->findByEmail($email);
 
-        // Hash factice pour éviter le timing attack si l'email est inconnu
+        // Dummy hash so an unknown email takes as long as a wrong password (timing attack)
         $hashToVerify = $user ? $user['password'] : '$2y$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012345';
         $passwordOk   = password_verify($data['password'], $hashToVerify);
 

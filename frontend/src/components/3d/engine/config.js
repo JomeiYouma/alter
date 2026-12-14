@@ -1,5 +1,5 @@
 // ============================================================
-// CONFIGURATION GLOBALE
+// GLOBAL CONFIGURATION
 // ============================================================
 
 export const CONFIG = {
@@ -8,22 +8,22 @@ export const CONFIG = {
     texturePath: '/textures/auramgl.png',
     positionX:   -2,
     positionY:    22.3,
-    positionZ:    80,   // ← positif : devant la caméra (qui regarde vers Z+)
+    positionZ:    80,   // positive: in front of the camera (which looks towards Z+)
     width:        70,
     height:       45,
     opacity:      1.0,
   },
   lateral: {
     texturePath: '/textures/lateral.png',
-    positionX:   5,  // derrière la 2e rangée bg gauche
+    positionX:   5,  // behind the second left bg row
     positionY:    2,
-    positionZ:    0,   // ← positif aussi
+    positionZ:    0,   // positive as well
     width:        20,
     height:       5,
     opacity:      0.9,
   },
 },
-  // ── Caméra ───────────────────────────────────────────────────────────────────
+  // ── Camera ───────────────────────────────────────────────────────────────────
   camera: {
     fov: 50,
     nearClip: 0.01,
@@ -33,7 +33,7 @@ export const CONFIG = {
     mouseRotateSpeed: 0.003,
     mousePanSpeed: 0.005,
     keyboardMoveSpeed: 0.02,
-    /** Vitesse de zoom SHIFT+scroll (déplacement physique avant/arrière) */
+    /** SHIFT+scroll zoom speed (physical forward/backward move) */
     shiftScrollSpeed: 0.3,
     presets: {
       a: {
@@ -51,33 +51,33 @@ export const CONFIG = {
     },
   },
 
-  // ── Route ────────────────────────────────────────────────────────────────────
+  // ── Road ─────────────────────────────────────────────────────────────────────
   road: {
     /**
-     * Fichier GLB du segment de route (un carreau carré).
-     * null → fallback geometry Three.js.
+     * GLB/glTF file for one road segment (a square tile).
+     * null → Three.js fallback geometry.
      */
     glbPath: "/source/new_road.gltf",
 
-    /** Longueur Z d'un segment (doit correspondre à la taille du GLB). */
+    /** Z length of a segment (must match the GLB size). */
     segmentLength: 2,
 
-    /** Largeur d'une voie. */
+    /** Lane width. */
     laneWidth: 0.35,
 
-    /** Espacement entre les bords intérieurs des deux voies. */
+    /** Gap between the inner edges of the two lanes. */
     laneGap: 0.05,
 
-    /** Décalage X du centre de la chaussée complète. */
+    /** X offset of the centre of the whole roadway. */
     centerOffsetX: -0.225,
 
-    /** Léger offset Y anti z-fighting. */
+    /** Small Y offset against z-fighting. */
     overlayY: 0.012,
 
-    /** Nombre de segments visibles simultanément. */
+    /** Number of segments visible at once. */
     segmentCount: 25,
 
-    /** Répétition de la texture route1.png sur le plane (x = largeur, y = longueur) */
+    /** Road texture repeat on the plane (x = width, y = length) */
     textureRepeat: { x: 1, y: 1 },
 
     // ── Fallback geometry ──────────────────────────────────────────────────
@@ -90,29 +90,29 @@ export const CONFIG = {
     },
   },
 
-  // ── Bâtiments ────────────────────────────────────────────────────────────────
+  // ── Sidewalk & buildings ──────────────────────────────────────────────────────────
   sidewalk: {
-    /** Couleur du trottoir */
+    /** Sidewalk colour */
     color: 0x444444,
-    /** Largeur de chaque trottoir (de chaque côté) */
+    /** Width of each sidewalk (on each side) */
     width: 6,
-    /** Hauteur du trottoir */
+    /** Sidewalk height */
     height: 0.03,
-    /** Légèrement en dessous de la route */
+    /** Slightly below the road */
     offsetY: -0.01,
   },
 
   buildings: {
     fog: {
-    start: 20,   // distance où le fondu commence (ajustez selon votre scène)
-    end:   40,   // distance où l'immeuble est totalement transparent
-    color: 0x000000, // noir = fond de votre skybox
+    start: 20,   // distance where the fade starts
+    end:   40,   // distance where a building is fully transparent
+    color: 0x000000, // black = skybox background
   },
     background: {
-      rowOffsetX: 0.8, // distance X en plus vers l'extérieur vs foreground
-      scaleMult: 2, // 2x plus grands
-      poolSize: 8, // moins de slots (foreground en a ~15-20)
-      spacingFixed: 6, // espacement plus grand → moins denses
+      rowOffsetX: 0.8, // extra X distance outwards compared to the foreground row
+      scaleMult: 2, // twice as large
+      poolSize: 8, // fewer slots (foreground has ~15-20)
+      spacingFixed: 6, // wider spacing → sparser
       spacingRandom: false,
       spacingMin: 5,
       spacingMax: 10,
@@ -120,8 +120,8 @@ export const CONFIG = {
       spawnRight: true,
     },
     /**
-     * Liste des chemins GLB disponibles pour les bâtiments.
-     * [] → uniquement fallback geometry.
+     * GLB paths available for buildings.
+     * [] → fallback geometry only.
      */
     glbPaths: [
       "/source/bat1.glb",
@@ -138,29 +138,29 @@ export const CONFIG = {
       "/source/bat13.glb",
     ],
 
-    /** Taille cible (dimension max) appliquée à chaque bâtiment. */
+    /** Target size (largest dimension) applied to each building. */
     targetSize: 2,
 
-    /** Distance fixe entre deux bâtiments successifs sur un même côté.
-     *  Ignoré si spacingRandom = true. */
+    /** Fixed distance between two consecutive buildings on the same side.
+     *  Ignored when spacingRandom = true. */
     spacingFixed: 4,
 
-    /** Si true, espace entre bâtiments = aléatoire dans [spacingMin, spacingMax]. */
+    /** When true, spacing is random within [spacingMin, spacingMax]. */
     spacingRandom: true,
     spacingMin: 1,
     spacingMax: 2.5,
 
-    /** Décalage X depuis le bord extérieur de la chaussée. */
+    /** X offset from the outer edge of the roadway. */
     sideOffsetX: 0.8,
 
-    /** Offset Y après la pose au sol automatique. */
+    /** Y offset applied after automatic grounding. */
     heightOffset: 0.0,
 
-    /** Activer la génération côté gauche / droit */
+    /** Enable spawning on the left / right side */
     spawnLeft: true,
     spawnRight: true,
 
-    /** Nombre max de bâtiments actifs en scène par côté. */
+    /** Max number of active buildings per side. */
     poolSize: 15,
 
     // ── Fallback geometry ──────────────────────────────────────────────────
@@ -175,8 +175,8 @@ export const CONFIG = {
     },
   },
 
-  /** Seuil rotation Y caméra (radians, valeur brute HUD) :
-   *  les bâtiments côté droit sont masqués si camera.rotation.y > seuil. */
+  /** Camera Y rotation threshold (radians, raw HUD value):
+   *  right-side buildings are hidden when camera.rotation.y > threshold. */
  buildingRightHideThresholdRad: -2.20,
 
   // ── Scroll ───────────────────────────────────────────────────────────────────
@@ -194,7 +194,7 @@ export const CONFIG = {
 
   // ── Moto ─────────────────────────────────────────────────────────────────────
   moto: {
-    /** Rayon des roues (unités scène) — ajuster si la rotation est trop rapide/lente. */
+    /** Wheel radius (scene units); adjust if the rotation looks too fast or too slow. */
     wheelRadius: 0.05,
     targetSize: 0.35,
     wheelGroundOffset: 0.007,
