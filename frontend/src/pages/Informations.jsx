@@ -15,7 +15,7 @@ export default function Informations() {
         <Navbar />
       </div>
 
-      {/* â”€â”€ Hero â”€â”€ */}
+      {/* ── Hero ── */}
       <section className="info-hero">
         <h1 className="info-hero-title">ALTER</h1>
         <p className="info-hero-expo">{t('informations.hero_subtitle', "EXPOSITION ALTER : Akira")}</p>
@@ -25,10 +25,10 @@ export default function Informations() {
         <a href="/reservation/billets" className="info-hero-btn">{t('informations.decouvrir', "DÉCOUVRIR")}</a>
       </section>
 
-      {/* â”€â”€ Contenu principal â”€â”€ */}
+      {/* ── Main content ── */}
       <main className="info-main">
 
-        {/* Glows décoratifs */}
+        {/* Decorative glows */}
         <div className="glow glow-top-left"></div>
         <div className="glow glow-bottom-right"></div>
 
@@ -36,17 +36,17 @@ export default function Informations() {
           <span className="red">{t('informations.section_title_1', "INFORMATIONS")}</span> {t('informations.section_title_2', "PRATIQUES")}
         </h2>
 
-        {/* Ã€ propos */}
+        {/* About */}
         <div className="info-card">
           <h3 className="info-card-title">
-            <i className="bi bi-info-circle-fill red"></i> {t('informations.about_title', "Ã€ PROPOS DE L'EXPOSITION")}
+            <i className="bi bi-info-circle-fill red"></i> {t('informations.about_title', "À PROPOS DE L'EXPOSITION")}
           </h3>
           <p className="info-card-body">
-            {t('informations.about_desc', "Plongez au cœur d'un univers cyberpunk dystopique oÃ¹ l'art contemporain rencontre la vision futuriste d'Akira. Cette exposition immersive vous transporte dans un Néo-Tokyo alternatif, explorant les thèmes de la rébellion, de la technologie et de l'humanité à travers les œuvres d'artistes audacieux. Découvrez comment les artistes contemporains réinterprètent l'esthétique iconique du manga culte, créant un dialogue unique entre passé, présent et futur. Une expérience visuelle intense qui questionne notre rapport à la modernité et aux mutations urbaines.")}
+            {t('informations.about_desc', "Plongez au cœur d'un univers cyberpunk dystopique où l'art contemporain rencontre la vision futuriste d'Akira. Cette exposition immersive vous transporte dans un Néo-Tokyo alternatif, explorant les thèmes de la rébellion, de la technologie et de l'humanité à travers les œuvres d'artistes audacieux. Découvrez comment les artistes contemporains réinterprètent l'esthétique iconique du manga culte, créant un dialogue unique entre passé, présent et futur. Une expérience visuelle intense qui questionne notre rapport à la modernité et aux mutations urbaines.")}
           </p>
         </div>
 
-        {/* Infos pratiques + Horaires */}
+        {/* Practical info + opening hours */}
         <div className="info-grid-2">
           <div className="info-card">
             <h3 className="info-card-title">
@@ -104,7 +104,7 @@ export default function Informations() {
           </div>
         </div>
 
-        {/* Tarifs */}
+        {/* Prices */}
         <div className="info-card">
           <h3 className="info-card-title">
             <i className="bi bi-tag-fill red"></i> {t('informations.tarifs_title', "TARIFS")}
@@ -132,10 +132,10 @@ export default function Informations() {
           </p>
         </div>
 
-        {/* Accès */}
+        {/* Getting there */}
         <div className="info-card">
           <h3 className="info-card-title">
-            <i className="bi bi-geo-alt-fill red"></i> {t('informations.acces_title', "ACCÃˆS Ã€ L'EXPOSITION")}
+            <i className="bi bi-geo-alt-fill red"></i> {t('informations.acces_title', "ACCÈS À L'EXPOSITION")}
           </h3>
           <div className="info-acces">
             <div className="info-acces-adresse">
