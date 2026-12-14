@@ -45,7 +45,7 @@ function ShooterGame({ width = 900, height = 600 }) {
 
     const G = buildGameState(width, height)
     G.paused = false
-    G.keys = {}   // held keys map pour le mode clavier
+    G.keys = {}   // held keys map for keyboard mode
     gameRef.current = G
 
     // -- Input handlers ---------------------------------------

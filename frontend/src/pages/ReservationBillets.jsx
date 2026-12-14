@@ -70,7 +70,7 @@ export default function ReservationBillets() {
   const dispoSelectionnee = selectedTime ? (dispos[selectedTime] ?? null) : null;
   const placesRestantes = dispoSelectionnee?.disponibles ?? null;
 
-  // â”€â”€ Fetch disponibilités quand une date est choisie â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Fetch availability once a date is picked ──────────────────────────────
   useEffect(() => {
     if (!selectedDate) {
       setDispos({});
@@ -104,7 +104,7 @@ export default function ReservationBillets() {
       .finally(() => setLoadingDispos(false));
   }, [selectedDate, formatDate]);
 
-  // â”€â”€ Navigation calendrier â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Calendar navigation ───────────────────────────────────────────────────
   const prevMonth = () => {
     if (month === 0) { setMonth(11); setYear(y => y - 1); }
     else setMonth(m => m - 1);
@@ -122,14 +122,14 @@ export default function ReservationBillets() {
     setDisposChargees(false);
   };
 
-  // â”€â”€ Sélection horaire â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Time slot pick ───────────────────────────────────────────────────────
   const handleSelectTime = (h) => {
     const d = dispos[h];
     if (loadingDispos || !d || d.complet) return;
     setSelectedTime(h);
   };
 
-  // â”€â”€ Compteur billets â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Ticket counter ────────────────────────────────────────────────────────
   const handleSetQte = (type, delta) => {
     setQteBillets(prev => {
       const next = Math.max(0, Math.min(10, (prev[type] || 0) + delta));
@@ -190,7 +190,7 @@ export default function ReservationBillets() {
     setShowModal(true);
   };
 
-  // â”€â”€ Helpers UI â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ── Helpers UI ────────────────────────────────────────────────────────────
   const getSlotClass = (h) => {
     if (loadingDispos) return "disabled";
     const d = dispos[h];
@@ -209,12 +209,12 @@ export default function ReservationBillets() {
     return `${d.disponibles} place${d.disponibles > 1 ? "s" : ""}`;
   };
 
-  // Les horaires affichés par défaut (sans date sélectionnée) = slots vides
+  // Without a selected date, the time slots shown are empty placeholders
   const horairesAffiches = Object.keys(dispos).length > 0
     ? Object.keys(dispos)
     : HORAIRES_DEFAUT;
 
-  // Un créneau est sélectionnable uniquement si une date est choisie et le slot disponible
+  // A slot can only be picked once a date is chosen and the slot is available
   const slotSelectionnable = (h) => {
     if (!selectedDate) return false;
     if (Object.keys(dispos).length === 0) return false;
@@ -233,7 +233,7 @@ export default function ReservationBillets() {
         <h1 className="billets-title">{t('reservation_billets.title')}</h1>
         <p className="billets-subtitle">{t('reservation_billets.subtitle')}</p>
 
-        {/* â”€â”€ Bannière â”€â”€ */}
+        {/* ── Banner ── */}
         <div className="billets-banner" style={{ backgroundImage: `url(${bannerImg})` }}>
           <div className="billets-banner-text">
             <h2>ALTER</h2>
@@ -241,7 +241,7 @@ export default function ReservationBillets() {
           </div>
         </div>
 
-        {/* â”€â”€ Rappel des tarifs â”€â”€ */}
+        {/* ── Price reminder ── */}
         <div className="billets-tarifs-intro">
           <span className="tarifs-intro-label">{t('reservation_billets.pricing_title')}:</span>
           {TYPES_BILLETS.map((ticket, i) => (
@@ -253,7 +253,7 @@ export default function ReservationBillets() {
           <span className="tarifs-note">{t('reservation_billets.proof_required')}</span>
         </div>
 
-        {/* â•â• Étape 1 : Horaire + Date dans un seul bloc â•â• */}
+        {/* ══ Step 1: time + date in a single block ══ */}
         <div className="billets-step" aria-current={!selectedTime ? "step" : undefined}>
           <div className="billets-step-header">
             <span className="billets-step-num">1</span>
@@ -262,7 +262,7 @@ export default function ReservationBillets() {
 
           <div className="billets-section">
 
-            {/* â”€â”€ Sous-étape A : Calendrier â”€â”€ */}
+            {/* ── Sub-step A: calendar ── */}
             <div className="billets-substep">
               <h3 className="billets-substep-title">
                 <span className="billets-substep-num">A</span>
@@ -301,10 +301,10 @@ export default function ReservationBillets() {
               </div>
             </div>
 
-            {/* â”€â”€ Séparateur â”€â”€ */}
+            {/* ── Separator ── */}
             <div className="billets-substep-divider" />
 
-            {/* â”€â”€ Sous-étape B : Horaires — bloqués si pas de date â”€â”€ */}
+            {/* ── Sub-step B: time slots, locked until a date is picked ── */}
             <div className={`billets-substep ${!selectedDate ? "billets-substep--locked" : ""}`}>
               <h3 className="billets-substep-title">
                 <span className="billets-substep-num">B</span>
@@ -352,7 +352,7 @@ export default function ReservationBillets() {
           </div>
         </div>
 
-        {/* â•â• Étape 2 : Sélection billets â•â• */}
+        {/* ══ Step 2: ticket selection ══ */}
         {selectedDate && selectedTime && (
           <div className="billets-step" aria-current={selectedTime ? "step" : undefined}>
             <div className="billets-step-header">
@@ -434,7 +434,7 @@ export default function ReservationBillets() {
 
       </main>
 
-      {/* â”€â”€ Modal confirmation â”€â”€ */}
+      {/* ── Modal confirmation ── */}
       {showModal && (
         <div className="modal-overlay">
           <div className="modal">

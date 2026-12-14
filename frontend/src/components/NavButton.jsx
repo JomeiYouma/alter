@@ -1,5 +1,5 @@
 // ============================================================
-// NAV BUTTON — flèche navigation discrète (suivant / précédent)
+// NAV BUTTON: discreet navigation arrow (next / previous)
 // ============================================================
 
 import React from 'react';

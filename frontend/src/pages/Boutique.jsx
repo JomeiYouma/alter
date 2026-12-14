@@ -8,7 +8,7 @@ import { API_BASE_URL } from '../config/api';
 
 const API = API_BASE_URL;
 
-// Normalise une chaîne : minuscules + suppression des accents
+// Normalise a string: lower case, accents stripped
 const normalize = (str) =>
   str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -207,7 +207,7 @@ export default function Boutique() {
           </button>
         </div>
 
-        {/* ========== GRILLE PRODUITS ========== */}
+        {/* ========== PRODUCT GRID ========== */}
         <div className="boutique-grid">
           {filtered.map(produit => {
             const img = getImage(produit);
@@ -251,7 +251,7 @@ export default function Boutique() {
           })}
         </div>
 
-        {/* ========== INFOS BOUTIQUE ========== */}
+        {/* ========== SHOP INFO ========== */}
         <div className="boutique-infos">
           <h4>{t('boutique.info_title')}</h4>
           <div className="boutique-infos-grid">
@@ -272,7 +272,7 @@ export default function Boutique() {
       </main>
       <Footer />
 
-      {/* ========== MODALE ========== */}
+      {/* ========== MODAL ========== */}
       {modalProduit && (
         <div className="modal-overlay" onClick={fermerModal}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>

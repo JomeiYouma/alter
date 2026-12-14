@@ -1,5 +1,5 @@
 // ============================================================
-// POINT D'ENTRÉE — boucle principale
+// ENTRY POINT: main loop
 // ============================================================
 
 import { scene, renderer } from './scene.js';

@@ -5,8 +5,8 @@ import logoDark from "../assets/img/logo-trans-white.png";
 import "./css/Navbar.css";
 
 /**
- * NavItem — lien avec brackets animés au hover et classe active.
- * Utilise react-router-dom <Link> pour la navigation SPA.
+ * NavItem: link with brackets animated on hover, plus an active class.
+ * Uses react-router-dom <Link> for SPA navigation.
  */
 const NavItem = ({ to, onClick, active, children }) => (
   <Link to={to} onClick={onClick} className={active ? "active" : ""}>
@@ -32,12 +32,12 @@ export default function Navbar() {
     localStorage.setItem('lang', newLang);
   };
 
-  // Ferme le menu mobile si la route change
+  // Close the mobile menu when the route changes
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
 
-  // Ferme le menu mobile si on resize au-dessus du breakpoint burger
+  // Close the mobile menu when resizing above the burger breakpoint
   useEffect(() => {
     const onResize = () => {
       if (window.innerWidth > 768) setMenuOpen(false);
@@ -46,7 +46,7 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Synchronise le compteur du panier
+  // Keep the cart counter in sync
   useEffect(() => {
     const updateCount = () => {
       const panier = JSON.parse(localStorage.getItem("panier") || "[]");
@@ -77,7 +77,7 @@ export default function Navbar() {
     );
   };
 
-  // Sur la home, évite un rechargement inutile si déjà sur "/"
+  // On the home page, avoid a pointless reload when already on "/"
   const handleHomeClick = (e) => {
     if (location.pathname === "/") e.preventDefault();
     setMenuOpen(false);
@@ -93,7 +93,7 @@ export default function Navbar() {
         <img src={logoDark} alt="Home" className="logo-img" />
       </Link>
 
-      {/* ── Liens desktop ── */}
+      {/* ── Desktop links ── */}
       <div className="nav-links">
         <NavItem
           to="/"
@@ -120,7 +120,7 @@ export default function Navbar() {
         <LangToggle />
       </div>
 
-      {/* ── Actions desktop ── */}
+      {/* ── Desktop actions ── */}
       <div className="nav-actions">
         <Link to="/reservation/billets" className="btn-reserve">
           {t('navbar.reserver', "RÉSERVER")}
@@ -148,7 +148,7 @@ export default function Navbar() {
         <span></span>
       </button>
 
-      {/* ── Menu mobile ── */}
+      {/* ── Mobile menu ── */}
       <div className={`nav-mobile ${menuOpen ? "open" : ""}`}>
         <NavItem to="/" active={isHome} onClick={handleHomeClick}>
           {t('navbar.exposition', "L'EXPOSITION")}

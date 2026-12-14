@@ -104,7 +104,7 @@ export default function Confirmation() {
       <main className="confirmation-main">
         <div className="confirmation-box">
 
-          {/* â”€â”€ En-tête succès â”€â”€ */}
+          {/* ── Success header ── */}
           <div className="confirmation-success">
             <h2>{t('confirmation.success_title')}</h2>
             <p className="confirmation-mail-info">
@@ -115,7 +115,7 @@ export default function Confirmation() {
             </p>
           </div>
 
-          {/* â”€â”€ Cas invité â”€â”€ */}
+          {/* ── Guest case ── */}
           {isGuest ? (
             <div className="confirmation-guest">
               <i className="bi bi-person-circle"></i>
@@ -137,7 +137,7 @@ export default function Confirmation() {
             <p className="empty">{t('confirmation.empty')}</p>
           ) : (
             <>
-              {/* â”€â”€ Billets â”€â”€ */}
+              {/* ── Tickets ── */}
               {reservations.length > 0 && (
                 <section className="confirmation-section">
                   <h3 className="confirmation-section-title">
@@ -216,7 +216,7 @@ export default function Confirmation() {
                 </section>
               )}
 
-              {/* â”€â”€ Commandes boutique â”€â”€ */}
+              {/* ── Shop orders ── */}
               {commandes.length > 0 && (
                 <section className="confirmation-section">
                   <h3 className="confirmation-section-title">

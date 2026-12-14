@@ -1,9 +1,9 @@
 /**
- * Classe World — Un monde = une suite de niveaux à enchaîner.
+ * World: a sequence of levels played in order.
  *
- * Propriétés :
- *  - name    : Nom du monde
- *  - levels  : Tableau d'instances Level (dans l'ordre)
+ * Properties:
+ *  - name    : world name
+ *  - levels  : Level instances (in order)
  */
 export default class World {
   constructor({ name = 'Monde sans nom', nameKey, levels = [] } = {}) {

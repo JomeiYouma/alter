@@ -1,15 +1,16 @@
 /**
  * translateError(message, t)
  *
- * Traduit un message d'erreur renvoyé par le back-end PHP
- * en utilisant les clés i18n de la section "errors".
+ * Translate an error message returned by the PHP back end
+ * using the i18n keys of the "errors" section. The PHP messages
+ * are matched by pattern, so changing them on the back end breaks this map.
  *
- * Usage :
+ * Usage:
  *   import { translateError } from '../utils/translateError';
  *   setError(translateError(data.error, t));
  */
 
-// Correspondances entre fragments de messages PHP et clés i18n
+// PHP message fragments → i18n keys
 const ERROR_MAP = [
   { pattern: /invalid credentials/i,              key: 'errors.invalid_credentials' },
   { pattern: /identifiants incorrects/i,          key: 'errors.invalid_credentials' },
@@ -32,9 +33,9 @@ const ERROR_MAP = [
 ];
 
 /**
- * @param {string|undefined} message  Message d'erreur brut du back-end
- * @param {Function}         t        Fonction de traduction i18next
- * @returns {string}                  Message traduit
+ * @param {string|undefined} message  Raw error message from the back end
+ * @param {Function}         t        i18next translation function
+ * @returns {string}                  Translated message
  */
 export function translateError(message, t) {
   if (!message) return t('errors.unknown');
@@ -43,7 +44,7 @@ export function translateError(message, t) {
     if (pattern.test(message)) return t(key);
   }
 
-  // Si aucune correspondance, on retourne le message original
-  // (utile en dev pour voir les nouveaux messages non mappés)
+  // No match: return the original message
+  // (handy in dev to spot messages that are not mapped yet)
   return message;
 }

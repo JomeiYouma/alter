@@ -93,7 +93,7 @@ export function spawnObstacles(g, level, dt, bounds) {
     }
   }
 
-  // Respawn queue : obstacles détruits ou sortis de l'écran
+  // Respawn queue: obstacles destroyed or gone off screen
   if (!g.obstacleRespawnQueue) g.obstacleRespawnQueue = []
 
   g.obstacleRespawnQueue = g.obstacleRespawnQueue
@@ -101,15 +101,15 @@ export function spawnObstacles(g, level, dt, bounds) {
     .filter(entry => {
       if (entry.timer <= 0) {
         spawnOneObstacle(g, width)
-        return false  // retirer de la queue
+        return false  // drop from the queue
       }
       return true
     })
 }
 
 /**
- * Appelée depuis gameState.js quand un obstacle est détruit ou sort de l'écran.
- * Enfile un respawn dans 2 secondes.
+ * Called from gameState.js when an obstacle is destroyed or leaves the screen.
+ * Queues a respawn in 2 seconds.
  */
 export function queueObstacleRespawn(g) {
   if (!g.obstacleRespawnQueue) g.obstacleRespawnQueue = []

@@ -6,7 +6,7 @@ use DateTime;
 class JWT
 {
     /**
-     * Génération JWT
+     * Build a signed HS256 token. A validity of 0 leaves iat/exp untouched (used by check()).
      */
     public function generate(array $header, array $payload, string $secret, int $validity = 86400): string
     {
@@ -32,7 +32,7 @@ class JWT
     }
 
     /**
-     * Vérification du token
+     * Check the signature by re-signing header + payload.
      */
     public function check(string $token, string $secret): bool
     {
@@ -43,7 +43,7 @@ class JWT
     }
 
     /**
-     * Récupère le header
+     * Decode the token header.
      */
     public function getHeader(string $token)
     {
@@ -52,7 +52,7 @@ class JWT
     }
 
     /**
-     * Retourne le payload
+     * Decode the token payload.
      */
     public function getPayload(string $token)
     {
@@ -61,7 +61,7 @@ class JWT
     }
 
     /**
-     * Vérification de l'expiration
+     * Check the exp claim.
      */
     public function isExpired(string $token): bool
     {
@@ -71,7 +71,7 @@ class JWT
     }
 
     /**
-     * Vérification de la validité du token (format)
+     * Check the token format (three base64url segments).
      */
     public function isValid(string $token): bool
     {

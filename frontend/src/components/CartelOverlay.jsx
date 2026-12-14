@@ -1,5 +1,5 @@
 // ============================================================
-// CARTEL OVERLAY — style HUD cyberpunk + animation boot
+// CARTEL OVERLAY: cyberpunk HUD style + boot animation
 // ============================================================
 
 import React, { useEffect, useRef } from 'react';
@@ -21,11 +21,11 @@ export default function CartelOverlay({ cartel, visible, index, total, onPrev, o
     clearTimeout(timerRef.current);
 
     if (visible) {
-      // Phase 1 : boot (scan line + border glitch)
+      // Phase 1: boot (scan line + border glitch)
       el.classList.remove('co--hidden', 'co--visible');
       el.classList.add('co--booting');
 
-      // Phase 2 : après 600ms, révélation du contenu
+      // Phase 2: reveal the content after 600 ms
       timerRef.current = setTimeout(() => {
         el.classList.remove('co--booting');
         el.classList.add('co--visible');
@@ -37,7 +37,7 @@ export default function CartelOverlay({ cartel, visible, index, total, onPrev, o
     }
 
     return () => clearTimeout(timerRef.current);
-  }, [visible, cartel]); // re-déclenche le boot à chaque changement de cartel
+  }, [visible, cartel]); // replay the boot animation whenever the cartel changes
 
   if (!cartel) return null;
 
@@ -45,7 +45,7 @@ export default function CartelOverlay({ cartel, visible, index, total, onPrev, o
     <div className={`co-wrapper ${visible ? 'co-wrapper--visible' : 'co-wrapper--hidden'}`}>
       <div ref={ref} className="co co--hidden" aria-live="polite">
 
-        {/* Scan line — animée pendant le boot */}
+        {/* Scan line, animated during boot */}
       <div className="co__scanline" aria-hidden="true" />
 
       {/* Header HUD */}
@@ -68,7 +68,7 @@ export default function CartelOverlay({ cartel, visible, index, total, onPrev, o
         />
       </div>
 
-      {/* Texte */}
+      {/* Text */}
       <div className="co__text-wrap">
         <h2 className="co__title">{cartel.title}</h2>
         <div className="co__title-underline" />

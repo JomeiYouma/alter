@@ -26,7 +26,7 @@ export default function Legal() {
         <div className="legal-container">
           <h1 className="legal-title">{t('legal.title')}</h1>
 
-          {/* Section 1 — Éditeur */}
+          {/* Section 1: Publisher */}
           <section className="legal-section">
             <h2>{t('legal.section1_title')}</h2>
             <p>{t('legal.section1_text1')}</p>
@@ -36,7 +36,7 @@ export default function Legal() {
             <p>{t('legal.section1_text5')}</p>
           </section>
 
-          {/* Section 2 — DPO */}
+          {/* Section 2: DPO */}
           <section className="legal-section">
             <h2>{t('legal.section2_title')}</h2>
             <p><strong>{t('legal.section2_name')}</strong></p>
@@ -48,7 +48,7 @@ export default function Legal() {
             </p>
           </section>
 
-          {/* Section 3 — Hébergeur */}
+          {/* Section 3: Hosting */}
           <section className="legal-section">
             <h2>{t('legal.section3_title')}</h2>
             <p>{t('legal.section3_text1')}</p>
@@ -56,7 +56,7 @@ export default function Legal() {
             <p>{t('legal.section3_text3')}</p>
           </section>
 
-          {/* Section 4 — Équipe */}
+          {/* Section 4: Team */}
           <section className="legal-section">
             <h2>{t('legal.section4_title')}</h2>
             <p>{t('legal.section4_intro')}</p>
@@ -73,20 +73,20 @@ export default function Legal() {
             </ul>
           </section>
 
-          {/* Section 5 — Présentation du projet */}
+          {/* Section 5: About the project */}
           <section className="legal-section">
             <h2>{t('legal.section5_title')}</h2>
             <p>{t('legal.section5_text')}</p>
           </section>
 
-          {/* Section 6 — Médias */}
+          {/* Section 6: Media */}
           <section className="legal-section">
             <h2>{t('legal.section6_title')}</h2>
             <p>{t('legal.section6_text1')}</p>
             <p>{t('legal.section6_text2')}</p>
           </section>
 
-          {/* Section 7 — Politique de confidentialité */}
+          {/* Section 7: Privacy policy */}
           <section className="legal-section">
             <h2>{t('legal.section7_title')}</h2>
             <h3>{t('legal.section7_collecte_title')}</h3>
@@ -101,7 +101,7 @@ export default function Legal() {
             <p>{t('legal.section7_droits')}</p>
           </section>
 
-          {/* Section 8 — Sécurité */}
+          {/* Section 8: Security */}
           <section className="legal-section">
             <h2>{t('legal.section8_title')}</h2>
             <p>{t('legal.section8_text1')}</p>
@@ -109,7 +109,7 @@ export default function Legal() {
             <p>{t('legal.section8_text3')}</p>
           </section>
 
-          {/* Section 9 — Engagement éthique */}
+          {/* Section 9: Ethical commitment */}
           <section className="legal-section">
             <h2>{t('legal.section9_title')}</h2>
             <p>{t('legal.section9_text1')}</p>

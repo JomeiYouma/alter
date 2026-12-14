@@ -22,13 +22,13 @@
 .boutique-card{background:var(--bg-card);border:1px solid var(--border-dark);cursor:pointer;transition:border-color var(--transition-fast),box-shadow var(--transition-fast);box-shadow:0 0 8px rgba(255,255,255,0.05)}
 .boutique-card:hover{border-color:var(--red-aa);box-shadow:0 0 8px var(--red-aa)}
 
-/* ── IMAGE CARTE ── */
+/* ── CARD IMAGE ── */
 .boutique-img{width:100%;height:200px;background:var(--bg-card-alt);position:relative;overflow:hidden}
 .boutique-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s ease}
 .boutique-card:hover .boutique-img img{transform:scale(1.04)}
 .boutique-img-placeholder{width:100%;height:100%;background:var(--bg-card-alt)}
 
-/* ── FLÈCHES ── */
+/* ── ARROWS ── */
 .boutique-arrows{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 8px;opacity:0;transition:opacity 0.2s;z-index:2}
 .boutique-card:hover .boutique-arrows{opacity:1}
 .boutique-arrows button{background:rgba(0,0,0,0.6);border:none;color:#fff;width:28px;height:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.8rem;transition:background 0.2s}
@@ -56,7 +56,7 @@
 .boutique-notif i{color:var(--red-aa)}
 @keyframes slideIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
 
-/* ── MODALE ── */
+/* ── MODAL ── */
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 0.2s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .modal-content{background:var(--bg-card);border:1px solid var(--border-dark);display:flex;gap:0;max-width:800px;width:100%;position:relative;animation:slideUp 0.3s ease}

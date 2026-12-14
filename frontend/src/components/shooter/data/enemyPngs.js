@@ -1,4 +1,4 @@
-// Imports explicites des PNG ennemis pour Vite
+// Explicit enemy PNG imports so Vite bundles them
 
 import punkmotoIntact from '../assets/enemies/punkmoto_intact.png'
 import punkmotoBroken from '../assets/enemies/punkmoto_broken.png'

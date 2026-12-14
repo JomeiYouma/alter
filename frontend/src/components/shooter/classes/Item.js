@@ -1,18 +1,18 @@
 /**
- * Classe Item — Objet ramassable qui modifie les stats du joueur.
+ * Item: a pickup that changes the player's stats.
  *
- * Propriétés :
- *  - name        : Nom de l'item
- *  - description : Description
+ * Properties:
+ *  - name        : item name
+ *  - description : description
  *  - type        : "add" | "replace" | "weaponStat"
- *      • add     → ajoute la valeur à la stat du joueur (ex : +5 HP)
- *      • replace → remplace la valeur (ex : change d'arme)
- *      • weaponStat → ajoute la valeur à une stat de l'arme équipée
- *  - usedVar     : Nom de la variable affectée sur le joueur ou l'arme
- *                  (ex: "maxHealth", "maxSpeed", "weapons", "bulletsSize", …)
- *  - amount      : Montant du changement (ex: +5, -4)
- *  - rarity      : Rareté ("common", "rare", "epic", "legendary")
- *  - png         : Chemin vers l'image de l'item
+ *      • add        → adds the value to a player stat (e.g. +5 HP)
+ *      • replace    → replaces the value (e.g. switches weapon)
+ *      • weaponStat → adds the value to a stat of the equipped weapon
+ *  - usedVar     : name of the affected variable on the player or the weapon
+ *                  (e.g. "maxHealth", "maxSpeed", "weapons", "bulletsSize", …)
+ *  - amount      : change amount (e.g. +5, -4)
+ *  - rarity      : rarity ("common", "rare", "epic", "legendary")
+ *  - png         : path to the item image
  */
 import { REPLACE_ALL_WEAPONS, WEAPON_MODIFIERS_SHARED, BOUNCE_HEADED_APPLY_ALL_WEAPONS } from '../config.js'
 
@@ -43,10 +43,10 @@ export default class Item {
   }
 
   /**
-   * Applique l'item sur une cible (Player).
+   * Apply the item to a target (Player).
    * @param {import('./Player').default} target
-   * @param {Array} [weaponsTable] — tableau global des armes (nécessaire pour type 'weaponStat')
-   * @param {Function} [resetWeaponFn] — fonction pour remettre une arme à ses stats par défaut
+   * @param {Array} [weaponsTable] global weapons table (needed for type 'weaponStat')
+   * @param {Function} [resetWeaponFn] resets a weapon to its default stats
    */
   applyTo(target, weaponsTable, resetWeaponFn) {
     // Replace one random weapon in the arsenal with a random new weapon from the pool
@@ -97,7 +97,7 @@ export default class Item {
     if (this.type === 'weaponStat') {
       if (!weaponsTable || !target.weapons.length) return
 
-      // bounce & headed : respectent leur propre config
+      // bounce & headed follow their own config flag
       const isBounceOrHeaded = this.usedVar === 'bounce' || this.usedVar === 'headed'
       const applyToAll = WEAPON_MODIFIERS_SHARED || (isBounceOrHeaded && BOUNCE_HEADED_APPLY_ALL_WEAPONS)
 
@@ -113,7 +113,7 @@ export default class Item {
       if (applyToAll) {
         for (const idx of target.weapons) applyToWeapon(weaponsTable[idx])
       } else {
-        // Applique à une arme au hasard
+        // Apply to one random weapon
         const idx = target.weapons[Math.floor(Math.random() * target.weapons.length)]
         applyToWeapon(weaponsTable[idx])
       }

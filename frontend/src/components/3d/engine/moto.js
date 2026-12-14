@@ -1,5 +1,5 @@
 // ============================================================
-// MODULE : MOTO (chargement GLB + animations)
+// MODULE: MOTORCYCLE (GLB loading + animations)
 // ============================================================
 
 import * as THREE from 'three';
@@ -8,7 +8,7 @@ import { scene } from './scene.js';
 import { gltfLoader } from './loader.js';
 import { scrollAnimation } from './scroll.js';
 
-// ── Groupes scène ─────────────────────────────────────────────────────────────
+// ── Scene groups ──────────────────────────────────────────────────────────────
 
 export const motoAnchor = new THREE.Group();
 motoAnchor.position.set(CONFIG.moto.baseX, 0, CONFIG.moto.baseZ);
@@ -20,7 +20,7 @@ motoAnchor.add(motoVisual);
 let motoBaseY      = 0;
 let motoHalfHeight = 0;
 
-/** Groupe parent des roues — rotation X appliquée chaque frame. */
+/** Wheel parent groups: X rotation applied every frame. */
 let wheelGroup = [];
 
 gltfLoader.load(
@@ -45,8 +45,7 @@ gltfLoader.load(
     motoHalfHeight = (finalBox.max.y - finalBox.min.y) * 0.5;
     motoBaseY      = motoVisual.position.y;
 
-    // Récupérer le groupe parent des roues
-// Par
+    // Collect the wheel parent groups
 moto.traverse((child) => {
   if (child.name === 'roue-arriere' || child.name === 'roue-a') {
     wheelGroup = wheelGroup || [];
@@ -122,7 +121,7 @@ export function updateMotoHighSpeedMotion(deltaMs) {
   motoVisual.position.z = foreAftWave * cfg.foreAftAmplitude * motoHSM.intensity;
   motoVisual.position.y = motoBaseY + motoHalfHeight * (1 - Math.cos(leanAngle));
 
-  // ── Rotation des roues synchronisée avec la vitesse ──────────────────────
+  // ── Wheel rotation synced with speed ─────────────────────────────────────
 if (wheelGroup && wheelGroup.length > 0) {
   const frameScale = deltaMs / (1000 / 60);
   const rot = (scrollAnimation.speed / CONFIG.moto.wheelRadius) * frameScale;

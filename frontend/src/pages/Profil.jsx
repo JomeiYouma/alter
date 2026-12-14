@@ -221,7 +221,7 @@ export default function Profil() {
             </button>
           </div>
 
-          {/* Contenu */}
+          {/* Content */}
           <div className="profil-content">
 
             {/* Infos */}
@@ -323,7 +323,7 @@ export default function Profil() {
               </div>
             )}
 
-            {/* Réservations */}
+            {/* Reservations */}
             {activeTab === 'reservations' && (
               <div className="profil-section">
                 <h2>{t('profil.my_reservations_title')}</h2>
@@ -367,7 +367,7 @@ export default function Profil() {
               </div>
             )}
 
-            {/* Mot de passe */}
+            {/* Password */}
             {activeTab === 'password' && (
               <div className="profil-section">
                 <h2>{t('profil.change_password_title')}</h2>

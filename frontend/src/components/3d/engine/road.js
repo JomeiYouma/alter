@@ -1,6 +1,6 @@
 // ============================================================
-// MODULE : ROUTE (segments infinis, deux voies + trottoirs)
-// Texture appliquée directement sur le plan — pas de GLB.
+// MODULE: ROAD (endless segments, two lanes + sidewalks)
+// Texture applied directly to the plane, no GLB.
 // ============================================================
 
 import * as THREE from 'three';
@@ -10,14 +10,14 @@ import { scene } from './scene.js';
 const cfg = CONFIG.road;
 const sw  = CONFIG.sidewalk;
 
-// ── Texture de route ──────────────────────────────────────────────────────────
+// ── Road texture ──────────────────────────────────────────────────────────────
 
 const roadTexture = new THREE.TextureLoader().load('/textures/route1.png');
 roadTexture.wrapS = THREE.RepeatWrapping;
 roadTexture.wrapT = THREE.RepeatWrapping;
 roadTexture.repeat.set(cfg.textureRepeat.x, cfg.textureRepeat.y);
 
-// ── Géométrie d'un segment ────────────────────────────────────────────────────
+// ── Segment geometry ──────────────────────────────────────────────────────────
 
 function createSidewalk(side) {
   const roadHalfWidth = cfg.laneWidth + cfg.laneGap / 2;
@@ -51,7 +51,7 @@ function createSegment() {
   return group;
 }
 
-// ── Pool de segments ──────────────────────────────────────────────────────────
+// ── Segment pool ──────────────────────────────────────────────────────────────
 
 /** @type {THREE.Group[]} */
 export const segments = [];

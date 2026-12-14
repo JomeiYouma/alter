@@ -1,5 +1,5 @@
 // ============================================================
-// SCROLL CTA — invite à scroller, style HUD cyberpunk
+// SCROLL CTA: prompt to scroll, cyberpunk HUD style
 // ============================================================
 
 import React from 'react';
