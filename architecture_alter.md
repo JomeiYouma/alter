@@ -1,123 +1,139 @@
-# Architecture Project ALTER
+# ALTER architecture
 
-Ce document décrit l'architecture technique complète du projet "ALTER", une plateforme web comportant une exposition virtuelle 3D, une billetterie et une boutique en ligne.
+Technical architecture of ALTER, a web platform with a virtual 3D exhibition,
+ticket booking and an online shop.
 
-## 1. Vue d'Ensemble & Stack Technologique
+## 1. Overview and stack
 
-Le projet est divisé en deux parties principales :
-- **Frontend** : Application Single Page (SPA) développée en React (Vite).
-- **Backend** : API REST développée en PHP natif (Vanilla MVC) sans framework lourd.
-- **Base de données** : MySQL.
-- **Hébergement** : Serveur mutualisé O2Switch avec serveur web Apache.
+The project has two parts:
+- **Front end**: single-page application in React (Vite).
+- **Back end**: REST API in plain PHP (custom MVC, no framework).
+- **Database**: MySQL.
+- **Hosting**: O2Switch shared hosting, Apache web server.
 
-### Technologies Frontend
-- **Framework** : React 18 avec Vite.
-- **Routage** : `react-router-dom` pour la gestion des pages.
-- **Internationalisation** : `i18next` / `react-i18next` (support FR/EN).
-- **Styles** : CSS Vanilla (avec variables globales et thèmes sombres/clairs).
-- **SEO & Meta** : `react-helmet-async`.
-- **3D / Animations** : Spline / Three.js (Intégration d'un mini-jeu "shooter" et d'environnements 3D).
+### Front end
+- **Framework**: React 19 with Vite.
+- **Routing**: `react-router-dom`; the route table lives in `src/config/routes.js`
+  (also used to build the sitemap page).
+- **Internationalisation**: `i18next` / `react-i18next` (French / English).
+- **Styles**: plain CSS, one file per page or component.
+- **SEO and meta tags**: `react-helmet-async`.
+- **3D**: Three.js (home page scene in `components/3d/engine`); the mini-game is
+  a 2D canvas (`components/shooter`).
 
-### Technologies Backend
-- **Langage** : PHP 8.0+.
-- **Architecture** : MVC Custom (Modèle - Vue - Contrôleur).
-- **Authentification** : JWT (JSON Web Tokens) géré manuellement.
-- **Routage** : Routeur maison (`Router.php`) basé sur `$_SERVER['REQUEST_URI']`.
-- **Dépendances** : Chargées via Composer (`vendor`), incluant potentiellement PHPMailer et firebase/php-jwt.
+### Back end
+- **Language**: PHP 8.
+- **Architecture**: custom MVC (model, controller; JSON views).
+- **Authentication**: JWT signed by hand (`App\Config\JWT`, HS256).
+- **Routing**: home-made router (`Router.php`) based on `$_SERVER['REQUEST_URI']`.
+- **Dependencies**: Composer `vendor/` is committed. `composer.json` requires
+  `firebase/php-jwt` (unused by the code); PHPMailer is used by the mail
+  features but is not declared yet.
 
 ---
 
-## 2. Architecture Frontend (`/frontend`)
+## 2. Front end (`/frontend`)
 
-L'application Frontend est le point d'entrée principal des utilisateurs.
-
-### Structure des dossiers
+### Folder layout
 ```
 frontend/
-├── dist/                # Build de production généré par Vite
-├── public/              # Ressources publiques statiques (images fallback)
-├── src/                 # Code source principal
-│   ├── assets/          # Images, Fontes, Modèles 3D
-│   ├── components/      # Composants UI réutilisables (Navbar, Footer, CartelOverlay, etc.)
-│   │   ├── 3d/          # Composants liés à l'intégration Spline/Three.js
-│   │   ├── shooter/     # Logique de jeu (minijeu) et utilitaires (gifPlayer)
-│   │   └── css/         # Fichiers de style spécifiques aux composants
-│   ├── config/          # Configuration de l'application (`api.js` pour base URL)
-│   ├── data/            # Données statiques ou mockées
-│   ├── locales/         # Fichiers de traduction JSON (`fr.json`, `en.json`) pour i18next
-│   ├── pages/           # Vues complètes (associées à des routes)
-│   └── utils/           # Fonctions utilitaires diverses
-├── .env                 # Variables d'environnement (VITE_API_BASE_URL)
-└── vite.config.js       # Configuration du bundler Vite
+├── public/              # Static assets served as-is (3D models, textures, cartel images, shop images)
+├── src/
+│   ├── assets/          # Fonts and images imported by the code
+│   ├── components/      # Reusable UI (Navbar, Footer, CartelOverlay, ProgressBar, ...)
+│   │   ├── 3d/          # Three.js scene of the home page
+│   │   ├── shooter/     # Mini-game: classes, data, engine, utils (gifPlayer)
+│   │   └── css/         # Component styles
+│   ├── config/          # api.js (API base URL), routes.js (route table)
+│   ├── data/            # Static content (exhibition cartels)
+│   ├── locales/         # i18next translation files (fr.json, en.json)
+│   ├── pages/           # One component per route
+│   └── utils/           # Helpers (translateError)
+├── .env.local           # Optional, not committed: VITE_API_BASE_URL
+└── vite.config.js
 ```
 
-### Pages Principales (`/src/pages`)
-- `Home.jsx` : Page d'accueil intégrant l'expérience 3D dynamique et le composant `ProgressBar`.
-- `Boutique.jsx` : Catalogue de produits virtuels, filtres et variantes de produits.
-- `Panier.jsx` : Gestion locale du panier (via `localStorage`) et calcul des totaux.
-- `Paiement.jsx` : Simulateur de checkout et validation de la commande/réservation via l'API.
-- `Profil.jsx` : Espace membre sécurisé (historique des réservations, mise à jour du profil).
-- `Admin.jsx` : Panneau d'administration protégé pour gérer les rôles, les annulations et autres utilisateurs.
-- `ReservationBillets.jsx` : Choix des dates/créneaux de réservation.
-- `Login.jsx`, `Register.jsx`, `ForgotPassword.jsx`, `ResetPassword.jsx` : Flux d'authentification complet.
-- `Legal.jsx`, `Informations.jsx`, `Lexique.jsx`, `Sitemap.jsx` : Pages de contenu texte (traduites via i18n).
+### Main pages (`src/pages`)
+- `Home.jsx`: home page with the 3D scene and the `ProgressBar`.
+- `Boutique.jsx`: product catalogue, filters and product variants.
+- `Panier.jsx`: cart stored in `localStorage` and totals.
+- `Paiement.jsx`: simulated checkout; sends the reservation and the order to the API.
+- `Profil.jsx`: member area (reservations, profile update, password change).
+- `Admin.jsx`: admin panel (roles, cancellations, users).
+- `ReservationBillets.jsx`: date and time slot selection.
+- `Login.jsx`, `Register.jsx`, `ForgotPassword.jsx`, `ResetPassword.jsx`: authentication flow.
+- `Legal.jsx`, `Informations.jsx`, `Lexique.jsx`, `Sitemap.jsx`: content pages (translated with i18n).
 
-### Gestion de l'état et sécurité
-- **Authentification** : Le JWT retourné par le backend est stocké dans le `localStorage` (clé `token`).
-- **Panier** : Les produits et billets ajoutés sont stockés dans le `localStorage` (clé `panier`).
-- **Appels API** : Utilisent principalement l'URL de base configurée dans `src/config/api.js` (`API_BASE_URL`).
+### State and security
+- **Authentication**: the JWT returned by the back end is stored in
+  `localStorage` (key `token`).
+- **Cart**: products and tickets are stored in `localStorage` (key `panier`).
+- **API calls**: built from `API_BASE_URL` in `src/config/api.js`. When
+  `VITE_API_BASE_URL` is not set, it defaults to the production domain.
+- **Error messages**: the API returns French messages; `utils/translateError.js`
+  maps them to i18n keys by pattern, so changing a back-end message can break
+  its translation.
 
 ---
 
-## 3. Architecture Backend (`/backend`)
+## 3. Back end (`/backend`)
 
-Le backend agit comme une API pure fournissant des données au format JSON au Frontend.
+The back end is a pure JSON API for the front end.
 
-### Structure des dossiers
+### Folder layout
 ```
 backend/
-├── public/              # Document Root virtuel pour le backend (point d'entrée)
-│   ├── index.php        # Front Controller: Reçoit toutes les requêtes (Bootstrap)
-│   └── .htaccess        # Redirige tout vers index.php
-├── src/                 # Logique métier et d'accès aux données
-│   ├── Config/          # Configuration globale de l'app (Database, Mailer)
-│   ├── Controllers/     # Gère la logique (Auth, Produits, Réservation)
-│   ├── Middleware/      # Vérification des tokens JWT, Auth Admin
-│   ├── Models/          # Requêtes SQL vers la base de données
-│   └── Router.php       # Enregistrement et dispatch des requêtes (GET/POST)
-├── .env                 # Variables serveurs (DB_HOST, JWT_SECRET, FRONT_URL)
-└── composer.json        # Dépendances PHP
+├── public/              # Web entry point
+│   ├── index.php        # Front controller: loads .env, CORS, declares the routes
+│   └── .htaccess        # Rewrites everything to index.php
+├── src/
+│   ├── Config/          # Database (PDO) and JWT
+│   ├── Controllers/     # Auth, Password, Produits, Reservation, Commande, User, Disponibilites
+│   ├── Middleware/      # JWT check (admin role checked in the controllers)
+│   ├── Models/          # SQL queries
+│   └── Router.php       # Route registration and dispatch (GET/POST)
+├── database.sql         # Schema + catalogue + sample data
+├── .env.example         # Copy to .env (DB_*, JWT_SECRET, FRONT_URL, MAIL_*)
+└── composer.json
 ```
 
-### Fonctionnement du Routage (`Router.php`)
-1. Apache reçoit `URL/api/ma-route`.
-2. Le `.htaccess` redirige vers `index.php`.
-3. `index.php` instancie le `Router` et déclare les routes (ex: `$router->get('/api/produits', 'ProduitsController', 'index')`).
-4. `Router::dispatch()` nettoie l'URL (il enlève dynamiquement le `basePath` du script) et tente de faire correspondre avec les routes déclarées.
-5. Si un Controller/Méthode est trouvé, il est exécuté. Sinon, une erreur 404 JSON est envoyée (`Route non trouvée`).
+### Routing (`Router.php`)
+1. Apache receives `URL/api/some-route`.
+2. `.htaccess` rewrites it to `index.php`.
+3. `index.php` creates the `Router` and declares the routes
+   (e.g. `$router->get('/api/produits', 'App\Controllers\ProduitsController', 'index')`).
+4. `Router::dispatch()` keeps the part of the URI from `/api` onwards (so the
+   same code works in a sub-folder locally and at the root in production) and
+   looks for a matching route.
+5. A matching controller method is called; otherwise a JSON 404 is returned.
 
-### Modèles de données (`src/Models`)
-Chaque Model encapsule l'accès PDO :
-- `UserModel` : Utilisateurs, rôles, hash du mot de passe (`password_hash`).
-- `ProduitModel` : Récupération du catalogue et des variantes.
-- `ReservationModel` / `BilletModel` : Gestion des tickets et événements.
-- `CommandeModel` / `CommandeItemModel` : Processus de vente.
+### Models (`src/Models`)
+Each model wraps PDO access:
+- `UserModel`: users, roles, password hash (`password_hash`).
+- `ProduitModel`: catalogue and variants.
+- `ReservationModel` / `BilletModel` / `CreneauModel`: reservations, tickets and time slots.
+- `CommandeModel` / `CommandeItemModel`: shop orders.
+- `PasswordResetModel`: password reset tokens.
 
 ---
 
-## 4. Hébergement et Déploiement (O2Switch / cPanel)
+## 4. Hosting and deployment (O2Switch / cPanel)
 
-Pour que l'application fonctionne correctement sur O2Switch, des configurations de serveur Web (Apache) via les fichiers `.htaccess` sont requises pour simuler l'architecture SPA + API.
+On O2Switch, Apache `.htaccess` files emulate the SPA + API layout.
 
-### Configuration du Frontend (React SPA)
-L'intégralité du contenu compilé (dossier `dist`) doit être mis à la racine du domaine (`public_html/`).
-**Fichier Requis**: `/public_html/.htaccess`
-Ce fichier intercepte toutes les requêtes qui ne correspondent pas à de vrais dossiers (images, css) pour servir `index.html`. C'est **indispensable** pour un fonctionnement sans erreur 404 sur les liens directs (`/boutique`, `/jeu`).
+### Front end (React SPA)
+The whole build output (`frontend/dist`) goes to the domain root (`public_html/`).
+**Required file**: `public_html/.htaccess` (the root `.htaccess` of this repo).
+It serves `index.html` for every request that does not match a real file or
+folder, which is required for direct links such as `/boutique` or `/jeu`.
 
-### Configuration du Backend API (PHP)
-Le code du backend se trouve dans le sous-dossier contenant l'API. Si le dossier `backend` complet est uploadé dans `public_html/api`, une redirection est nécessaire pour pointer vers le Front Controller public.
-**Fichier Requis**: `/public_html/api/.htaccess`
-Il doit réécrire les requêtes dirigées vers l'API vers le dossier `public/index.php` du backend.
+### Back end (PHP API)
+The `backend` folder is uploaded to `public_html/api`.
+**Required file**: `public_html/api/.htaccess` (`backend/.htaccess`), which
+rewrites API requests to `public/index.php`.
 
-### Gestion CORS (Cross-Origin Resource Sharing)
-Si le frontend (`https://alter-exposition.fr`) communique avec le backend via la même racine, le CORS est généralement accepté sans soucis. Les en-têtes sont configurés dans `backend/public/index.php` en fonction de l'`HTTP_ORIGIN`.
+### CORS
+When the front end (`https://alter-exposition.fr`) and the API share the same
+origin, no CORS header is needed. Allowed origins are listed in
+`backend/public/index.php`, plus `FRONT_URL` from `.env`; any other origin gets
+a 403.

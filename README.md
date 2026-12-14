@@ -1,73 +1,108 @@
-# Projet ALTER - Interface d'Exposition Interactive
+# ALTER: interactive exhibition website
 
-**Site en ligne :** https://alter-exposition.fr
+Website for **ALTER**, an exhibition on *Akira* and the question "how can a
+society be described by looking at its technology?". It combines a scroll-driven
+3D ride through Neo-Tokyo, ticket booking, an online shop and a browser mini-game.
 
-Site web de présentation de l'exposition Alter ayant comme sujet "Akira : comment décrire une société en observant sa technologie". 
-Ce projet interactif intègre une visite virtuelle 3D, une billetterie, une boutique en ligne et un mini-jeu.
+**Live site:** https://alter-exposition.fr
 
-##  Hébergement et Déploiement
+## Features
 
-Le site a vocation à être hébergé chez un hébergeur professionnel comme **o2switch**.
-- **Domaine** : Le projet utilise un nom de domaine propre ou un sous-domaine dédié (alter-exposition.fr).
-- **Sécurité** : Le site est entièrement sécurisé en **HTTPS** grâce à l'installation d'un certificat SSL **Let’s Encrypt**.
+- **3D home page**: a Three.js scene (motorcycle, endless road, buildings) driven
+  by scroll, with exhibition cartels shown along the ride.
+- **Ticket booking**: calendar, time slots with remaining capacity, ticket types,
+  confirmation email.
+- **Shop**: product catalogue with colour variants, cart stored in `localStorage`,
+  simulated checkout (no real payment).
+- **Accounts**: registration, login (JWT), profile with photo, password change,
+  password reset by email.
+- **Admin panel**: users, roles and reservations.
+- **Mini-game** (`/jeu`): a canvas vertical shooter with weapons, items and ten
+  levels ending with a boss fight.
+- **Bilingual UI** (French / English) with i18next; content pages (practical
+  info, glossary, legal notice, sitemap).
 
-###  Procédure de mise en ligne (Déploiement production)
+## Stack
 
-1. **Frontend (App React)** :
-   - Ouvrir un terminal dans le dossier `/frontend`.
-   - Exécuter la commande `npm install` puis `npm run build`.
-   - Transférer tout le contenu généré situé dans le dossier `/dist` à la racine de l'hébergement distant (ex: dans `public_html/`).
-2. **Backend (API PHP)** :
-   - Transférer le code du dossier `/backend` vers un sous-dossier, par exemple `public_html/api/` sur le serveur.
-   - Depuis le panel de l'hébergeur (cPanel), créer une base de données MySQL et son utilisateur associé (avec tous les privilèges).
-   - Importer le fichier `.sql` contenant la structure et les données (voir section Restauration).
-   - Mettre à jour le fichier `public_html/api/.env` pour configurer les identifiants de la base de données en production et l'URL de l'application Front (`FRONT_URL`).
-3. **Routage (Apache)** :
-   - Placer le fichier `.htaccess` (situé à la racine du projet source) à la racine de votre hébergement (`public_html/.htaccess`). Ce fichier centralise le routage en redirigeant le trafic de l'API vers PHP et en laissant React gérer les routes Front.
+| Part | Technologies |
+|------|--------------|
+| Front end | React 19, Vite, React Router, react-i18next, react-helmet-async, Three.js, gifuct-js, Bootstrap Icons |
+| Back end | PHP 8 REST API, custom MVC (router, controllers, PDO models), hand-written HS256 JWT, PHPMailer (Gmail SMTP) |
+| Database | MySQL / MariaDB |
+| Hosting | O2Switch shared hosting (Apache, cPanel), Let's Encrypt HTTPS |
 
----
+See [`architecture_alter.md`](architecture_alter.md) for the folder layout, the
+routing and the deployment details.
 
-##  Instructions pour Hébergement en Local (Développement)
+## Run locally
 
-1. **Prérequis** : Disposer de Node.js, d'un environnement PHP 8.0+ et MySQL (via XAMPP, WAMP, MAMP, ou Docker par exemple).
-2. **Base de données** :
-   - Ouvrir phpMyAdmin (accessible dans ce cas via `http://localhost/phpmyadmin`).
-   - Créer une base de données nommée `alter_db`.
-   - Importer le fichier SQL du projet.
-3. **Backend** :
-   - S'assurer que l'ensemble du projet se trouve dans un dossier servi par votre serveur local (ex: `C:/xampp/htdocs/alter`).
-   - Dans le dossier `/backend`, créer ou vérifier le fichier `.env` avec les identifiants de la base de données locale (ex: `root` et mot de passe vide sous XAMPP).
-4. **Frontend** :
-   - Ouvrir un terminal dans le répertoire `/frontend`.
-   - Exécuter `npm install`.
-   - Lancer le serveur de développement avec `npm run dev`. Vos modifications Front s'actualiseront en direct, et les appels API seront dirigés vers votre backend local.
+Requirements: Node.js 20.19+ or 22.12+ (Vite 8), PHP 8 with the `pdo_mysql` extension, MySQL or
+MariaDB.
 
----
+### 1. Database
 
-##  Frameworks et Librairies
+Create a database (for example `alter_db`) and import
+[`backend/database.sql`](backend/database.sql). The dump contains the schema,
+the product catalogue and a few sample rows.
 
-### Frontend
-- **React 18 & Vite** : Utilisé pour structurer le site en Single Page Application (SPA). React permet une création modulaire et dynamique des interfaces, et Vite offre un environnement de développement rapide.
-- **react-router-dom** : Permet la navigation instantanée sans rechargement de page pour une expérience fluide.
-- **react-i18next** : Intégré pour gérer le multilinguisme (Français/Anglais) de manière propre.
-- **Spline & Three.js** : Librairies 3D utilisées pour intégrer les décors immersifs et les expériences interactives du jeu au sein des pages web.
-- **gifuct-js** : Librairie indispensable utilisée conjointement avec le jeu en Canvas 2D/3D pour parser, extraire les frames et animer correctement les spritesheets au format GIF complexes (explosions, animations des ennemis).
-- **GSAP (GreenSock)** : Intégré pour gérer des animations d'interface poussées et ultra-fluides, synchronisées avec le reste de l'expérience interactive.
-- **Bootstrap Icons** : Utilisé pour fournir une iconographie claire, moderne et vectorielle sur l'ensemble de l'interface.
+### 2. Back end (API)
 
-### Backend
-- **PHP (Architecture MVC Custom)** : Pour construire une API REST légère en PHP natif, facilement déployable sur un hébergement standard.
-- **MySQL** : Base de données relationnelle robuste qui permet de structurer efficacement nos données (relations Utilisateurs/Commandes/Produits).
-- **JWT (JSON Web Tokens)** : Utilisé pour sécuriser les échanges (requêtes HTTP) entre le Frontend (React) et le Backend (API PHP), garantissant une authentification stateless.
+```bash
+cp backend/.env.example backend/.env   # then fill in DB_*, JWT_SECRET, MAIL_*
+php -S localhost:8000 -t backend/public backend/public/index.php
+curl http://localhost:8000/api/ping    # {"message":"pong","status":"success"}
+```
 
----
+`JWT_SECRET` must be set or every request returns a 500. The API only accepts
+CORS requests from the origins listed in `backend/public/index.php`
+(`localhost:5173`, `localhost:5174`, `localhost:3000`, the production domain)
+plus `FRONT_URL`.
 
-##  Règles Opquast Sélectionnées
+Password reset and booking emails need `MAIL_USER` / `MAIL_PASS` (a Gmail app
+password) and the PHPMailer library, which is not declared in `composer.json`
+yet (see the note below).
 
-Conformément aux exigences du projet, voici le lien vers les deux listes de règles de qualité web (Opquast) que nous avons choisi :
+### 3. Front end
 
-- https://docs.google.com/document/d/1y4VHPvm4qiaNInDvegVanA7cMyVMnttLqYBWSkk0u_8/edit?usp=sharing
+```bash
+cd frontend
+echo "VITE_API_BASE_URL=http://localhost:8000" > .env.local
+npm ci
+npm run dev        # http://localhost:5173
+```
 
----
+Without `VITE_API_BASE_URL`, the front end calls the **production API**
+(`https://alter-exposition.fr`).
 
+Other scripts: `npm run build` (output in `frontend/dist`), `npm run preview`,
+`npm run lint`.
 
+## Deploy (O2Switch)
+
+Deployment is manual; nothing is deployed from GitHub.
+
+1. **Front end**: `cd frontend && npm ci && npm run build`, then upload the
+   content of `frontend/dist/` to `public_html/`.
+2. **API**: upload `backend/` to `public_html/api/` (with its `vendor/` folder),
+   create the MySQL database and user in cPanel, import the SQL dump and write
+   `public_html/api/.env` with the production values.
+3. **Routing**: upload the root [`.htaccess`](.htaccess) to `public_html/`. It
+   forces HTTPS, forwards the `Authorization` header, sends `/api/*` to the PHP
+   front controller and every other unknown path to the React `index.html`.
+
+## Known limitations
+
+- `PasswordController` and `ReservationController` use PHPMailer, but
+  `backend/composer.json` only requires `firebase/php-jwt` (which the code does
+  not use: tokens are signed by `App\Config\JWT`). Run
+  `composer require phpmailer/phpmailer` before relying on email locally.
+- `npm run lint` reports pre-existing React hooks errors (setState in effects,
+  functions used before their declaration).
+
+## Context
+
+Non-commercial university project (Université Gustave Eiffel, 2026) by a team
+of seven students working as the fictional agency *Le Projecteur*: development
+(front end, back end, 3D and game), UX/UI, graphic and motion design. The two
+Opquast quality rule lists chosen by the team are documented
+[here](https://docs.google.com/document/d/1y4VHPvm4qiaNInDvegVanA7cMyVMnttLqYBWSkk0u_8/edit?usp=sharing).
