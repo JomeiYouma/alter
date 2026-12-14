@@ -1,6 +1,5 @@
 import { clamp } from './constants.js'
 import { loadImg, getGifPlayer, ACCEL_BARS, RED_BARS, BLUE_BARS, ROAD_TILE } from './assets.js'
-import { weapons } from '../data/index.js'
 import { STATE } from './constants.js'
 import i18next from '../../../i18n.js'
 import { getLocalizedName } from '../utils/i18nLocalize.js'
@@ -50,11 +49,11 @@ function drawPlayer(c, p, dirX, turboActive = false) {
 
   if (turboActive) {
     c.shadowColor = '#ff3333'
-    c.shadowBlur = 12  // Plus discret
+    c.shadowBlur = 12  // subtler
   }
 
   if (sprite && sprite.complete && sprite.naturalWidth > 0) {
-    // Redimensionne le sprite pour tenir dans la hitbox (ratio préservé), centré
+    // Scale the sprite to fit the hitbox (aspect ratio kept), centred
     const maxW = p.width
     const maxH = p.height
     const ratio = Math.min(maxW / sprite.naturalWidth, maxH / sprite.naturalHeight)
@@ -62,7 +61,7 @@ function drawPlayer(c, p, dirX, turboActive = false) {
     const dh = sprite.naturalHeight * ratio
     c.drawImage(sprite, -dw / 2, -dh / 2, dw, dh)
   } else {
-    // Fallback géométrique si le sprite n'est pas encore chargé
+    // Geometric fallback while the sprite is not loaded yet
     c.fillStyle = '#7db5ff'
     c.beginPath()
     c.moveTo(0, -24)
@@ -124,7 +123,7 @@ function drawEnemy(c, e) {
   c.translate(e.x, e.y)
   const r = e.width / 2
 
-  // Choix du sprite selon l'état de vie
+  // Pick the sprite from the health state
   let imgPath = null
   if (e.type && e.type.png) {
     if (e.life >= e.type.life) {
@@ -137,7 +136,7 @@ function drawEnemy(c, e) {
   }
   const img = imgPath ? loadImg(imgPath) : null
 
-  // Affichage du boss
+  // Boss rendering
   if (e.isBoss) {
     if (img && img.complete && img.naturalWidth > 0) {
       const maxW = e.width
@@ -185,7 +184,7 @@ function drawEnemy(c, e) {
     }
   }
 
-  // Barre de vie
+  // Health bar
   if (e.type && !e.isBoss) {
     const barW = e.width
     const pct = e.life / e.type.life
@@ -286,7 +285,7 @@ export function render(ctx, g, bounds) {
     const r = obs.def.width / 2
 
     if (img && img.complete && img.naturalWidth) {
-      // Affichage du sprite centré
+      // Centred sprite
       ctx.save()
       ctx.translate(obs.x, obs.y)
       
@@ -299,7 +298,7 @@ export function render(ctx, g, bounds) {
       ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh)
       ctx.restore()
     } else {
-      // Fallback: ancien affichage géométrique (ronds)
+      // Fallback: old geometric rendering (circles)
       ctx.fillStyle = isPass ? 'rgba(100,100,120,0.5)' : '#8a7250'
       ctx.strokeStyle = isPass ? 'rgba(150,150,170,0.4)' : '#bfa46e'
       ctx.lineWidth = 2
@@ -390,20 +389,20 @@ export function render(ctx, g, bounds) {
     }
   }
 
-  // -- GHOST TRAIL (afterimages de la moto) ----------------------
+  // -- GHOST TRAIL (motorcycle afterimages) ----------------------
   if (g.trail && g.trail.length > 0) {
     let ptIndex = 0
     for (const pt of g.trail) {
-      const alpha = (pt.timer / pt.maxTimer) * 0.45  // fade de 45% → 0%
+      const alpha = (pt.timer / pt.maxTimer) * 0.45  // fades from 45% to 0%
       const sprite = getPlayerSprite(g.playerDirX || 0)
       ctx.save()
       ctx.globalAlpha = alpha
-      // Une frame sur deux: vert clair vs rouge
+      // Every other frame: light green vs red
       if (g.turboActive && ptIndex % 2 !== 0) {
-        // Vert clair (shift depuis le bleu) au lieu de rouge
+        // Light green (shifted from blue) instead of red
         ctx.filter = 'hue-rotate(-230deg) brightness(1.5)'
       } else {
-        // Rouge par défaut (180deg)
+        // Red by default
         ctx.filter = 'hue-rotate(-190deg) brightness(1.5)'
       }
       if (sprite && sprite.complete && sprite.naturalWidth > 0) {
@@ -415,7 +414,7 @@ export function render(ctx, g, bounds) {
         const dh = sprite.naturalHeight * ratio
         ctx.drawImage(sprite, pt.x - dw / 2, pt.y - dh / 2, dw, dh)
       } else {
-        // Fallback : ellipse rouge
+        // Fallback: red ellipse
         ctx.fillStyle = '#ff2020'
         ctx.beginPath()
         ctx.ellipse(pt.x, pt.y, 10, 16, 0, 0, Math.PI * 2)
@@ -434,7 +433,7 @@ export function render(ctx, g, bounds) {
     const gp = fx.gif ? getGifPlayer(fx.gif) : null
     const frame = gp ? gp.getFrame() : null
     if (frame) {
-      const size = 80 // taille fixe de l'effet en px
+      const size = 80 // fixed effect size in px
       ctx.save()
       ctx.globalAlpha = Math.min(1, fx.timer)
       ctx.drawImage(frame, fx.x - size / 2, fx.y - size / 2, size, size)
@@ -495,10 +494,8 @@ export function render(ctx, g, bounds) {
     // Red bar (Turbo) - Discrete Bars
     let redIdx = 0
     if (g.player.turboBars > 0 && g.player.turboBarDuration > 0) {
-      // Nombre de barres entières disponibles
+      // Number of full bars available, clamped to the 0-4 RED_BARS images
       const fullBars = Math.floor(g.turboTime / g.player.turboBarDuration)
-      // On convertit le nombre de barres en index (0 à 4 pour nos images RED_BARS)
-      // Si max bars = 3, on map 0->0, 1->1, 2->2, 3->3, 4->4 (au cas où max >= 4)
       redIdx = clamp(fullBars, 0, 4)
     }
 
